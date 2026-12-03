@@ -606,6 +606,75 @@ li[data-done="true"] .tick svg { visibility: visible; }
 .tl-axis span { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--ink); top: 5px; }
 .tl-axis span::before { display: none; }
 @media (min-width: 1700px) { .tl-axis span { font-size: 16px; } }
+
+/* ─── Architecture view: services → API → platform (with ontology) → three systems ─── */
+.arch { padding: 16px; gap: 0; overflow: visible; }
+.arch-band { border: 2px solid var(--line-strong); border-radius: var(--r-lg); padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; background: var(--surface); transition: box-shadow .2s, border-color .2s; }
+.arch-cap { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+.arch-cap b { font-family: var(--font-display); font-size: 17px; color: var(--ink); }
+.arch-uses { border-style: dashed; background: var(--paper-2); }
+.svcs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.svc { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; padding: 12px 8px 10px; border: 2px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; min-width: 0; transition: transform .15s, box-shadow .15s, opacity .2s; }
+.svc:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.svc b { font-family: var(--font-display); font-size: 15.5px; line-height: 1.2; }
+.svc small { font-size: 12.5px; line-height: 1.3; color: var(--ink-2); min-height: 2.6em; }
+.svc .svc-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--yellow); }
+.svc .svc-ic svg { width: 23px; height: 23px; }
+.svc[aria-pressed="true"] { border-color: var(--ink); background: var(--yellow); box-shadow: 0 0 0 3px var(--ink); }
+.svc[aria-pressed="true"] small { color: var(--yellow-ink); }
+.svc.uses { border-color: var(--ink); box-shadow: 0 0 0 3px var(--ink); }
+.svc.off { opacity: .4; }
+.svc-res { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.35; padding: 3px 8px; border-radius: var(--r-md); background: var(--ink); color: var(--paper); overflow-wrap: anywhere; max-width: 100%; }
+.svc-res.seen { background: var(--paper-3); color: var(--ink); }
+.svc-res.idle { background: transparent; color: var(--ink-3); border: 1px dashed var(--line-strong); }
+.arch-link { display: flex; justify-content: center; gap: 28px; padding: 5px 0; font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.arch-link.on { color: var(--ink); font-weight: 500; }
+.arch-api { border-color: var(--ink); background: var(--yellow-soft); }
+.arch-api.on { background: var(--yellow); box-shadow: 0 0 0 3px var(--ink); }
+.eps { display: flex; flex-wrap: wrap; gap: 6px; }
+.eps code, .arch-line code { font-family: var(--font-mono); font-size: 12.5px; padding: 3px 9px; border-radius: var(--r-pill); border: 1px solid var(--ink); background: var(--surface); color: var(--ink); overflow-wrap: anywhere; }
+.eps code.on { background: var(--ink); color: var(--paper); }
+.arch-line code { border-radius: var(--r-md); display: inline-block; }
+.arch-plat { border-color: var(--blue); background: var(--blue-soft); }
+.arch-plat.on { box-shadow: 0 0 0 3px var(--blue); }
+.arch-onto { border: 2px solid var(--grape); border-radius: var(--r-md); background: var(--grape-soft); padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.arch-onto.on { box-shadow: 0 0 0 3px var(--grape); }
+.concepts { display: flex; flex-wrap: wrap; gap: 6px; }
+.concepts span { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--grape); color: var(--grape-ink); }
+.arch-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+.arch-lines li { padding: 3px 9px; border-radius: var(--r-sm); background: var(--surface); }
+.arch-systems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.arch-sys { border: 2px solid currentColor; border-radius: var(--r-lg); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: opacity .2s, box-shadow .2s; }
+.arch-sys.hit, .arch-sys.sel { box-shadow: 0 0 0 3px currentColor; }
+.arch-sys.off { opacity: .45; }
+.sys-head { display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.sys-head b { display: block; font-family: var(--font-display); font-size: 17px; line-height: 1.2; }
+.sys-head small { font-size: 12.5px; }
+.sys-head .sys-ic { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--paper); }
+.sys-head .sys-ic svg { width: 20px; height: 20px; }
+.sys-head:hover b { text-decoration: underline; }
+.arch-sys ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.arch-sys li { display: flex; flex-direction: column; padding: 4px 9px; border-radius: var(--r-sm); background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); font-size: 12.5px; line-height: 1.35; }
+.arch-sys li b { font-family: var(--font-mono); font-weight: 500; font-size: 12.5px; }
+.arch-sys li.hit { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.arch-sys li.hit b::after { content: " ✓"; }
+.sys-users { font-size: 12.5px; line-height: 1.35; margin-top: auto; }
+@media (min-width: 1700px) {
+  .svc b { font-size: 18px; } .svc small { font-size: 14.5px; } .svc-res { font-size: 13px; } .arch-cap { font-size: 15.5px; } .arch-cap b, .sys-head b { font-size: 20px; }
+  .arch-lines, .arch-sys li, .arch-sys li b, .sys-users, .eps code, .arch-line code { font-size: 14.5px; } .concepts span { font-size: 15px; } .arch-link { font-size: 13px; }
+}
+@media (max-width: 768px) { .svcs { grid-template-columns: repeat(2, 1fr); } .arch-systems { grid-template-columns: 1fr; } .arch-link { gap: 12px; flex-wrap: wrap; } .svc small { min-height: 0; } }
+/* seven steps: tighter pills, never under the reset button */
+.scenes { flex-wrap: wrap; row-gap: 2px; }
+.scenes button { padding: 7px 8px; white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1500px) { .scenes button { font-size: 13.5px; padding: 7px 7px; } .scenes button .ok { margin-right: 4px; } }
+@media (max-width: 768px) { .scenes { flex-wrap: nowrap; } }
+/* architecture view: readable text on the coloured layers, quicker hop animation, short step names */
+.arch-plat > .arch-cap, .arch-plat > .arch-cap b, .arch-plat > .hint { color: var(--blue-ink); }
+.arch-onto .arch-cap, .arch-onto .arch-cap b { color: var(--grape-ink); }
+.concepts span { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+.sys-users { color: inherit; }
+.arch .fx { animation-delay: calc(var(--i, 0) * .26s); }
 </style>
 </head>
 <body class="edu">
@@ -685,15 +754,26 @@ const AXIS_FROM = '2026-11-19T00:00';
 const AXIS_TO = '2026-12-04T00:00';
 const CURSOR_DAYS = 15;          // 19 November .. 3 December
 const CURSOR_START = 1;          // 20 November
-const SCENES = ['question', 'answers', 'platform', 'ontology', 'api', 'finale'];
+const SCENES = ['question', 'answers', 'platform', 'ontology', 'api', 'finale', 'arch'];
 const LINK_TAGS = ['nip', 'ord', 'trk'];
 const REL_IDS = ['placed', 'fulfils', 'confirms', 'place'];
 const CONSUMERS = ['dash', 'asst', 'agent'];
 const LAYERS = ['sources', 'platform', 'ontology', 'api', 'uses'];
 // Which layers exist at each step, and which one the step is about.
-const SCENE_LAYERS = { question: { built: 0, cur: [] }, answers: { built: 1, cur: ['sources'] }, platform: { built: 2, cur: ['platform'] }, ontology: { built: 3, cur: ['ontology'] }, api: { built: 5, cur: ['api', 'uses'] }, finale: { built: 5, cur: ['sources'] } };
+const SCENE_LAYERS = { question: { built: 0, cur: [] }, answers: { built: 1, cur: ['sources'] }, platform: { built: 2, cur: ['platform'] }, ontology: { built: 3, cur: ['ontology'] }, api: { built: 5, cur: ['api', 'uses'] }, finale: { built: 5, cur: ['sources'] }, arch: { built: 5, cur: ['sources', 'platform', 'ontology', 'api', 'uses'] } };
 const LAYER_TONE = { uses: 'tone-ink', api: 'tone-yellow', ontology: 'tone-grape', platform: 'tone-blue', sources: 'tone-green' };
 const STORE_KEY = 'jf3o-progress-v2';
+// Architecture view: services on top, each makes one real call to the same API.
+const SERVICES = [
+  { id: 'analytics', icon: 'chart-column',        ep: 'measure',   call: (api, c) => api.measure('cans-delivered', Q, c) },
+  { id: 'finance',   icon: 'file-spreadsheet',    ep: 'measure',   call: (api, c) => api.measure('cans-ordered', Q, c) },
+  { id: 'assistant', icon: 'message-square-text', ep: 'shipments', call: (api, c) => api.shipments({ customer: CUSTOMER, issuedIn: PERIOD, stateAsOf: PERIOD_END }, c) },
+  { id: 'agent',     icon: 'bot',                 ep: 'shipment',  call: (api, c) => api.shipment('PRZ-70502', { stateAsOf: NOW }, c) },
+  { id: 'mobile',    icon: 'smartphone',          ep: 'measure',   call: (api, c) => api.measure('cans-shipped', Q, c) },
+];
+const SERVICE_IDS = SERVICES.map(x => x.id);
+const ARCH_SYS = ['erp', 'wms', 'carrier'];
+const ENDPOINTS = { measure: '/api/measures/:measure', shipments: '/api/shipments', shipment: '/api/shipments/:id' };
 const SYS = {
   crm:     { tone: 'tone-yellow', icon: 'users' },
   erp:     { tone: 'tone-grape',  icon: 'clipboard-list' },
@@ -714,7 +794,20 @@ const MONTHS = {
 const T = {
   pl: {
     title: 'Jedna firma, trzy odpowiedzi',
-    scene_question: 'Pytanie', scene_answers: 'Obecne systemy', scene_platform: 'Platforma danych', scene_ontology: 'Ontologia', scene_api: 'API i zastosowania', scene_finale: 'Nowy przewoźnik',
+    scene_question: 'Pytanie', scene_answers: 'Obecne systemy', scene_platform: 'Platforma danych', scene_ontology: 'Ontologia', scene_api: 'API i zastosowania', scene_finale: 'Nowy przewoźnik', scene_arch: 'Architektura',
+    nav_question: 'Pytanie', nav_answers: 'Systemy', nav_platform: 'Platforma', nav_ontology: 'Ontologia', nav_api: 'API', nav_finale: 'Nowy przewoźnik', nav_arch: 'Architektura',
+    lead_arch: 'To cała architektura na jednym widoku. Na dole trzy systemy źródłowe, nad nimi platforma danych z ontologią, wyżej API, a na górze usługi, które je wywołują. Kliknij usługę i zobacz drogę jej zapytania.',
+    done_arch: 'Żadna usługa nie sięga do systemów bezpośrednio. Każda pyta API, a połączenia rekordów i znaczenie danych leżą w jednym miejscu. Nową usługę dodaje się na górze, a nowy system na dole. Pozostałe warstwy zostają bez zmian.',
+    task_arch_calls: 'Wywołaj każdą z pięciu usług i prześledź jej zapytanie w dół, aż do rekordów', task_arch_systems: 'Kliknij każdy z trzech systemów i sprawdź, które usługi korzystają z jego danych',
+    svc_analytics: 'Analityka', svc_finance: 'Raport finansowy', svc_assistant: 'Asystent AI', svc_agent: 'Agent AI', svc_mobile: 'Aplikacja handlowca',
+    svc_q_analytics: 'Ile puszek dostarczono w listopadzie?', svc_q_finance: 'Ile puszek zamówiono w listopadzie?', svc_q_assistant: 'Co było w drodze na koniec listopada?', svc_q_agent: 'Czy przesyłka PRZ-70502 już dotarła?', svc_q_mobile: 'Ile puszek wysłano w listopadzie?',
+    arch_call: 'kliknij, żeby wywołać', arch_uses_cap: 'usługi, które pytają o dane', arch_api_cap: 'jedno wejście do danych dla wszystkich usług',
+    arch_plat_cap: 'łączy rekordy, przelicza jednostki, pamięta źródło', arch_onto_cap: 'pojęcia, relacje i definicje miar', arch_concepts: 'Klient|Zamówienie|Wysyłka|Potwierdzony odbiór|Miara',
+    arch_idle: 'Kliknij usługę na górze, żeby zobaczyć, co platforma zrobi z jej zapytaniem.',
+    arch_req: 'zapytanie', arch_res: 'odpowiedź', arch_req2: 'jakie pojęcia i która miara', arch_res2: 'wynik z definicją', arch_req3: 'odczyt rekordów', arch_res3: 'rekordy źródłowe',
+    arch_sys_erp: 'zamówienia i nabywcy', arch_sys_wms: 'wydania z magazynu', arch_sys_carrier: 'potwierdzenia odbioru',
+    arch_who: 'Kliknij nazwę systemu, żeby zobaczyć, kto korzysta z jego danych.', arch_users: 'Korzystają:',
+    arch_msg_svc: '{svc}: zapytanie przeszło przez API i platformę do systemów: {sys}.', arch_msg_sys: '{sys}: z danych tego systemu korzysta {n} z 5 usług, zawsze przez API.',
     layer_sources: 'Systemy źródłowe', layer_platform: 'Platforma danych', layer_ontology: 'Ontologia', layer_api: 'API', layer_uses: 'Zastosowania', layers_nav: 'Warstwy',
     task_api_trace: 'Włącz „Pokaż zapytanie” i kliknij dowolne zapytanie, żeby prześledzić jego drogę przez warstwy',
     tr_title: 'Droga zapytania przez warstwy', tr_close: 'Zamknij', tr_hint: 'Kliknij zapytanie, żeby prześledzić jego drogę przez warstwy.',
@@ -829,7 +922,20 @@ const T = {
   },
   en: {
     title: 'One company, three answers',
-    scene_question: 'Question', scene_answers: 'Current systems', scene_platform: 'Data platform', scene_ontology: 'Ontology', scene_api: 'API and uses', scene_finale: 'New carrier',
+    scene_question: 'Question', scene_answers: 'Current systems', scene_platform: 'Data platform', scene_ontology: 'Ontology', scene_api: 'API and uses', scene_finale: 'New carrier', scene_arch: 'Architecture',
+    nav_question: 'Question', nav_answers: 'Systems', nav_platform: 'Platform', nav_ontology: 'Ontology', nav_api: 'API', nav_finale: 'New carrier', nav_arch: 'Architecture',
+    lead_arch: 'This is the whole architecture in one view. Three source systems at the bottom, the data platform with the ontology above them, the API higher up, and on top the services that call it. Click a service and follow its query.',
+    done_arch: 'No service reaches into the systems directly. Each one asks the API, and the record links and the meaning of the data live in one place. A new service is added at the top and a new system at the bottom. The other layers stay as they are.',
+    task_arch_calls: 'Call each of the five services and follow its query down to the records', task_arch_systems: 'Click each of the three systems and check which services use its data',
+    svc_analytics: 'Analytics', svc_finance: 'Finance report', svc_assistant: 'AI assistant', svc_agent: 'AI agent', svc_mobile: 'Sales rep app',
+    svc_q_analytics: 'How many cans were delivered in November?', svc_q_finance: 'How many cans were ordered in November?', svc_q_assistant: 'What was in transit at the end of November?', svc_q_agent: 'Has shipment PRZ-70502 arrived yet?', svc_q_mobile: 'How many cans were shipped in November?',
+    arch_call: 'click to call', arch_uses_cap: 'services that ask for data', arch_api_cap: 'one entrance to the data for every service',
+    arch_plat_cap: 'links records, converts units, remembers the source', arch_onto_cap: 'concepts, relations and measure definitions', arch_concepts: 'Customer|Order|Shipment|Confirmed delivery|Measure',
+    arch_idle: 'Click a service at the top to see what the platform does with its query.',
+    arch_req: 'query', arch_res: 'answer', arch_req2: 'which concepts and which measure', arch_res2: 'result with its definition', arch_req3: 'reading records', arch_res3: 'source records',
+    arch_sys_erp: 'orders and buyers', arch_sys_wms: 'goods issued', arch_sys_carrier: 'proofs of delivery',
+    arch_who: 'Click the system name to see who uses its data.', arch_users: 'Used by:',
+    arch_msg_svc: '{svc}: the query went through the API and the platform to these systems: {sys}.', arch_msg_sys: '{sys}: {n} of 5 services use the data of this system, always through the API.',
     layer_sources: 'Source systems', layer_platform: 'Data platform', layer_ontology: 'Ontology', layer_api: 'API', layer_uses: 'Uses', layers_nav: 'Layers',
     task_api_trace: 'Switch on "Show query" and click any query to trace its way through the layers',
     tr_title: 'A query on its way through the layers', tr_close: 'Close', tr_hint: 'Click a query to trace its way through the layers.',
@@ -960,7 +1066,8 @@ function emptyProgress() {
     platform: { links: [], units: false },
     ontology: { meaning: false, rels: [], assign: false, month: false },
     api: { dash: false, ask: false, agent: false, trace: false },
-    finale: { connected: false, pod: null, second: false, closed: null, asked: false, agent: false } };
+    finale: { connected: false, pod: null, second: false, closed: null, asked: false, agent: false },
+    arch: { called: [], systems: [] } };
 }
 // Stored progress is untrusted: keep only values of the expected shape, never throw.
 function loadProgress() {
@@ -985,6 +1092,7 @@ function loadProgress() {
   base.finale.closed = base.finale.second ? meaning(f.closed) : null;
   base.finale.asked = base.finale.second && f.asked === true;
   base.finale.agent = base.finale.second && f.agent === true;
+  base.arch = { called: pick(SERVICE_IDS, sec('arch').called), systems: pick(ARCH_SYS, sec('arch').systems) };
   return base;
 }
 const state = {
@@ -996,7 +1104,7 @@ const state = {
   ui: {},
 };
 state.scene = params.has('scene') && SCENES.includes(params.get('scene')) ? SCENES.indexOf(params.get('scene')) : state.p.scene;
-const apiLog = { dash: [], asst: [], agent: [], ui: [] };
+const apiLog = { dash: [], asst: [], agent: [], ui: [], arch: [] };
 
 // ─── DOM refs ───────────────────────────────────
 const $ = id => document.getElementById(id);
@@ -1225,7 +1333,7 @@ function defaultUi() {
     cursor: p.answers.eom ? 11 : CURSOR_START, meaning: p.ontology.meaning,
     dashOpen: name === 'api' ? p.api.dash : false, ask: null,
     agentRun: name === 'api' ? p.api.agent : name === 'finale' ? p.finale.agent : false,
-    trace: null, queries: Object.fromEntries(CONSUMERS.map(c => [c, false])) };
+    svc: null, archSys: null, trace: null, queries: Object.fromEntries(CONSUMERS.map(c => [c, false])) };
 }
 // The tasks of each step, derived from saved progress only.
 function tasksOf(name) {
@@ -1235,6 +1343,7 @@ function tasksOf(name) {
     case 'answers': return [{ id: 'eom', done: p.eom }, { id: 'tiles', done: p.tiles.length >= 3, n: p.tiles.length, of: 3 }, { id: 'diffs', done: p.diffs.length >= 2, n: p.diffs.length, of: 2 }];
     case 'platform': return [{ id: 'links', done: p.links.length >= 3, n: p.links.length, of: 3 }, { id: 'units', done: p.units }];
     case 'ontology': return [{ id: 'meaning', done: p.meaning }, { id: 'rels', done: p.rels.length >= 4, n: p.rels.length, of: 4 }, { id: 'assign', done: p.assign }, { id: 'month', done: p.month }];
+    case 'arch': return [{ id: 'calls', done: p.called.length >= 5, n: p.called.length, of: 5 }, { id: 'systems', done: p.systems.length >= 3, n: p.systems.length, of: 3 }];
     case 'api': return [{ id: 'dash', done: p.dash }, { id: 'ask', done: p.ask }, { id: 'agent', done: p.agent }, { id: 'trace', done: p.trace }];
     default: return [{ id: 'connect', done: p.connected }, { id: 'pod', done: p.pod === 'confirmedDelivery' }, { id: 'closed', done: p.second && p.closed === 'unknown' }, { id: 'check', done: p.asked && p.agent }];
   }
@@ -1279,7 +1388,7 @@ function renderChrome() {
   els.title.textContent = t('title');
   els.langSeg.querySelectorAll('button').forEach(b => { const on = b.dataset.arg === state.lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   els.scenes.setAttribute('aria-label', t('scenes_nav'));
-  els.scenes.innerHTML = SCENES.map((s, i) => `<button type="button" data-act="scene" data-arg="${i}" data-done="${sceneDone(s)}" class="${i === state.scene ? 'active' : ''}"${i === state.scene ? ' aria-current="step"' : ''}>${sceneDone(s) ? '<span class="ok" aria-hidden="true"></span>' : ''}${esc(t('scene_' + s))}</button>`).join('');
+  els.scenes.innerHTML = SCENES.map((s, i) => `<button type="button" data-act="scene" data-arg="${i}" data-done="${sceneDone(s)}" class="${i === state.scene ? 'active' : ''}"${i === state.scene ? ' aria-current="step"' : ''}>${sceneDone(s) ? '<span class="ok" aria-hidden="true"></span>' : ''}${esc(t('nav_' + s))}</button>`).join('');
   const armed = Date.now() - state.resetArmed < 4000;
   els.reset.textContent = t(armed ? 'reset_sure' : 'reset');
   els.reset.dataset.armed = armed;
@@ -1573,6 +1682,62 @@ function renderConsumers(api) {
       ${ui.queries.agent ? renderQueries('agent') : ''}</div></div>`;
   return `<div class="consumers" id="consumers">${dashHtml}${asstHtml}${agentHtml}</div>${renderTrace()}`;
 }
+// Every service makes its call; the trace says which source records the call reached.
+function archCalls(api) {
+  apiLog.arch = [];
+  const prefix = { erp: 'ERP ', wms: t('sys_wms') + ' ' };
+  return SERVICES.map(sv => {
+    sv.call(api, 'arch');
+    const q = apiLog.arch[apiLog.arch.length - 1];
+    const src = [...new Set(q.trace.src)];
+    const sysOf = x => (x.startsWith('CRM ') ? 'crm' : x.startsWith(prefix.erp) ? 'erp' : x.startsWith(prefix.wms) ? 'wms' : 'carrier');
+    return { id: sv.id, icon: sv.icon, ep: sv.ep, q, src, systems: ARCH_SYS.filter(k => src.some(x => sysOf(x) === k)) };
+  });
+}
+function archRecords() {
+  const S = SOURCES, base = r => r.stage === 0, tb = S.carriers.transbaltyk;
+  return {
+    erp: { src: 'ERP', rows: [...S.erp.buyers.map(b => ({ id: b.id, text: `${b.name} · NIP ${b.nip}` })), ...S.erp.orders.filter(base).map(o => ({ id: o.id, text: `${o.qty} ${o.unit} · ${fmtShort(o.createdAt)}` }))] },
+    wms: { src: t('sys_wms'), rows: S.wms.issues.filter(base).map(r => ({ id: r.doc, text: `${r.qty} ${r.unit} · ${r.tracking} · ${fmtShort(r.issuedAt)}` })) },
+    carrier: { src: tb.name, rows: tb.records.filter(base).map(r => ({ id: r.tracking, text: `${r.status} · ${r.qty} · ${fmtShort(r.at)}` })) },
+  };
+}
+function renderArchScene(api) {
+  const ui = state.ui, p = state.p.arch, calls = archCalls(api), recs = archRecords();
+  const cur = calls.find(c => c.id === ui.svc) || null;
+  const sys = ARCH_SYS.includes(ui.archSys) ? ui.archSys : null;
+  const hop = i => (cur ? `${fxc('arch')}" style="--i:${i}` : '');
+  const link = (i, down, up) => `<div class="arch-link${cur ? ' on' : ''}${cur ? fxc('arch') : ''}" style="--i:${i}" aria-hidden="true"><span class="dn">↓ ${esc(t(down))}</span><span class="up">↑ ${esc(t(up))}</span></div>`;
+  const services = calls.map(c => {
+    const called = p.called.includes(c.id), uses = sys && c.systems.includes(sys);
+    return `<button type="button" class="svc${uses ? ' uses' : ''}${sys && !uses ? ' off' : ''}" data-act="svc" data-arg="${c.id}" data-called="${called}" data-systems="${c.systems.join(' ')}" aria-pressed="${!!cur && cur.id === c.id}">
+      <span class="badge svc-ic">${ic(c.icon)}</span><b>${esc(t('svc_' + c.id))}</b><small>${esc(t('svc_q_' + c.id))}</small>
+      ${cur && cur.id === c.id ? `<span class="svc-res${fxc('arch')}" style="--i:7">↑ ${esc(c.q.result)}</span>` : called ? `<span class="svc-res seen">${esc(c.q.result)}</span>` : `<span class="svc-res idle">${esc(t('arch_call'))}</span>`}</button>`;
+  }).join('');
+  const eps = Object.entries(ENDPOINTS).map(([k, v]) => `<code class="${cur && cur.ep === k ? 'on' : ''}" data-ep="${k}">${esc(v)}</code>`).join('');
+  const ps = list => list.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('');
+  const systems = ARCH_SYS.map(k => {
+    const R = recs[k], hitRow = r => !!cur && cur.src.includes(`${R.src} ${r.id}`), hit = !!cur && cur.systems.includes(k);
+    const users = calls.filter(c => c.systems.includes(k)).map(c => t('svc_' + c.id));
+    return `<div class="arch-sys ${SYS[k].tone}${hit ? ' hit' : ''}${cur && !hit ? ' off' : ''}${sys === k ? ' sel' : ''}" data-sys="${k}" data-hit="${hit}" data-seen="${p.systems.includes(k)}">
+      <button type="button" class="sys-head" data-act="archSys" data-arg="${k}" aria-pressed="${sys === k}"><span class="badge sys-ic">${ic(SYS[k].icon)}</span><span><b>${esc(t('sys_' + k))}</b><small>${esc(t('arch_sys_' + k))}</small></span></button>
+      <ul>${R.rows.map(r => `<li class="${hitRow(r) ? 'hit' : ''}" data-rec="${esc(r.id)}" data-hit="${hitRow(r)}"><b>${esc(r.id)}</b><span>${esc(r.text)}</span></li>`).join('')}</ul>
+      <p class="sys-users">${sys === k ? `<b>${esc(t('arch_users'))}</b> ${esc(users.join(', '))}` : esc(t('arch_who'))}</p></div>`;
+  }).join('');
+  return `<section class="card arch" id="arch" data-service="${cur ? cur.id : ''}" data-endpoint="${cur ? cur.ep : ''}" data-systems="${cur ? cur.systems.join(' ') : ''}" data-result="${cur ? esc(cur.q.result) : ''}" data-sys="${sys ?? ''}">
+    <div class="arch-band arch-uses"><p class="arch-cap"><span class="chip tone-ink">${esc(t('layer_uses'))}</span><span>${esc(t('arch_uses_cap'))}</span></p><div class="svcs">${services}</div></div>
+    ${link(1, 'arch_req', 'arch_res')}
+    <div class="arch-band arch-api${cur ? ' on' : ''}${hop(2)}" data-layer="api"><p class="arch-cap"><span class="badge tone-ink">${ic('plug')}</span><b>API</b><span>${esc(t('arch_api_cap'))}</span></p>
+      <p class="eps">${eps}</p>${cur ? `<p class="arch-line"><code id="archLine">${esc(cur.q.line)}</code></p>` : ''}</div>
+    ${link(3, 'arch_req2', 'arch_res2')}
+    <div class="arch-band arch-plat${cur ? ' on' : ''}${hop(4)}" data-layer="platform"><p class="arch-cap"><span class="badge tone-ink">${ic('database')}</span><b>${esc(t('layer_platform'))}</b><span>${esc(t('arch_plat_cap'))}</span></p>
+      <div class="arch-onto${cur ? ' on' : ''}" data-layer="ontology"><p class="arch-cap"><span class="badge tone-ink">${ic('share-2')}</span><b>${esc(t('layer_ontology'))}</b><span>${esc(t('arch_onto_cap'))}</span></p>
+        <p class="concepts">${t('arch_concepts').split('|').map(x => `<span>${esc(x)}</span>`).join('')}</p>${cur ? `<ul class="arch-lines" id="archOnto">${ps(cur.q.trace.onto)}</ul>` : ''}</div>
+      ${cur ? `<ul class="arch-lines" id="archPlat">${ps(cur.q.trace.plat)}</ul>` : `<p class="hint">${esc(t('arch_idle'))}</p>`}</div>
+    ${link(5, 'arch_req3', 'arch_res3')}
+    <div class="arch-systems${cur ? hop(6) : ''}" data-layer="sources">${systems}</div>
+  </section>`;
+}
 function renderFinaleScene(api) {
   const m = api.__model, f = state.p.finale;
   if (!f.connected) {
@@ -1604,11 +1769,12 @@ function render() {
     case 'platform': panel = renderPlatformScene(api); break;
     case 'ontology': panel = renderOntologyScene(api); break;
     case 'api': panel = `<p class="apiband tone-stone edu-block">${ic('plug')}<span>${esc(t('api_band'))}</span></p>` + renderConsumers(api); break;
+    case 'arch': panel = renderArchScene(api); break;
     default: panel = renderFinaleScene(api);
   }
   const s = els.stage.dataset;
   s.screen = 'active'; s.scene = name; s.step = state.scene + 1; s.total = SCENES.length; s.done = sceneDone(name); s.lang = state.lang; s.focus = ui.focus ?? '';
-  els.stage.innerHTML = renderGuide() + (name !== 'question' ? renderTimeline(api, keys, name === 'answers') : '') + panel;
+  els.stage.innerHTML = renderGuide() + (name !== 'question' && name !== 'arch' ? renderTimeline(api, keys, name === 'answers') : '') + panel;
   renderChrome();
   icons(els.stage);
   if (active && !els.stage.contains(document.activeElement)) {
@@ -1652,6 +1818,28 @@ function act(fn, fx) {
   render();
 }
 const ACTIONS = {
+  svc(arg) {
+    if (!SERVICE_IDS.includes(arg)) return;
+    act(() => {
+      const again = state.ui.svc === arg;
+      state.ui.svc = again ? null : arg; state.ui.archSys = null;
+      if (again) { state.ui.msg = null; return; }
+      addOnce(state.p.arch.called, arg);
+      const c = archCalls(getApi()).find(x => x.id === arg);
+      say('info', 'arch_msg_svc', { svc: t('svc_' + arg), sys: c.systems.map(k => t('sys_' + k)).join(', ') });
+    }, 'arch');
+  },
+  archSys(arg) {
+    if (!ARCH_SYS.includes(arg)) return;
+    act(() => {
+      const again = state.ui.archSys === arg;
+      state.ui.archSys = again ? null : arg; state.ui.svc = null;
+      if (again) { state.ui.msg = null; return; }
+      addOnce(state.p.arch.systems, arg);
+      const n = archCalls(getApi()).filter(c => c.systems.includes(arg)).length;
+      say('info', 'arch_msg_sys', { sys: t('sys_' + arg), n });
+    });
+  },
   lang(arg) { state.lang = arg === 'en' ? 'en' : 'pl'; writeStored('lang', state.lang); state.ui.msg = null; render(); },
   scene(arg) { goScene(Number(arg)); },
   prev() { goScene(state.scene - 1); },
