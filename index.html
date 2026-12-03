@@ -752,7 +752,7 @@ const SOURCES = {
   erp: {
     buyers: [{ id: 'N-884', name: 'FALA', nip: 'PL5861234567' }],
     products: [{ sku: 'TUN-185', name: 'Tuńczyk w sosie własnym 185 g', packUnit: 'KAR', unitsPerPack: 12 }],
-    orders: [{ id: 'ZS/11/0412', buyer: 'N-884', sku: 'TUN-185', qty: 100, unit: 'KAR', createdAt: '2026-11-20T10:15', stage: 0 }],
+    orders: [{ id: 'ZS/11/0412', buyer: 'N-884', sku: 'TUN-185', qty: 125, unit: 'KAR', createdAt: '2026-11-20T10:15', stage: 0 }],
   },
   wms: { issues: [
     { doc: 'WZ/11/0871', order: 'ZS/11/0412', qty: 60, unit: 'KRT', tracking: 'PRZ-70431', carrier: 'transbaltyk', issuedAt: '2026-11-26T09:40', stage: 0 },
@@ -946,7 +946,7 @@ const T = {
     lead_question: 'Dyrektor sprzedaży Rybex chce znać jedną liczbę. Firma ma trzy systemy: ERP, magazynowy i przewoźnika. Każdy z nich raportuje po swojemu. Sprawdź, co odpowie każdy system.',
     task_question_open: 'Otwórz raport każdego z trzech systemów', task_question_answer: 'Wskaż, która odpowiedź jest poprawna',
     done_question: 'Każda liczba pochodzi z poprawnych danych. Kłopot zaczął się wtedy, gdy trzy różne zdarzenia podpisano jednym słowem: „dostarczono”.',
-    lead_answers: 'Dziś każdy raport czyta dane ze swojego systemu: ERP, magazynu albo przewoźnika. To oś czasu jednego zamówienia na 100 kartonów po 12 puszek. Sprawdź na niej, co zapisał każdy system.',
+    lead_answers: 'Dziś każdy raport czyta dane ze swojego systemu: ERP, magazynu albo przewoźnika. To oś czasu jednego zamówienia na 125 kartonów po 12 puszek. Sprawdź na niej, co zapisał każdy system.',
     task_answers_eom: 'Przesuń suwak daty na 30 listopada, czyli na koniec miesiąca', task_answers_tiles: 'Kliknij każdą z trzech liczb i zobacz jej zdarzenia na osi', task_answers_diffs: 'Kliknij obie różnice między liczbami',
     done_answers: 'Raporty policzyły trzy różne zdarzenia: zamówienie, wydanie z magazynu i odbiór. Na koniec miesiąca {transit} puszek było w drodze, a {pending} czekało na wysyłkę.',
     lead_platform: 'To oryginalne rekordy z czterech systemów. Ten sam klient ma w nich różne numery i nazwy. Zrób to, co robi platforma danych: połącz rekordy.',
@@ -1143,7 +1143,7 @@ const T = {
     lead_question: 'The sales director at Rybex wants one number. The company has three systems: the ERP, the warehouse system and the carrier system. Each of them reports in its own way. Check what each system answers.',
     task_question_open: 'Open the report of each of the three systems', task_question_answer: 'Pick the answer that is correct',
     done_question: 'Each number comes from correct data. The trouble began when three different events got the same word: "delivered".',
-    lead_answers: 'Today each report reads its own system: the ERP, the warehouse or the carrier. This is the timeline of one order for 100 cartons of 12 cans. Use it to check what each system recorded.',
+    lead_answers: 'Today each report reads its own system: the ERP, the warehouse or the carrier. This is the timeline of one order for 125 cartons of 12 cans. Use it to check what each system recorded.',
     task_answers_eom: 'Move the date slider to 30 November, the end of the month', task_answers_tiles: 'Click each of the three numbers and see its events on the timeline', task_answers_diffs: 'Click both gaps between the numbers',
     done_answers: 'The reports counted three different events: the order, the goods issue and the receipt. At month end {transit} cans were in transit and {pending} were waiting to be shipped.',
     lead_platform: 'These are original records from four systems. The same customer has different numbers and names in them. Do what a data platform does: link the records.',

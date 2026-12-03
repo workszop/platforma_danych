@@ -34,7 +34,7 @@ try {
   ok('numbers hidden until a report is opened', await page.$$eval('[data-measure]', e => e.every(x => x.dataset.open === 'false' && x.dataset.value === '')) && !(await page.$('#quiz')));
   await page.keyboard.press('2'); ok('answer key ignored before the quiz exists', (await tasks(page)).answer === false);
   for (const k of ['ordered', 'shipped', 'delivered']) await click(page, `[data-act="open"][data-arg="cans-${k}"]`);
-  ok('three reports give 1200 / 960 / 720', await page.$$eval('[data-measure]', e => e.map(x => x.dataset.value).join()) === '1200,960,720');
+  ok('three reports give 1500 / 960 / 720', await page.$$eval('[data-measure]', e => e.map(x => x.dataset.value).join()) === '1500,960,720');
   await click(page, '[data-act="answer"][data-arg="shipped"]');
   ok('wrong pick: feedback, task stays open', await page.$eval('#msg', e => e.dataset.kind) === 'bad' && (await tasks(page)).answer === false);
   await page.keyboard.press('9'); ok('out-of-range answer key ignored', (await tasks(page)).answer === false);
@@ -51,12 +51,12 @@ try {
   ok('date slider changes the counters', a.issued !== b.issued, `${a.issued} -> ${b.issued}`);
   ok('28 Nov: 960 issued, 0 received', b.issued === '960' && b.received === '0' && b.transit === '960');
   await setRange(page, 11); b = await snap();
-  ok('30 Nov: 960 issued, 720 received, 240 in transit, 240 waiting', b.issued === '960' && b.received === '720' && b.transit === '240' && b.waiting === '240' && (await tasks(page)).eom);
+  ok('30 Nov: 960 issued, 720 received, 240 in transit, 540 waiting', b.issued === '960' && b.received === '720' && b.transit === '240' && b.waiting === '540' && (await tasks(page)).eom);
   await setRange(page, 14); b = await snap(); ok('3 Dec: everything issued is received', b.received === '960' && b.transit === '0');
   for (const k of ['ordered', 'shipped', 'delivered']) await click(page, `[data-act="tile"][data-arg="${k}"]`);
   ok('each number explained after its click', await page.$$eval('[data-measure]', e => e.every(x => x.dataset.explained === 'true')));
   await click(page, '[data-diff="transit"]'); ok('gap 960-720 lights exactly shipment 2', await lit(page) === 'PRZ-70502' && await page.$eval('[data-diff="transit"]', e => e.dataset.value) === '240');
-  await click(page, '[data-diff="pending"]'); ok('gap 1200-960 lights the waiting row', await page.$eval('[data-row="pending"]', e => e.dataset.lit + e.dataset.cartons) === 'true20');
+  await click(page, '[data-diff="pending"]'); ok('gap 1500-960 lights the waiting row', await page.$eval('[data-row="pending"]', e => e.dataset.lit + e.dataset.cartons) === 'true45');
   await click(page, '.mk[data-arg="d:PRZ-70431"]'); ok('event click opens its source record', await page.$eval('#inspector', e => e.dataset.inspect) === 'd:PRZ-70431');
   ok('step 2 done', (await stage(page)).done === 'true');
   await page.keyboard.press('ArrowRight');
@@ -133,7 +133,7 @@ try {
   ok('ontology sits inside the platform box', await page.$eval('.arch-plat', e => !!e.querySelector('.arch-onto')));
   ok('three systems side by side', await page.$$eval('.arch-sys', e => e.length === 3 && new Set(e.map(x => Math.round(x.getBoundingClientRect().top))).size === 1 && e[0].getBoundingClientRect().left < e[1].getBoundingClientRect().left));
   ok('five services with icons', await page.$$eval('.svc', e => e.length === 5 && e.every(x => x.querySelector('.svc-ic svg'))) && !(await page.$('#arch i[data-lucide]')));
-  const want = { analytics: ['measure', 'erp carrier', '720'], finance: ['measure', 'erp', '1200'], assistant: ['shipments', 'erp wms carrier', 'inTransit'], agent: ['shipment', 'wms carrier', 'delivered'], mobile: ['measure', 'erp wms', '960'] };
+  const want = { analytics: ['measure', 'erp carrier', '720'], finance: ['measure', 'erp', '1500'], assistant: ['shipments', 'erp wms carrier', 'inTransit'], agent: ['shipment', 'wms carrier', 'delivered'], mobile: ['measure', 'erp wms', '960'] };
   for (const [id, [ep, sys, res]] of Object.entries(want)) {
     await click(page, `[data-act="svc"][data-arg="${id}"]`); const a = await arch();
     const hits = await page.$$eval('.arch-sys li[data-hit="true"]', e => e.length);
