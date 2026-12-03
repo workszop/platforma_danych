@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=202612022055">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612022055">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612022055">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612022055">
+<meta name="theme-color" content="#FFD500">
+<title>Jedna firma, trzy odpowiedzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+  @keyframes boot-reveal { to { visibility: visible; } }
+  html:not(.app-ready) body { visibility: hidden; animation: boot-reveal 0s 4s forwards; }
+  @media print { html:not(.app-ready) body { visibility: visible; animation: none; } }
+</style>
+<noscript><style>html:not(.app-ready) body { visibility: visible; animation: none; }</style></noscript>
+<style>
+/* ============================================================
+   edulab - Colors & Type foundation
+   Fonts (Outfit, IBM Plex Sans, Roboto Mono) load from Google Fonts
+   via the <link> tags in tokens/head.html - paste that into <head>.
+   No @import here: it chains requests and blocks rendering.
+   ============================================================ */
+
+:root {
+  /* ---- Brand fonts ---- */
+  --font-display: 'Outfit', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans:    'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'Roboto Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ============================================================
+     RAW COLOR TOKENS
+     ============================================================ */
+
+  /* Paper - page background is white; the stone steps are bands / wells.
+     Warm neutral grey (no yellow cast) so yellow and the colour blocks stay the
+     loudest thing on the page. Stone v2 (2026-10-10) replaced the cream sand
+     (#FBF7E6 / #F5EDCB), which at 1.07:1 on white did not read as a surface. */
+  --paper:    #FFFFFF;   /* page background (white)                       */
+  --paper-2:  #F5F3F0;   /* stone band: alternating sections, card heads   */
+  --paper-3:  #EAE6E0;   /* deepest stone: wells, table heads, bar tracks  */
+  --surface:  #FFFFFF;   /* cards & sheets                                */
+
+  /* Ink - warm near-black text & lines */
+  --ink:      #1C1917;   /* primary text                                    */
+  --ink-2:    #44403C;   /* secondary text, 10.3:1 on white                 */
+  --ink-3:    #625B53;   /* muted / placeholder: >= 4.5:1 on every paper step */
+  --line:     #E0DBD3;   /* hairline: dividers, table rows, card heads      */
+  --line-2:   #C9C2B7;   /* stronger: card contours, section rules          */
+  --line-strong: #857C69;/* control boundaries (inputs, ghost buttons,
+                            answer options): >= 3:1 on paper steps (WCAG 1.4.11) */
+
+  /* ---- Brand: Yellow main · Blue + Green secondary · Red danger ----
+     Plain saturated colours. The base colour (--blue) is for large fills,
+     illustrations and large text (>= 24px, or 19px bold). "-soft" is the
+     solid fill for chips and panels that carry small text: it is the
+     AA shade (= "-600"), so its "-ink" (white; dark ink on yellow) reaches
+     4.5:1. A colour used AS text goes only on white and uses "-600".
+     Never colour-on-colour (no green text on green).
+     Gate: python3 scripts/check-contrast.py */
+
+  /* Yellow - primary (buttons, progress, values on dark panels) */
+  --yellow:      #FFD500;
+  --yellow-600:  #F0C800;  /* hover / press          */
+  --yellow-soft: #FFD500;  /* chip / panel fill      */
+  --yellow-ink:  #1C1917;  /* text on yellow         */
+
+  /* Blue - secondary (panels, chips, correct / selected state) */
+  --blue:      #1E8FC2;
+  --blue-600:  #177AA8;
+  --blue-soft: #177AA8;   /* = blue-600, white text 4.8:1 */
+  --blue-ink:  #FFFFFF;
+
+  /* Green - secondary support (chips, success) */
+  --green:      #00A651;
+  --green-600:  #078342;  /* hover / press, AA text shade */
+  --green-soft: #078342;  /* = green-600, white text 4.9:1 */
+  --green-ink:  #FFFFFF;
+
+  /* Red - danger / important / wrong (use sparingly) */
+  --red:      #E5322D;
+  --red-600:  #C92823;
+  --red-soft: #C92823;   /* = red-600, white text 5.5:1 */
+  --red-ink:  #FFFFFF;
+
+  /* Grape - 5th category tone (colour-coded groups), from the play palette */
+  --grape:      #7A5AC2;
+  --grape-soft: #7A5AC2;  /* white text 5.2:1 */
+  --grape-ink:  #FFFFFF;
+
+  /* Legacy role aliases - older edulab apps use these names */
+  --marigold: var(--yellow); --marigold-600: var(--yellow-600); --marigold-soft: var(--yellow-soft); --marigold-ink: var(--yellow-ink);
+  --teal:     var(--blue);   --teal-600:     var(--blue-600);   --teal-soft:     var(--blue-soft);   --teal-ink:     var(--blue-ink);
+  --sky:      var(--green);                                     --sky-soft:      var(--green-soft);  --sky-ink:      var(--green-ink);
+  --coral:    var(--red);    --coral-600:    var(--red-600);    --coral-soft:    var(--red-soft);    --coral-ink:    var(--red-ink);
+
+  /* Play palette - subject/category colours in the kids app */
+  --play-sun:    #FFD500;
+  --play-grass:  #00A651;
+  --play-berry:  #C6478B;
+  --play-grape:  #7A5AC2;
+  --play-sky:    #1E8FC2;
+  --play-coral:  #E5322D;
+
+  /* ---- Semantic ---- */
+  --success:      #00A651;  --success-soft: #078342;  --success-ink: #FFFFFF;
+  --warning:      #FFD500;  --warning-soft: #FFD500;  --warning-ink: #1C1917;
+  --danger:       #E5322D;  --danger-soft:  #C92823;  --danger-ink:  #FFFFFF;
+  --info:         #1E8FC2;  --info-soft:    #177AA8;  --info-ink:    #FFFFFF;
+
+  /* ---- Functional aliases ---- */
+  --bg:        var(--paper);
+  --fg:        var(--ink);
+  --fg-muted:  var(--ink-2);
+  --primary:   var(--yellow);
+  --on-primary:#1C1917;      /* dark text on yellow */
+  /* White gap + ink band: >= 3:1 on paper, sand, yellow and every chip fill.
+     Pair with `outline: 3px solid transparent` so forced-colours mode still shows focus. */
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 5px var(--ink);
+  /* Range-slider track */
+  --track: color-mix(in srgb, var(--ink) 24%, transparent);
+
+  /* ============================================================
+     SPACING  (4pt base)
+     ============================================================ */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  /* ---- Radii (friendly, generous) ---- */
+  /* Page gutter (user decision 2026-11-07): content ~70% of the viewport on wide screens
+     (15% margin each side from ~1280px), never squeezed below 900px, 16-72px on phones/tablets.
+     Every full-width band, header row, page head and footer pads its content with it. */
+  --gutter: max(clamp(16px, 4vw, 72px), min(15vw, calc((100vw - 900px) / 2)));
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+  /* ---- Elevation - warm, low, soft ---- */
+  --shadow-sm: 0 1px 2px rgba(33,30,26,.10), 0 2px 6px rgba(33,30,26,.06);
+  --shadow-md: 0 6px 18px rgba(33,30,26,.12), 0 1px 3px rgba(33,30,26,.08);
+  --shadow-lg: 0 16px 40px rgba(33,30,26,.12), 0 3px 8px rgba(33,30,26,.06);
+  --shadow-primary:  0 8px 22px color-mix(in srgb, var(--yellow) 30%, transparent);
+  --shadow-marigold: var(--shadow-primary);   /* legacy alias */
+
+  /* ============================================================
+     TYPE SCALE (semantic sizes)
+     ============================================================ */
+  --display-font:  clamp(48px, 6vw, 72px);
+  --h1: 44px; --h2: 33px; --h3: 25px; --h4: 19px;
+  --body-lg: 18px; --body: 16px; --body-sm: 14px;
+  --caption: 13px; --overline: 12px;
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES
+   Apply via element selectors or .edu-prose wrapper.
+   Element defaults are wrapped in :where(.edu) (zero specificity) so any
+   single class wins: <p class="edu-overline">, <p class="edu-small">,
+   <h1 class="app-title"> keep their own font/size instead of the element default.
+   ============================================================ */
+
+.edu-display, :where(.edu) h1.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--display-font);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+:where(.edu) h1, .edu-h1 {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: var(--h1);
+  line-height: 1.06; letter-spacing: -0.02em; color: var(--ink);
+}
+:where(.edu) h2, .edu-h2 {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: var(--h2);
+  line-height: 1.12; letter-spacing: -0.015em; color: var(--ink);
+}
+:where(.edu) h3, .edu-h3 {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: var(--h3);
+  line-height: 1.2; letter-spacing: -0.01em; color: var(--ink);
+}
+:where(.edu) h4, .edu-h4 {
+  font-family: var(--font-sans);
+  font-weight: 700; font-size: var(--h4);
+  line-height: 1.3; color: var(--ink);
+}
+:where(.edu) p, .edu-p, .edu-body {
+  font-family: var(--font-sans);
+  font-weight: 400; font-size: var(--body);
+  line-height: 1.6; color: var(--ink-2);
+}
+.edu-body-lg { font-family: var(--font-sans); font-size: var(--body-lg); line-height: 1.6; color: var(--ink-2); }
+.edu-small  { font-family: var(--font-sans); font-size: var(--body-sm); line-height: 1.5; color: var(--ink-2); }
+.edu-caption{ font-family: var(--font-sans); font-size: var(--caption); line-height: 1.45; color: var(--ink-3); }
+
+/* Overline - mono, tracked; functional labels only (never above page/section titles) */
+.edu-overline {
+  font-family: var(--font-mono);
+  font-weight: 500; font-size: var(--overline);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink);
+}
+:where(.edu) code, .edu-mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em; color: var(--ink);
+  background: var(--paper-3); padding: 0.12em 0.4em; border-radius: var(--r-xs);
+}
+
+/* Solid colour blocks (callouts, stat cards, chips): set background: var(--X-soft) and
+   color: var(--X-ink) on the block, add .edu-block, and every heading/paragraph inside
+   inherits that text colour instead of the default ink. */
+.edu-block, .edu-block h1, .edu-block h2, .edu-block h3, .edu-block h4, .edu-block p,
+.edu-block li, .edu-block small { color: inherit; }
+
+body.edu { background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+
+
+/* ─── Reset / base ─── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.is-hidden { visibility: hidden; }
+kbd { font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: var(--r-xs); background: var(--surface); color: var(--ink); }
+
+/* ─── Chrome ─── */
+.edu-header { position: static; width: 100%; background: var(--paper); border-bottom: 1px solid var(--line-2); }
+.edu-header-inner { padding: 4px var(--gutter); display: flex; align-items: center; gap: 12px; }
+.edu-logo { width: 64px; height: 64px; display: block; margin-right: -6px; }
+.edu-wordmark { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
+.edu-app-title { margin: 0 auto 0 14px; padding-left: 14px; border-left: 1px solid var(--line-2);
+  font-family: var(--font-display); font-weight: 600; font-size: 38px; letter-spacing: -.02em; line-height: 1.1;
+  color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+@media (max-width: 1400px) { .edu-app-title { font-size: 30px; } }
+@media (max-width: 900px)  { .edu-app-title { font-size: 24px; } }
+@media (max-width: 640px)  { .edu-app-title { font-size: 15px; margin-left: 10px; padding-left: 10px; } .edu-logo { width: 44px; height: 44px; } .edu-wordmark { font-size: 17px; } }
+
+.edu-seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--paper-2); border-radius: var(--r-pill); flex: none; }
+.edu-seg button { border: none; background: transparent; padding: 6px 13px; border-radius: var(--r-pill);
+  font-family: var(--font-sans); font-weight: 600; font-size: 14px; color: var(--ink-2); }
+.edu-seg button:hover { background: var(--paper-3); }
+.edu-seg button.active { background: var(--yellow); color: var(--yellow-ink); }
+
+.stepbar { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line-2); }
+.stepbar-inner { padding: 8px var(--gutter); display: flex; align-items: center; gap: 10px; }
+.scenes { display: flex; gap: 2px; flex: 1; min-width: 0; }
+.scenes button { border: none; background: transparent; padding: 7px 11px; border-radius: var(--r-pill);
+  font-family: var(--font-sans); font-weight: 600; font-size: 14px; color: var(--ink-2); white-space: nowrap; flex: none; }
+.scenes button:hover { background: var(--paper-2); }
+.scenes button.active { background: var(--yellow); color: var(--yellow-ink); }
+.scenes button.done { color: var(--ink); }
+.transport { display: flex; align-items: center; gap: 6px; flex: none; }
+.clock { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
+.progress { height: 4px; background: var(--paper-3); }
+.progress-fill { height: 100%; width: 0; background: var(--yellow); transition: width .2s linear; }
+
+.edu-btn, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: var(--r-pill);
+  font-family: var(--font-display); font-weight: 600; font-size: 15px; padding: 8px 16px; white-space: nowrap; }
+.edu-btn { background: var(--yellow); color: var(--on-primary); border: 1px solid var(--yellow); transition: background-color .12s; }
+.edu-btn:hover { background: var(--yellow-600); border-color: var(--yellow-600); }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); transition: background-color .12s; }
+.btn-ghost:hover { background: var(--paper-2); }
+.btn-ghost[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-sm { font-size: 12.5px; padding: 4px 10px; }
+.btn-step { width: 36px; height: 36px; padding: 0; font-size: 20px; line-height: 1; }
+#playBtn { min-width: 122px; }
+
+/* ─── Layout ─── */
+main.stage { padding: 10px var(--gutter) 16px; display: flex; flex-direction: column; gap: 8px; }
+.caption { border-radius: var(--r-lg); padding: 9px 18px 12px; position: relative; overflow: hidden; }
+.caption-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
+.caption-text { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 1.32; min-height: 2.64em; text-wrap: pretty; }
+.caption-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--ink-2); }
+.caption-bar > div { height: 100%; width: 0; background: var(--yellow); }
+
+.tone-grape  { background: var(--grape-soft);  color: var(--grape-ink); }
+.tone-blue   { background: var(--blue-soft);   color: var(--blue-ink); }
+.tone-yellow { background: var(--yellow-soft); color: var(--yellow-ink); }
+.tone-green  { background: var(--green-soft);  color: var(--green-ink); }
+.tone-red    { background: var(--red-soft);    color: var(--red-ink); }
+.tone-ink    { background: var(--ink);         color: var(--paper); }
+.tone-stone  { background: var(--paper-3);     color: var(--ink); }
+.ic { width: 18px; height: 18px; flex: none; }
+.badge { flex: none; width: 30px; height: 30px; border-radius: var(--r-sm); display: inline-grid; place-items: center; }
+.badge.tone-ink { color: var(--yellow); }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+  padding: 3px 9px; border-radius: var(--r-pill); white-space: nowrap; }
+.mono { font-family: var(--font-mono); font-size: .9em; }
+
+.card { background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.card-head { padding: 8px 16px; background: var(--paper-2); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; }
+.card-head h2, .card-head h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+.tile-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.card-body { padding: 12px 16px; flex: 1; min-width: 0; }
+.card-foot { padding: 8px 16px; border-top: 1px dashed var(--line-2); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 42px; font-size: 14px; color: var(--ink-2); }
+.block { border-radius: var(--r-md); padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.block p { font-size: inherit; line-height: inherit; }
+.legend { display: flex; gap: 4px 12px; flex-wrap: wrap; justify-content: flex-end; font-size: 13px; color: var(--ink-2); }
+.legend .hint { display: none; }
+#inspector h2 { white-space: nowrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ─── Timeline ─── */
+.tl-scroll { overflow-x: auto; }
+.tl { --row: 29px; display: grid; grid-template-columns: 176px 1fr; padding: 6px 16px 2px; min-width: 760px; }
+.tl-label { height: var(--row); display: flex; flex-direction: column; justify-content: center; padding-right: 10px; line-height: 1.15; transition: opacity .25s; }
+.tl-label b { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; color: var(--ink); white-space: nowrap; }
+.tl-label small { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+.tl-plot { position: relative; }
+.tl-track { position: relative; height: var(--row); transition: opacity .25s; }
+.tl-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.dim { opacity: .28; }
+.tl-dec { position: absolute; top: 0; bottom: 22px; right: 0; background: var(--paper-2); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.tl-eom { position: absolute; top: 0; bottom: 22px; width: 0; border-left: 2px dashed var(--ink); z-index: 1; }
+.tl-eom span { position: absolute; top: 1px; left: 7px; font-family: var(--font-mono); font-size: 11px; white-space: nowrap; color: var(--ink); background: var(--paper-2); padding: 0 3px; }
+.tl-axis { position: relative; height: 22px; border-top: 1px solid var(--line-2); }
+.tl-axis span { position: absolute; top: 4px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+.tl-bar { position: absolute; top: 50%; height: 6px; margin-top: -3px; background: var(--ink); border-radius: 3px; border: 0; padding: 0; z-index: 2; }
+.tl-bar.unclear { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 10px); }
+.tl-bar.lit { height: 14px; margin-top: -7px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 7px; }
+.mk { position: absolute; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; z-index: 3;
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; transition: transform .2s; }
+.mk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mk.lit { transform: scale(1.18); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.mk.sq { border-radius: 6px; }
+.tl-date { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 11px; color: var(--ink); white-space: nowrap; background: var(--paper); padding: 0 4px; z-index: 2; border-radius: 3px; }
+.tl-date.l { transform: translate(-100%, -50%); }
+.tl-pend { position: absolute; top: 50%; transform: translate(-100%, -50%); border: 1px dashed var(--line-strong); border-radius: var(--r-pill); padding: 2px 10px; font-size: 12px; background: var(--paper); color: var(--ink); white-space: nowrap; z-index: 2; }
+.tl-pend.lit { background: var(--yellow); border: 2px solid var(--ink); }
+.insp { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; font-size: 12.5px; line-height: 1.3; color: var(--ink-2); flex: 1; min-width: 0; }
+.insp-x { width: 26px; height: 26px; padding: 0; flex: none; font-size: 16px; }
+.insp .mono { color: var(--ink); }
+
+/* ─── Scene: question + three answers ─── */
+.ask { display: flex; align-items: center; gap: 16px; border-radius: var(--r-lg); padding: 18px 22px; }
+.ask-q { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.2; }
+.ask .edu-overline { color: inherit; opacity: .75; margin-bottom: 4px; }
+.answers { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+.ans { text-align: left; padding: 0; width: 100%; height: 100%; }
+button.ans:hover { background: var(--paper-2); }
+.ans.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.ans .card-head { min-height: 40px; width: 100%; }
+.ans .card-body { padding: 8px 16px 12px; width: 100%; }
+.ans-num { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ans-lab { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--ink); margin-top: 4px; }
+.ans-lab s { color: var(--ink-3); font-weight: 500; margin-right: 6px; }
+.ans-what { font-size: 13.5px; line-height: 1.4; color: var(--ink-2); margin-top: 4px; min-height: 3.9em; }
+.diff { display: flex; flex-direction: column; align-items: center; gap: 0; border-radius: var(--r-md); padding: 8px 10px; border: 1px solid var(--line-strong); background: var(--surface); min-width: 92px; }
+.diff b { font-family: var(--font-display); font-size: 20px; font-variant-numeric: tabular-nums; }
+.diff small { font-size: 12px; line-height: 1.2; text-align: center; color: inherit; }
+.diff:hover { background: var(--paper-2); }
+.diff.on { background: var(--yellow); border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+/* ─── Scene: platform ─── */
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.records { display: grid; grid-template-columns: .85fr 1.25fr 1fr 1fr; gap: 10px; }
+.rec .card-head { min-height: 38px; padding: 6px 12px; }
+.rec .card-head h3 { font-size: 14px; }
+.rec .card-body { padding: 8px 12px; }
+.rec dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font-size: 12px; align-items: baseline; }
+.rec dt { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.rec dd { margin: 0; font-family: var(--font-mono); color: var(--ink); overflow-wrap: anywhere; }
+.rec dd span { white-space: nowrap; }
+.rec dd.hit span { background: var(--yellow); color: var(--yellow-ink); padding: 1px 6px; border-radius: var(--r-pill); box-shadow: 0 0 0 1px var(--ink); }
+.result { min-height: 84px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.links > div, .chain > button { background: var(--surface); color: var(--ink); border-radius: var(--r-sm); padding: 8px 12px; font-size: 13.5px; line-height: 1.35; border: 1px solid var(--ink); text-align: left; }
+.links b, .chain b { display: block; font-family: var(--font-display); font-size: 15px; }
+.formula { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+.formula > div { background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: var(--r-sm); padding: 6px 14px; }
+.formula b { display: block; font-family: var(--font-display); font-size: 26px; line-height: 1.15; }
+.formula small { font-size: 12px; color: var(--ink-2); }
+.formula > span { align-self: center; font-family: var(--font-display); font-weight: 700; font-size: 26px; }
+.chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+.chain > span { font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+.chain > button:hover { background: var(--paper-2); }
+.chain small { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ─── Scene: ontology ─── */
+.onto { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr; gap: 6px; align-items: center; }
+.node { border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 6px 10px; background: var(--surface); min-width: 0; text-align: center; transition: box-shadow .2s; }
+.node.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.node .chip { margin-bottom: 5px; font-size: 11.5px; }
+.node small { display: block; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.35; color: var(--ink-2); overflow-wrap: anywhere; }
+.onto > span { font-family: var(--font-display); font-weight: 700; color: var(--ink-3); }
+.rels { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.rel-ex { font-size: 14px; line-height: 1.3; color: var(--ink); }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.date-box { text-align: left; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); padding: 8px 12px; }
+.date-box:hover { background: var(--paper-2); }
+.date-box b { display: block; font-family: var(--font-display); font-size: 19px; color: var(--ink); }
+.date-box small { display: block; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.date-box .chip { margin-bottom: 4px; }
+.def { margin: 0 0 4px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13.5px; }
+.def dt { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); padding-top: 3px; }
+.def dd { margin: 0; color: var(--ink); }
+.measure-out { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.measure-out output { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.ctrl > span { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+.ctrl .edu-seg button { font-size: 13px; padding: 4px 10px; }
+
+/* ─── Scene: API consumers ─── */
+.apiband { display: flex; align-items: center; gap: 10px; border-radius: var(--r-md); padding: 6px 14px; font-size: 13.5px; }
+.apiband code { background: var(--ink-2); color: var(--paper); }
+.consumers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: stretch; }
+.cons .card-head h3 { font-size: 15px; }
+.cons .card-body { display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; line-height: 1.4; min-height: 150px; }
+.kpi { text-align: left; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); padding: 8px 12px; width: 100%; }
+.kpi:hover { background: var(--paper-2); }
+.kpi small { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.kpi b { font-family: var(--font-display); font-size: 38px; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 14px; color: var(--ink-2); margin-left: 4px; }
+.drill { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.drill button { width: 100%; text-align: left; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--paper-2); padding: 5px 9px; font-size: 12.5px; color: var(--ink); }
+.drill button:hover { background: var(--paper-3); }
+.note { border-radius: var(--r-sm); padding: 6px 10px; font-size: 12.5px; line-height: 1.4; display: flex; gap: 7px; align-items: flex-start; }
+.qs { display: flex; flex-direction: column; gap: 4px; }
+.qs button { text-align: left; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); padding: 5px 10px; font-size: 13px; line-height: 1.35; color: var(--ink); }
+.qs button:hover { background: var(--paper-2); }
+.qs button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bubble { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 11px; color: var(--ink); }
+.bubble p { font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.bubble p + p { margin-top: 5px; }
+.hint { font-size: 12px; color: var(--ink-3); }
+.cons .card-head { padding: 8px 12px; } .cons .card-head h3 { white-space: nowrap; }
+.two .card-body { padding: 8px 14px 10px; }
+.cmd { font-size: 13px; line-height: 1.4; border: 1px solid var(--line-2); background: var(--paper-2); border-radius: var(--r-md); padding: 6px 10px; color: var(--ink); }
+.agent-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.agent-log li { display: flex; gap: 7px; align-items: flex-start; color: var(--ink); }
+.agent-log li i, .agent-log li svg { margin-top: 2px; width: 15px; height: 15px; flex: none; }
+.agent-log li::before { content: "›"; font-family: var(--font-mono); color: var(--ink-3); }
+.verdict { border-radius: var(--r-sm); padding: 6px 10px; font-weight: 600; }
+.queries { background: var(--ink); color: var(--paper); border-radius: var(--r-sm); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.queries div { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.queries span { color: var(--yellow); display: block; }
+.maps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.map { border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 6px 12px; background: var(--surface); display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.map-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--ink); }
+.map code { font-size: 12.5px; }
+.map.new { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+footer.foot { padding: 14px var(--gutter) 28px; border-top: 1px solid var(--line); display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+footer.foot span { display: inline-flex; gap: 5px; align-items: center; }
+
+/* ─── Motion ─── */
+@keyframes fx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fx { animation: fx-in .45s cubic-bezier(.32,.72,.32,1) both; animation-delay: calc(var(--i, 0) * .55s); }
+@media (prefers-reduced-motion: reduce) { .fx { animation: none; } * { transition: none !important; } html { scroll-behavior: auto; } }
+
+@media (min-width: 1700px) {
+  .caption-text { font-size: 23px; }
+  .legend .hint { display: inline-flex; }
+  .tl { --row: 34px; grid-template-columns: 210px 1fr; }
+  .tl-label b { font-size: 16px; } .tl-label small, .tl-date, .tl-axis span, .tl-eom span { font-size: 12.5px; }
+  .rec dl { font-size: 14px; } .rec dt { font-size: 11.5px; }
+  .cons .card-body { font-size: 15.5px; min-height: 260px; } .bubble p, .cmd { font-size: 15.5px; } .qs button { font-size: 15px; }
+  .queries div { font-size: 12.5px; } .node small { font-size: 12px; } .ans-what { font-size: 15px; }
+  .block { font-size: 17px; } .links > div, .chain > button { font-size: 15px; }
+}
+@media (max-width: 768px) {
+  .stepbar-inner { flex-wrap: wrap; }
+  .scenes { flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; }
+  .edu-seg { flex-wrap: wrap; max-width: 100%; border-radius: var(--r-md); }
+  .formula { flex-direction: column; } .formula > span { align-self: flex-start; }
+  .caption-text { font-size: 17px; }
+  .answers, .chain { grid-template-columns: 1fr; }
+  .records, .links, .two, .consumers, .maps, .dates { grid-template-columns: 1fr; }
+  .onto { grid-template-columns: 1fr; } .onto > span { display: none; }
+  kbd, footer.foot { display: none; }
+  #inspector { flex-wrap: wrap; } .legend { justify-content: flex-start; }
+}
+
+/* ─── Interactive lesson: guide, tasks, controls ─── */
+.guide .card-head h2 { font-size: 21px; }
+.guide .card-body { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; align-items: start; }
+.guide-lead { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.guide-done { margin-top: 8px; font-size: 14.5px; }
+.tasks-box { border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--paper-2); padding: 8px 12px 10px; }
+.tasks-box .edu-overline { margin-bottom: 6px; }
+.tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.tasks li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--ink); }
+.tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong); display: inline-grid; place-items: center; background: var(--surface); margin-top: 1px; }
+.tick svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+li[data-done="true"] .tick { background: var(--green-soft); border-color: var(--green-soft); color: var(--green-ink); }
+li[data-done="true"] .tick svg { visibility: visible; }
+.tasks .cnt { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-left: 4px; white-space: nowrap; }
+.guide .card-foot { justify-content: space-between; flex-wrap: nowrap; }
+.msg { flex: 1; min-width: 0; font-size: 14px; line-height: 1.4; color: var(--ink); display: flex; gap: 8px; align-items: flex-start; }
+.msg .chip { margin-top: 1px; }
+.nav-btns { display: flex; gap: 8px; flex: none; }
+.scenes button .ok { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green-600); margin-right: 6px; vertical-align: 1px; }
+
+.report-closed { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); font-size: 15px; color: var(--ink);
+  box-shadow: var(--shadow-sm); transition: transform .12s, box-shadow .12s; }
+.opt:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.opt:active { transform: translateY(2px); box-shadow: none; }
+.opt.right { background: var(--green-soft); color: var(--green-ink); border-color: var(--green-soft); }
+.opt.wrong { background: var(--red-soft); color: var(--red-ink); border-color: var(--red-soft); }
+
+.snapbar { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 8px 16px; border-top: 1px dashed var(--line-2); font-size: 13.5px; color: var(--ink); }
+.snapbar label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.snapbar input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--ink); height: 24px; }
+.snapbar output { font-family: var(--font-display); font-weight: 700; font-size: 16px; min-width: 118px; }
+.snap { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 0 100%; }
+.snap span { border: 1px solid var(--line-2); background: var(--paper-2); border-radius: var(--r-pill); padding: 2px 10px; font-size: 13px; }
+.snap b { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.tl-cursor { position: absolute; top: 0; bottom: 22px; width: 0; border-left: 3px solid var(--ink); z-index: 4; pointer-events: none; }
+.tl-cursor span { position: absolute; bottom: -20px; left: 0; transform: translateX(-50%); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: var(--r-xs); white-space: nowrap; }
+.future { opacity: .25; }
+
+.fld { border: 1px solid transparent; background: transparent; padding: 1px 6px; margin-left: -6px; border-radius: var(--r-pill); font-family: var(--font-mono); font-size: inherit; color: var(--ink); text-align: left; white-space: nowrap; }
+.fld:hover { background: var(--paper-3); }
+.fld.sel { background: var(--ink); color: var(--paper); }
+.fld.hit { background: var(--yellow); color: var(--yellow-ink); border-color: var(--ink); }
+.units { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--ink); }
+.units input { width: 110px; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); font: inherit; font-family: var(--font-mono); background: var(--surface); color: var(--ink); }
+.docs { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.map .edu-seg button { font-size: 12.5px; padding: 4px 10px; }
+.connect { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  .guide .card-body, .opts { grid-template-columns: 1fr; }
+  .guide .card-foot { flex-wrap: wrap; }
+}
+
+.layers { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.layers li { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); color: var(--ink-3); background: var(--surface); white-space: nowrap; }
+.layers li { position: relative; }
+.layers li + li::before { content: "→"; position: absolute; left: -15px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+.layers li[data-state="built"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.layers li[data-state="current"] { background: var(--yellow); border-color: var(--ink); color: var(--yellow-ink); font-weight: 500; }
+.layers { gap: 4px 18px; }
+.queries button { display: block; width: 100%; text-align: left; background: transparent; border: 1px solid var(--ink-2); border-radius: var(--r-xs); padding: 4px 6px; color: var(--paper); font-family: var(--font-mono); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.queries button:hover { background: var(--ink-2); }
+.queries button[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.queries button[aria-pressed="true"] span { color: var(--ink); font-weight: 500; }
+.queries .hint { color: var(--paper); opacity: .8; font-size: 11.5px; }
+.trace { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.trace li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--surface); }
+.trace li .chip { justify-self: start; margin-top: 2px; }
+.trace li p { font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.trace li.back { background: var(--paper-2); }
+.trace code { overflow-wrap: anywhere; }
+.srcs { display: flex; gap: 6px; flex-wrap: wrap; }
+.srcs span { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 1px 9px; background: var(--paper-2); }
+@media (min-width: 1700px) { .layers li { font-size: 12px; } .trace li p { font-size: 15.5px; } .queries button { font-size: 12.5px; } .guide-lead { font-size: 18px; } .tasks li { font-size: 16px; } .msg { font-size: 16px; } }
+@media (max-width: 768px) { .trace li { grid-template-columns: 1fr; gap: 4px; } .guide .card-head { flex-wrap: wrap; } .layers { justify-content: flex-start; } }
+
+/* ─── Timeline v2: larger rows, larger marks, less text on the plot ─── */
+.tl { --row: 50px; grid-template-columns: 236px 1fr; padding: 26px 20px 4px; min-width: 780px; }
+.tl-label { padding-right: 14px; line-height: 1.25; gap: 1px; }
+.tl-label b { font-size: 15.5px; font-weight: 700; }
+.tl-label .tl-id { font-family: var(--font-mono); font-weight: 400; font-size: 11.5px; color: var(--ink-3); margin-left: 4px; }
+.tl-label small { font-family: var(--font-sans); font-size: 13px; color: var(--ink-2); }
+.tl-track { border-top: 1px solid var(--line); }
+.tl-track::before { border-top: 2px dotted var(--line-2); }
+.tl-labels .tl-label { border-top: 1px solid var(--line); }
+.dim { opacity: .38; }
+.tl-dec, .tl-eom { top: -22px; bottom: 28px; }
+.tl-cursor { top: -22px; bottom: 28px; }
+.tl-eom span { top: 2px; left: auto; right: 8px; font-size: 12px; font-family: var(--font-sans); font-weight: 600; background: var(--paper); border: 1px solid var(--ink); border-radius: var(--r-pill); padding: 0 8px; }
+.tl-month { position: absolute; top: -20px; font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); z-index: 1; }
+.tl-axis { height: 28px; border-top: 2px solid var(--ink); }
+.tl-axis span { top: 6px; font-size: 12.5px; color: var(--ink-2); }
+.tl-axis span::before { content: ""; position: absolute; left: 50%; top: -6px; height: 5px; border-left: 2px solid var(--ink); }
+.tl-bar { height: 10px; margin-top: -5px; border-radius: 5px; }
+.tl-bar.unclear { background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 14px); }
+.tl-bar.lit { height: 18px; margin-top: -9px; border-radius: 9px; }
+.mk { width: 34px; height: 34px; margin: -17px 0 0 -17px; font-size: 18px; box-shadow: 0 0 0 3px var(--paper); }
+.mk.sq { border-radius: 9px; }
+.mk svg { width: 19px; height: 19px; stroke-width: 2.2; }
+.mk.lit { transform: scale(1.12); box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+.legend .mk { box-shadow: none; }
+.legend .mk svg { width: 13px; height: 13px; }
+.legend { font-size: 14px; gap: 6px 16px; }
+.tl-date { font-family: var(--font-sans); font-weight: 600; font-size: 13.5px; padding: 1px 6px; }
+.tl-pend { font-size: 13.5px; padding: 4px 14px; }
+.tl-cursor span { display: none; }  /* the date is shown next to the slider */
+@media (min-width: 1700px) {
+  .tl { --row: 60px; grid-template-columns: 290px 1fr; }
+  .tl-label b { font-size: 18px; } .tl-label small { font-size: 15px; } .tl-label .tl-id { font-size: 13px; }
+  .tl-date, .tl-pend { font-size: 15.5px; } .tl-axis span, .tl-eom span { font-size: 14px; }
+  .mk { width: 40px; height: 40px; margin: -20px 0 0 -20px; } .mk svg { width: 22px; height: 22px; }
+  .legend { font-size: 15px; }
+}
+
+/* ─── Icon centring: one rule for every round or square mark ─── */
+.mk, .legend span.mk, .badge, .tick { display: inline-flex; align-items: center; justify-content: center; line-height: 1; padding: 0; gap: 0; }
+.mk svg, .badge svg, .badge .ic, .tick svg { display: block; flex: none; margin: 0; }
+
+/* ─── Timeline: day columns, events centred above their date ─── */
+.tl-grid { position: absolute; top: -22px; bottom: 28px; width: 0; border-left: 1px solid var(--line); }
+.tl-track::before { display: none; }
+.tl-axis span { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--ink); top: 5px; }
+.tl-axis span::before { display: none; }
+@media (min-width: 1700px) { .tl-axis span { font-size: 16px; } }
+</style>
+</head>
+<body class="edu">
+<header class="edu-header"><div class="edu-header-inner">
+  <img class="edu-logo" alt="edulab" src="edulab-mark-ink.png">
+  <span class="edu-wordmark">edulab</span>
+  <h1 class="edu-app-title" id="appTitle"></h1>
+  <div class="edu-seg" id="langSeg" role="group" aria-label="Język / Language">
+    <button type="button" data-act="lang" data-arg="pl">PL</button>
+    <button type="button" data-act="lang" data-arg="en">EN</button>
+  </div>
+</div></header>
+
+<div class="stepbar">
+  <div class="stepbar-inner">
+    <nav class="scenes" id="scenes"></nav>
+    <div class="transport"><button type="button" class="btn-ghost btn-sm" data-act="reset" id="resetBtn"></button></div>
+  </div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<main class="stage" id="stage"></main>
+<footer class="foot" id="foot"></footer>
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.57.0/dist/umd/lucide.min.js"
+  integrity="sha384-Qp5jsYqEgOGiWD8YMQ6yXIycASOePxr9mmbt+Ua0Wu1IScYxo0Pxf7o3Kx6NWJID"
+  crossorigin="anonymous" async></script>
+<script>
+'use strict';
+// ─── Constants: source records ──────────────────
+// Every number on screen is computed from these records. `stage` says when a record
+// arrives: 0 = from the start, 2 = first record of the new carrier, 3 = its second record.
+const SOURCES = {
+  crm: { accounts: [{ id: 'C-017', name: 'Fala Sp. z o.o.', nip: '586-123-45-67' }] },
+  erp: {
+    buyers: [{ id: 'N-884', name: 'FALA', nip: 'PL5861234567' }],
+    products: [{ sku: 'TUN-185', name: 'Tuńczyk w sosie własnym 185 g', packUnit: 'KAR', unitsPerPack: 12 }],
+    orders: [{ id: 'ZS/11/0412', buyer: 'N-884', sku: 'TUN-185', qty: 100, unit: 'KAR', createdAt: '2026-11-20T10:15', stage: 0 }],
+  },
+  wms: { issues: [
+    { doc: 'WZ/11/0871', order: 'ZS/11/0412', qty: 60, unit: 'KRT', tracking: 'PRZ-70431', carrier: 'transbaltyk', issuedAt: '2026-11-26T09:40', stage: 0 },
+    { doc: 'WZ/11/0902', order: 'ZS/11/0412', qty: 20, unit: 'KRT', tracking: 'PRZ-70502', carrier: 'transbaltyk', issuedAt: '2026-11-28T14:10', stage: 0 },
+    { doc: 'WZ/11/0889', order: 'ZS/11/0412', qty: 10, unit: 'KRT', tracking: 'NK-5521', carrier: 'nordkurier', issuedAt: '2026-11-27T07:30', stage: 2 },
+    { doc: 'WZ/11/0893', order: 'ZS/11/0412', qty: 10, unit: 'KRT', tracking: 'NK-5530', carrier: 'nordkurier', issuedAt: '2026-11-27T15:20', stage: 3 },
+  ] },
+  carriers: {
+    transbaltyk: { name: 'TransBałtyk', stage: 0, records: [
+      { tracking: 'PRZ-70431', status: 'DORĘCZONO', qty: '60 kartonów', place: 'Magazyn Gdynia', at: '2026-11-29T11:20', stage: 0 },
+      { tracking: 'PRZ-70502', status: 'DORĘCZONO', qty: '20 kartonów', place: 'Magazyn Gdynia', at: '2026-12-02T08:45', stage: 0 },
+    ] },
+    nordkurier: { name: 'NordKurier', stage: 2, records: [
+      { tracking: 'NK-5521', status: 'POD_OK', qty: '10 CTN', place: 'Magazyn Gdynia', at: '2026-11-28T10:05', stage: 2 },
+      { tracking: 'NK-5530', status: 'CLOSED', qty: '10 CTN', place: 'Magazyn Gdynia', at: '2026-11-28T16:40', stage: 3 },
+    ] },
+  },
+};
+// Status dictionary of the platform: which source status means which concept of the ontology.
+// The new carrier's statuses are mapped by the learner in the last step. A status with no
+// agreed meaning is never counted.
+const BASE_STATUS_MAP = { transbaltyk: { 'DORĘCZONO': 'confirmedDelivery' }, nordkurier: {} };
+// Only POD_OK is backed by the carrier documentation; mapping anything else to a delivery is a guess.
+const DOCUMENTED = { nordkurier: ['POD_OK'] };
+const UNIT_ALIASES = { kar: 'carton', krt: 'carton', karton: 'carton', kartony: 'carton', 'kartonów': 'carton', ctn: 'carton' };
+// Measures are defined on the ontology: which concept is summed and which date assigns it to a month.
+const MEASURES = {
+  'cans-ordered':   { entity: 'orders',     dateField: 'orderedAt' },
+  'cans-shipped':   { entity: 'shipments',  dateField: 'issuedAt' },
+  'cans-delivered': { entity: 'deliveries', dateField: 'receivedAt', onlyMeaning: 'confirmedDelivery' },
+};
+const CUSTOMER = 'C-017';
+const PERIOD = '2026-11';
+const NEXT_PERIOD = '2026-12';
+const PERIOD_END = '2026-11-30T23:59';
+const NOW = '2026-12-03T09:00';
+const AXIS_FROM = '2026-11-19T00:00';
+const AXIS_TO = '2026-12-04T00:00';
+const CURSOR_DAYS = 15;          // 19 November .. 3 December
+const CURSOR_START = 1;          // 20 November
+const SCENES = ['question', 'answers', 'platform', 'ontology', 'api', 'finale'];
+const LINK_TAGS = ['nip', 'ord', 'trk'];
+const REL_IDS = ['placed', 'fulfils', 'confirms', 'place'];
+const CONSUMERS = ['dash', 'asst', 'agent'];
+const LAYERS = ['sources', 'platform', 'ontology', 'api', 'uses'];
+// Which layers exist at each step, and which one the step is about.
+const SCENE_LAYERS = { question: { built: 0, cur: [] }, answers: { built: 1, cur: ['sources'] }, platform: { built: 2, cur: ['platform'] }, ontology: { built: 3, cur: ['ontology'] }, api: { built: 5, cur: ['api', 'uses'] }, finale: { built: 5, cur: ['sources'] } };
+const LAYER_TONE = { uses: 'tone-ink', api: 'tone-yellow', ontology: 'tone-grape', platform: 'tone-blue', sources: 'tone-green' };
+const STORE_KEY = 'jf3o-progress-v2';
+const SYS = {
+  crm:     { tone: 'tone-yellow', icon: 'users' },
+  erp:     { tone: 'tone-grape',  icon: 'clipboard-list' },
+  wms:     { tone: 'tone-blue',   icon: 'warehouse' },
+  carrier: { tone: 'tone-green',  icon: 'truck' },
+};
+const GLYPH = {
+  order: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg>',
+  issue: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+};
+const MONTHS = {
+  pl: { gen: ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'], short: ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'] },
+  en: { gen: ['January','February','March','April','May','June','July','August','September','October','November','December'], short: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] },
+};
+
+// ─── Translations (T + t) ───────────────────────
+const T = {
+  pl: {
+    title: 'Jedna firma, trzy odpowiedzi',
+    scene_question: 'Pytanie', scene_answers: 'Obecne systemy', scene_platform: 'Platforma danych', scene_ontology: 'Ontologia', scene_api: 'API i zastosowania', scene_finale: 'Nowy przewoźnik',
+    layer_sources: 'Systemy źródłowe', layer_platform: 'Platforma danych', layer_ontology: 'Ontologia', layer_api: 'API', layer_uses: 'Zastosowania', layers_nav: 'Warstwy',
+    task_api_trace: 'Włącz „Pokaż zapytanie” i kliknij dowolne zapytanie, żeby prześledzić jego drogę przez warstwy',
+    tr_title: 'Droga zapytania przez warstwy', tr_close: 'Zamknij', tr_hint: 'Kliknij zapytanie, żeby prześledzić jego drogę przez warstwy.',
+    tr_uses_dash: 'Pulpit zarządu potrzebuje liczby do kafelka.', tr_uses_asst: 'Asystent zbiera fakty do odpowiedzi.', tr_uses_agent: 'Agent sprawdza stan przed działaniem.',
+    'tr_m_cans-delivered': 'Miara „puszki dostarczone”: suma pojęcia Doręczenie o znaczeniu „potwierdzone doręczenie”, w puszkach.',
+    'tr_m_cans-shipped': 'Miara „puszki wysłane”: suma pojęcia Wysyłka, w puszkach.', 'tr_m_cans-ordered': 'Miara „puszki zamówione”: suma pojęcia Zamówienie, w puszkach.',
+    tr_assign: 'Okres {period}: przypisanie według {f}.', tr_by_order: 'daty zamówienia',
+    tr_customer: 'Klient {crm} to w ERP nabywca {erp} (NIP {nip}).',
+    tr_row_order: '{id}: {c} kartonów × {k} = {n} puszek.', tr_row_ship: '{id}: wydanie {doc}, {c} kartonów × {k} = {n} puszek.',
+    tr_row_deliv: '{id}: status {status} → potwierdzone doręczenie, „{raw}” × {k} = {n} puszek.', tr_row_skip: '{id}: status {status} nie ma uzgodnionego znaczenia, rekord pominięto.',
+    tr_ship_state: 'Pojęcie Wysyłka i jej stan na {d}: odebrana, gdy istnieje potwierdzone Doręczenie nie późniejsze niż ten dzień.',
+    tr_st_delivered: '{id}: wydanie {doc} {i}, odbiór {r}.', tr_st_inTransit: '{id}: wydanie {doc} {i}, brak odbioru do tego dnia.', tr_st_unclear: '{id}: wydanie {doc} {i}, rekord ze statusem {status} bez uzgodnionego znaczenia.',
+    tr_back: 'Wynik wraca tą samą drogą: {r}',
+    step_of: 'Krok {n} z {N}', cans: 'puszek', cartons: 'kartonów', scenes_nav: 'Kroki',
+    todo: 'Do zrobienia', next: 'Dalej', back: 'Wstecz', reset: 'Od nowa', reset_sure: 'Na pewno? Usuń postęp',
+    k_step: 'poprzedni i następny krok', k_ans: 'odpowiedź w pytaniu', msg_ok: 'dobrze', msg_bad: 'jeszcze nie', msg_info: 'wskazówka', msg_warn: 'uwaga',
+    lead_question: 'Dyrektor sprzedaży Rybex chce znać jedną liczbę. Firma ma trzy raporty. Sprawdź, co odpowie każdy z nich.',
+    task_question_open: 'Otwórz wszystkie trzy raporty', task_question_answer: 'Wskaż, która odpowiedź jest poprawna',
+    done_question: 'Każda liczba pochodzi z poprawnych danych. Kłopot zaczął się wtedy, gdy trzy różne zdarzenia podpisano jednym słowem: „dostarczono”.',
+    lead_answers: 'Dziś każdy raport czyta dane ze swojego systemu: ERP, magazynu albo przewoźnika. To oś czasu jednego zamówienia na 100 kartonów po 12 puszek. Sprawdź na niej, co zapisał każdy system.',
+    task_answers_eom: 'Przesuń suwak daty na 30 listopada, czyli na koniec miesiąca', task_answers_tiles: 'Kliknij każdą z trzech liczb i zobacz jej zdarzenia na osi', task_answers_diffs: 'Kliknij obie różnice między liczbami',
+    done_answers: 'Raporty policzyły trzy różne zdarzenia: zamówienie, wydanie z magazynu i odbiór. Na koniec miesiąca {transit} puszek było w drodze, a {pending} czekało na wysyłkę.',
+    lead_platform: 'To oryginalne rekordy z czterech systemów. Ten sam klient ma w nich różne numery i nazwy. Zrób to, co robi platforma danych: połącz rekordy.',
+    task_platform_links: 'Znajdź trzy pary pól, które łączą rekordy: kliknij pole w jednym rekordzie, a potem pole z tą samą informacją w drugim', task_platform_units: 'Przelicz „60 kartonów” z rekordu przewoźnika na puszki',
+    done_platform: 'Platforma łączy rekordy z różnych systemów, uzgadnia formaty i jednostki oraz zachowuje ślad do źródła. Zostaje decyzja biznesowa: co firma rozumie przez „dostarczenie”?',
+    lead_ontology: 'Rekordy są połączone. Teraz nadajemy im znaczenie: pojęcia, relacje między nimi i miarę, którą firma uznaje za wspólną.',
+    task_ontology_meaning: 'Włącz warstwę „Pokaż znaczenie”', task_ontology_rels: 'Kliknij każdą z czterech relacji i zobacz jej przykład na osi',
+    task_ontology_assign: 'W mierze zmień przypisanie na datę wydania i porównaj wynik', task_ontology_month: 'Sprawdź wynik miary za grudzień',
+    done_ontology: 'Ontologia porządkuje pojęcia i relacje. Miara korzysta z nich, żeby policzyć wynik. Uzgodniona definicja przypisuje puszki do miesiąca według daty odbioru.',
+    lead_api: 'Z jednego API korzystają trzy zastosowania: pulpit zarządu, asystent AI i agent. Sprawdź, o co pyta każde z nich i jak zapytanie przechodzi przez warstwy aż do rekordów.',
+    task_api_dash: 'Kliknij kafelek pulpitu i otwórz dostawę', task_api_ask: 'Zadaj pytanie asystentowi', task_api_agent: 'Uruchom agenta',
+    done_api: 'Każde zapytanie przechodzi tę samą drogę: API, ontologia, platforma danych, systemy źródłowe. Wyniki są spójne, bo definicje leżą w jednym miejscu, a nie w trzech osobnych raportach.',
+    lead_finale: 'Dołącza nowy przewoźnik, NordKurier. Jego system ma własne statusy. Podłącz źródło i zdecyduj, co te statusy znaczą.',
+    task_finale_connect: 'Podłącz przewoźnika NordKurier', task_finale_pod: 'Przypisz znaczenie statusowi POD_OK',
+    task_finale_closed: 'Odbierz kolejny rekord i zdecyduj, co zrobić ze statusem CLOSED', task_finale_check: 'Zapytaj asystenta o przesyłkę NK-5530 i uruchom agenta',
+    done_finale: 'Źródło podłączono raz, a pulpit, asystent i agent od razu korzystają z jego danych. Gdy znaczenia statusu nie da się potwierdzić, wszyscy widzą tę samą granicę pewności. Dalej decyduje człowiek.',
+    ask_who: 'Dyrektor sprzedaży Rybex pyta', ask_q: '„Ile puszek dostarczyliśmy klientowi Fala w listopadzie?”',
+    rep_ordered: 'Raport sprzedaży', rep_shipped: 'Pulpit logistyki', rep_delivered: 'Raport doręczeń', rep_open: 'Otwórz raport',
+    delivered_word: 'Dostarczono',
+    quiz_q: 'Która odpowiedź jest poprawna?', quiz_all: 'Każda pochodzi z poprawnych danych',
+    quiz_wrong: 'Ta liczba jest poprawna, ale pozostałe też. Każdy raport policzył coś innego.', quiz_right: 'Tak. Trzy raporty liczą trzy różne zdarzenia i wszystkie nazywają je tak samo.',
+    real_ordered: 'zamówiono', real_shipped: 'wysłano', real_delivered: 'odebrano w listopadzie',
+    sys_ordered: 'ERP · przyjęcie zamówienia', sys_shipped: 'Magazyn · wydanie towaru', sys_delivered: 'Przewoźnik · potwierdzenie odbioru',
+    what_ordered: 'Klient zamówił {c} kartonów.', what_shipped: 'Magazyn wydał {list} kartonów w kolejnych wysyłkach.', what_delivered: 'Klient odebrał {c} kartonów {d}. Reszta dotarła po końcu miesiąca.',
+    tile_hint: 'Kliknij liczbę, żeby zobaczyć, co policzył ten raport.',
+    diff_pending: 'czeka na wysyłkę', diff_transit: 'w drodze',
+    msg_diff_transit: 'To jedna wysyłka: {n} puszek wydanych w listopadzie i odebranych w grudniu.', msg_diff_pending: 'Te {n} puszek z zamówienia na koniec listopada nadal było w magazynie.',
+    msg_eom: 'Koniec listopada: liczby na osi zgadzają się z trzema raportami.',
+    snap_label: 'Stan na koniec dnia', snap_ordered: 'zamówione', snap_issued: 'wydane z magazynu', snap_received: 'odebrane przez klienta', snap_transit: 'w drodze', snap_waiting: 'czeka w magazynie',
+    tl_title: 'Oś czasu zamówienia', tl_order: 'Zamówienie', tl_ship: 'Wysyłka {n}', tl_pending: 'Czeka na wysyłkę',
+    tl_eom: 'koniec listopada', tl_pend_chip: 'na koniec listopada nadal w magazynie',
+    leg_order: 'ERP: zamówienie', leg_issue: 'Magazyn: wydanie', leg_recv: 'Przewoźnik: potwierdzony odbiór', leg_unclear: 'status bez znaczenia',
+    insp_hint: 'kliknij zdarzenie, żeby zobaczyć rekord', insp_close: 'Zamknij rekord',
+    insp_order: 'nabywca {buyer} · {c} {u} × {k} = {n} puszek', insp_issue: 'przesyłka {trk} · {c} {u} × {k} = {n} puszek',
+    insp_recv: 'status {status} → potwierdzone doręczenie · „{raw}” × {k} = {n} puszek · {place}', insp_unclear: 'status {status} → znaczenie wymaga potwierdzenia · „{raw}” · nie wliczono',
+    sys_crm: 'CRM', sys_erp: 'ERP', sys_wms: 'Magazyn', sys_carrier: 'Przewoźnik',
+    rec_crm: 'CRM: konto', rec_erp: 'ERP: zamówienie', rec_wms: 'Magazyn: wydanie', rec_carrier: 'Przewoźnik: odbiór',
+    f_account: 'konto', f_name: 'nazwa', f_nip: 'NIP', f_buyer: 'nabywca', f_order: 'zamówienie', f_qty: 'ilość', f_card: 'karta produktu',
+    f_doc: 'dokument', f_trk: 'przesyłka', f_issued: 'wydano', f_status: 'status', f_place: 'miejsce', f_recv: 'odebrano', pcs: 'szt.',
+    msg_pick: 'Teraz kliknij w innym rekordzie pole z tą samą informacją.', msg_same_sys: 'Wybierz pola z dwóch różnych rekordów.',
+    msg_link_nip: 'To ten sam NIP. Zapis się różni ({a} i {b}), ale po ujednoliceniu wychodzi {nip}. Konto CRM i nabywca ERP to jeden klient.',
+    msg_link_ord: 'Ten sam numer zamówienia łączy zamówienie w ERP z wydaniem z magazynu.', msg_link_trk: 'Ten sam numer przesyłki łączy wydanie z magazynu z potwierdzeniem odbioru.',
+    msg_bad_names: 'Te wartości się różnią ({a} i {b}). Po nazwie ani po numerze klienta tych rekordów nie połączysz.',
+    msg_bad_place: '„{place}” to miejsce dostawy, a nie identyfikator klienta. Platforma zostawia je jako adres.',
+    msg_bad_generic: 'Te pola nie zawierają tej samej informacji. Szukaj wartości, która powtarza się w dwóch systemach.',
+    units_q: 'Przewoźnik zapisał „{raw}”. Ile to puszek?', units_check: 'Sprawdź', units_label: 'Liczba puszek',
+    msg_units_bad: 'Jeszcze nie. Przelicznik znajdziesz w karcie produktu w rekordzie ERP.', msg_units_ok: 'Zgadza się. Platforma pokazuje obok siebie wartość źródłową i wynik.',
+    u_src: 'wartość źródłowa, przewoźnik', u_card: 'przelicznik z karty produktu {sku}', u_out: 'wynik platformy', u_cans_per: 'puszek w kartonie',
+    chain_title: 'Platforma składa z nich jedną historię dostawy. Kliknij zdarzenie, żeby zobaczyć je na osi.', ch_order: 'Zamówienie', ch_issue: 'Wydanie z magazynu', ch_recv: 'Potwierdzenie odbioru',
+    links_left: 'Połączone pary pól: {n} z 3',
+    meaning_btn: 'Pokaż znaczenie', meaning_off: 'Same rekordy: widać identyfikatory, nie widać, co znaczą.',
+    c_customer: 'Klient', c_order: 'Zamówienie', c_shipment: 'Wysyłka', c_delivery: 'Doręczenie', c_place: 'Miejsce dostawy',
+    rel_placed: 'klient składa zamówienie', rel_fulfils: 'wysyłka realizuje część zamówienia', rel_confirms: 'doręczenie potwierdza odbiór ilości', rel_place: 'doręczenie następuje w miejscu dostawy',
+    rel_hint: 'Kliknij relację, żeby zobaczyć jej przykład na osi czasu.',
+    ex_placed: 'Przykład: {name} składa zamówienie {id} na {c} kartonów.', ex_fulfils: 'Przykład: wysyłka {trk} realizuje {c} ze {total} kartonów zamówienia {id}.',
+    ex_confirms: 'Przykład: doręczenie z {d} potwierdza odbiór {c} kartonów z wysyłki {trk}.', ex_place: 'Przykład: odbiór potwierdzono w miejscu dostawy „{place}”. To adres klienta {name}.',
+    dates_title: 'Dwie daty przesyłki {trk}', date_issued: 'Data wydania', date_recv: 'Data doręczenia',
+    date_issued_q: '„Kiedy towar opuścił magazyn?”', date_recv_q: '„Kiedy klient go odebrał?”',
+    m_title: 'Miara: puszki dostarczone w miesiącu', m_what: 'co sumujemy', m_what_v: 'ilości potwierdzone odbiorem', m_unit: 'jednostka', m_unit_v: 'puszki',
+    m_month: 'miesiąc', m_assign: 'przypisanie według', m_by_recv: 'daty odbioru', m_by_issue: 'daty wydania',
+    m_nov: 'listopad', m_dec: 'grudzień', m_agreed: 'uzgodniona definicja', m_other: 'inna definicja, inne pytanie',
+    msg_assign: 'Według daty wydania listopad dostaje też puszki odebrane w grudniu. To inna miara: odpowiada na pytanie, ile wysłano.',
+    msg_month: 'Puszki odebrane 2 grudnia liczą się do grudnia. Nic nie ginie, zmienia się tylko miesiąc.',
+    api_band: 'Wszystkie trzy wywołują tę samą warstwę API. Asystent i agent są symulowane: odpowiadają wynikami API.',
+    show_q: 'Pokaż zapytanie', no_q: 'Jeszcze nic nie wywołano.', q_events: '{n} zdarz.',
+    d_title: 'Pulpit zarządu', d_kpi: 'Dostarczono w listopadzie', d_open_hint: 'Kliknij kafelek, żeby zobaczyć dostawy.',
+    d_excluded: 'Poza wynikiem: {id} ({n} puszek). Znaczenie statusu wymaga potwierdzenia.', d_guess: 'Wliczono {id} ({n} puszek) na podstawie zgadniętego znaczenia statusu {status}.',
+    as_title: 'Asystent AI', as_pick: 'Wybierz pytanie.', as_evidence: 'Pokaż potwierdzenie',
+    q_gap: 'Dlaczego wysłaliśmy {a}, a dostarczyliśmy {b}?', q_growth: 'Dlaczego wynik wzrósł z {a} do {b}?', q_closed: 'Czy przesyłka {id} została doręczona?',
+    a_gap_intro: 'Różnica to {n} puszek.', a_gap_none: 'Nie ma różnicy: wszystko, co wysłano w listopadzie, ma potwierdzony odbiór w listopadzie.',
+    a_gap_late: 'Przesyłka {id}: {c} kartonów × {k} = {n} puszek. Magazyn wydał ją {i}, klient odebrał {r}, czyli po końcu listopada. Te puszki liczą się do grudnia.',
+    a_gap_unclear: 'Przesyłka {id}: {n} puszek. Rekord przewoźnika ma status {status}, a jego znaczenie wymaga potwierdzenia. Nie wliczam jej do dostarczonych.',
+    a_gap_transit: 'Przesyłka {id}: {n} puszek nadal w drodze.',
+    a_growth: 'Wynik wzrósł o {g} puszek. Doszło nowe źródło: {carrier}. Rekord {id} ma status {status}, który platforma odwzorowuje na pojęcie „potwierdzone doręczenie”.',
+    a_growth2: '{c} kartonów × {k} = {g} puszek, odbiór {d}. Razem {a} + {g} = {b}.',
+    a_closed: 'Nie mam pewności. Rekord {id} ma status {status}, a jego znaczenie wymaga potwierdzenia.', a_closed2: 'Nie wliczam tych {n} puszek. Wynik za listopad: {b}.',
+    a_guess: 'Liczę ją jako dostarczoną, bo status {status} przypisano do pojęcia „potwierdzone doręczenie”. Dokumentacja przewoźnika tego nie potwierdza.', a_guess2: 'Jeśli towar nie dotarł, wynik {b} jest zawyżony o {n} puszek.',
+    ag_title: 'Agent', ag_cmd: '„Przygotuj listę listopadowych wysyłek bez potwierdzenia odbioru na koniec miesiąca”', ag_run: 'Uruchom agenta',
+    ag_done_list: 'Odebrane do 30 listopada: {ids}.', ag_find: 'Bez potwierdzenia odbioru na 30 listopada: {n} ({ids}).', ag_none: 'Bez potwierdzenia odbioru na 30 listopada: 0.',
+    ag_delivered: '{id}: stan aktualny (3 grudnia): odebrana {d}. Monit niepotrzebny.',
+    ag_unclear: '{id}: status {status}. Znaczenie statusu wymaga potwierdzenia. Nie wysyłam monitu do klienta, pytanie trafia do opiekuna danych.',
+    ag_transit: '{id}: nadal bez odbioru. Przygotowuję monit.', ag_end: 'Wysłane wiadomości: {m}. Pytania do opiekuna danych: {e}.',
+    map_confirmed: 'potwierdzone doręczenie', map_unknown: 'wymaga potwierdzenia', map_new: 'nowe', map_pick: 'Co oznacza ten status?',
+    doc_POD_OK: 'Dokumentacja przewoźnika: odbiorca podpisał potwierdzenie odbioru towaru.', doc_CLOSED: 'Dokumentacja przewoźnika: sprawa zamknięta w systemie.', 'doc_DORĘCZONO': 'Status uzgodniony przy pierwszym podłączeniu.',
+    connect_text: 'NordKurier wozi część zamówień Fali. Jego rekordy nie trafiają jeszcze na platformę.', connect_btn: 'Podłącz NordKurier', more_btn: 'Odbierz kolejny rekord', more_wait: 'Najpierw zdecyduj o statusie POD_OK.',
+    msg_connected: 'Źródło podłączone. Przyszedł rekord ze statusem POD_OK. Platforma go nie liczy, dopóki status nie ma znaczenia.',
+    msg_pod_ok: 'POD_OK liczy się teraz jako potwierdzone doręczenie. Wynik rośnie o {n} puszek w pulpicie, u asystenta i u agenta.',
+    msg_pod_unknown: 'Dokumentacja mówi, że odbiorca podpisał potwierdzenie odbioru. Ten status można bezpiecznie przypisać.',
+    msg_second: 'Przyszedł drugi rekord, ze statusem CLOSED. Przeczytaj, co mówi o nim dokumentacja.',
+    msg_closed_guess: 'To zgadywanie. Dokumentacja mówi tylko o zamknięciu sprawy. Jeśli towar nie dotarł, wynik jest zawyżony o {n} puszek.',
+    msg_closed_unknown: 'Dobrze. Rekord zostaje poza wynikiem, dopóki przewoźnik nie potwierdzi, co oznacza ten status.',
+  },
+  en: {
+    title: 'One company, three answers',
+    scene_question: 'Question', scene_answers: 'Current systems', scene_platform: 'Data platform', scene_ontology: 'Ontology', scene_api: 'API and uses', scene_finale: 'New carrier',
+    layer_sources: 'Source systems', layer_platform: 'Data platform', layer_ontology: 'Ontology', layer_api: 'API', layer_uses: 'Uses', layers_nav: 'Layers',
+    task_api_trace: 'Switch on "Show query" and click any query to trace its way through the layers',
+    tr_title: 'A query on its way through the layers', tr_close: 'Close', tr_hint: 'Click a query to trace its way through the layers.',
+    tr_uses_dash: 'The executive dashboard needs a number for its tile.', tr_uses_asst: 'The assistant collects facts for its answer.', tr_uses_agent: 'The agent checks the state before acting.',
+    'tr_m_cans-delivered': 'Measure "cans delivered": the sum of the concept Delivery with the meaning "confirmed delivery", in cans.',
+    'tr_m_cans-shipped': 'Measure "cans shipped": the sum of the concept Shipment, in cans.', 'tr_m_cans-ordered': 'Measure "cans ordered": the sum of the concept Order, in cans.',
+    tr_assign: 'Period {period}: assigned by {f}.', tr_by_order: 'order date',
+    tr_customer: 'Customer {crm} is buyer {erp} in the ERP (tax ID {nip}).',
+    tr_row_order: '{id}: {c} cartons × {k} = {n} cans.', tr_row_ship: '{id}: goods issue {doc}, {c} cartons × {k} = {n} cans.',
+    tr_row_deliv: '{id}: status {status} → confirmed delivery, "{raw}" × {k} = {n} cans.', tr_row_skip: '{id}: status {status} has no agreed meaning, record skipped.',
+    tr_ship_state: 'The concept Shipment and its state as of {d}: received when a confirmed Delivery exists no later than that day.',
+    tr_st_delivered: '{id}: goods issue {doc} on {i}, received on {r}.', tr_st_inTransit: '{id}: goods issue {doc} on {i}, not received by that day.', tr_st_unclear: '{id}: goods issue {doc} on {i}, a record with the status {status} that has no agreed meaning.',
+    tr_back: 'The result travels back the same way: {r}',
+    step_of: 'Step {n} of {N}', cans: 'cans', cartons: 'cartons', scenes_nav: 'Steps',
+    todo: 'To do', next: 'Next', back: 'Back', reset: 'Restart', reset_sure: 'Sure? Clear progress',
+    k_step: 'previous and next step', k_ans: 'answer in the question', msg_ok: 'correct', msg_bad: 'not yet', msg_info: 'hint', msg_warn: 'careful',
+    lead_question: 'The sales director at Rybex wants one number. The company has three reports. Check what each of them answers.',
+    task_question_open: 'Open all three reports', task_question_answer: 'Pick the answer that is correct',
+    done_question: 'Each number comes from correct data. The trouble began when three different events got the same word: "delivered".',
+    lead_answers: 'Today each report reads its own system: the ERP, the warehouse or the carrier. This is the timeline of one order for 100 cartons of 12 cans. Use it to check what each system recorded.',
+    task_answers_eom: 'Move the date slider to 30 November, the end of the month', task_answers_tiles: 'Click each of the three numbers and see its events on the timeline', task_answers_diffs: 'Click both gaps between the numbers',
+    done_answers: 'The reports counted three different events: the order, the goods issue and the receipt. At month end {transit} cans were in transit and {pending} were waiting to be shipped.',
+    lead_platform: 'These are original records from four systems. The same customer has different numbers and names in them. Do what a data platform does: link the records.',
+    task_platform_links: 'Find three pairs of fields that link the records: click a field in one record, then the field with the same information in another', task_platform_units: 'Convert "60 kartonów" (cartons) from the carrier record into cans',
+    done_platform: 'The platform links records from different systems, aligns formats and units, and keeps the trail back to the source. A business decision remains: what does the company mean by "delivered"?',
+    lead_ontology: 'The records are linked. Now we give them meaning: concepts, relations between them, and a measure the company treats as shared.',
+    task_ontology_meaning: 'Switch on the "Show meaning" layer', task_ontology_rels: 'Click each of the four relations and see its example on the timeline',
+    task_ontology_assign: 'In the measure, change the assignment to the issue date and compare the result', task_ontology_month: 'Check the measure for December',
+    done_ontology: 'The ontology orders concepts and relations. The measure uses them to compute a result. The agreed definition assigns cans to a month by the receipt date.',
+    lead_api: 'Three uses share one API: an executive dashboard, an AI assistant and an agent. Check what each of them asks for and how a query travels through the layers down to the records.',
+    task_api_dash: 'Click the dashboard tile and open the delivery', task_api_ask: 'Ask the assistant a question', task_api_agent: 'Run the agent',
+    done_api: 'Every query takes the same way: API, ontology, data platform, source systems. The results agree because the definitions live in one place, not in three separate reports.',
+    lead_finale: 'A new carrier joins, NordKurier. Its system has its own statuses. Connect the source and decide what these statuses mean.',
+    task_finale_connect: 'Connect the carrier NordKurier', task_finale_pod: 'Give the status POD_OK a meaning',
+    task_finale_closed: 'Receive the next record and decide what to do with the status CLOSED', task_finale_check: 'Ask the assistant about shipment NK-5530 and run the agent',
+    done_finale: 'The source was connected once, and the dashboard, the assistant and the agent use its data at once. When the meaning of a status cannot be confirmed, all of them see the same limit of certainty. From here a person decides.',
+    ask_who: 'The sales director at Rybex asks', ask_q: '"How many cans did we deliver to Fala in November?"',
+    rep_ordered: 'Sales report', rep_shipped: 'Logistics dashboard', rep_delivered: 'Delivery report', rep_open: 'Open the report',
+    delivered_word: 'Delivered',
+    quiz_q: 'Which answer is correct?', quiz_all: 'Each comes from correct data',
+    quiz_wrong: 'This number is correct, but so are the others. Each report counted something different.', quiz_right: 'Yes. Three reports count three different events and all give them the same name.',
+    real_ordered: 'ordered', real_shipped: 'shipped', real_delivered: 'received in November',
+    sys_ordered: 'ERP · order accepted', sys_shipped: 'Warehouse · goods issued', sys_delivered: 'Carrier · proof of delivery',
+    what_ordered: 'The customer ordered {c} cartons.', what_shipped: 'The warehouse issued {list} cartons in consecutive shipments.', what_delivered: 'The customer received {c} cartons on {d}. The rest arrived after month end.',
+    tile_hint: 'Click the number to see what this report counted.',
+    diff_pending: 'waiting to ship', diff_transit: 'in transit',
+    msg_diff_transit: 'It is one shipment: {n} cans issued in November and received in December.', msg_diff_pending: 'These {n} cans of the order were still in the warehouse at the end of November.',
+    msg_eom: 'End of November: the numbers on the timeline match the three reports.',
+    snap_label: 'State at the end of', snap_ordered: 'ordered', snap_issued: 'issued from the warehouse', snap_received: 'received by the customer', snap_transit: 'in transit', snap_waiting: 'waiting in the warehouse',
+    tl_title: 'Order timeline', tl_order: 'Order', tl_ship: 'Shipment {n}', tl_pending: 'Waiting to ship',
+    tl_eom: 'end of November', tl_pend_chip: 'still in the warehouse at the end of November',
+    leg_order: 'ERP: order', leg_issue: 'Warehouse: goods issue', leg_recv: 'Carrier: confirmed receipt', leg_unclear: 'status with no meaning',
+    insp_hint: 'click an event to see its record', insp_close: 'Close the record',
+    insp_order: 'buyer {buyer} · {c} {u} × {k} = {n} cans', insp_issue: 'shipment {trk} · {c} {u} × {k} = {n} cans',
+    insp_recv: 'status {status} → confirmed delivery · "{raw}" × {k} = {n} cans · {place}', insp_unclear: 'status {status} → meaning needs confirmation · "{raw}" · not counted',
+    sys_crm: 'CRM', sys_erp: 'ERP', sys_wms: 'Warehouse', sys_carrier: 'Carrier',
+    rec_crm: 'CRM: account', rec_erp: 'ERP: order', rec_wms: 'Warehouse: issue', rec_carrier: 'Carrier: receipt',
+    f_account: 'account', f_name: 'name', f_nip: 'tax ID', f_buyer: 'buyer', f_order: 'order', f_qty: 'quantity', f_card: 'product card',
+    f_doc: 'document', f_trk: 'shipment', f_issued: 'issued', f_status: 'status', f_place: 'place', f_recv: 'received', pcs: 'pcs',
+    msg_pick: 'Now click the field with the same information in another record.', msg_same_sys: 'Pick fields from two different records.',
+    msg_link_nip: 'It is the same tax ID. The format differs ({a} and {b}), but once aligned it is {nip}. The CRM account and the ERP buyer are one customer.',
+    msg_link_ord: 'The same order number links the ERP order to the goods issue.', msg_link_trk: 'The same tracking number links the goods issue to the proof of delivery.',
+    msg_bad_names: 'These values differ ({a} and {b}). You cannot link these records by name or by customer number.',
+    msg_bad_place: '"{place}" is a delivery place, not a customer identifier. The platform keeps it as an address.',
+    msg_bad_generic: 'These fields do not hold the same information. Look for a value that repeats in two systems.',
+    units_q: 'The carrier wrote "{raw}" (cartons). How many cans is that?', units_check: 'Check', units_label: 'Number of cans',
+    msg_units_bad: 'Not yet. The conversion is on the product card in the ERP record.', msg_units_ok: 'Right. The platform shows the source value next to the result.',
+    u_src: 'source value, carrier', u_card: 'conversion from product card {sku}', u_out: 'platform result', u_cans_per: 'cans per carton',
+    chain_title: 'The platform joins them into one delivery story. Click an event to see it on the timeline.', ch_order: 'Order', ch_issue: 'Goods issue', ch_recv: 'Proof of delivery',
+    links_left: 'Linked field pairs: {n} of 3',
+    meaning_btn: 'Show meaning', meaning_off: 'Records only: you see identifiers, not what they mean.',
+    c_customer: 'Customer', c_order: 'Order', c_shipment: 'Shipment', c_delivery: 'Delivery', c_place: 'Delivery place',
+    rel_placed: 'customer places an order', rel_fulfils: 'shipment fulfils part of an order', rel_confirms: 'delivery confirms a received quantity', rel_place: 'delivery happens at a delivery place',
+    rel_hint: 'Click a relation to see its example on the timeline.',
+    ex_placed: 'Example: {name} places order {id} for {c} cartons.', ex_fulfils: 'Example: shipment {trk} fulfils {c} of the {total} cartons of order {id}.',
+    ex_confirms: 'Example: the delivery of {d} confirms receipt of {c} cartons from shipment {trk}.', ex_place: 'Example: receipt was confirmed at the delivery place "{place}". It is an address of the customer {name}.',
+    dates_title: 'Two dates of shipment {trk}', date_issued: 'Issue date', date_recv: 'Delivery date',
+    date_issued_q: '"When did the goods leave the warehouse?"', date_recv_q: '"When did the customer receive them?"',
+    m_title: 'Measure: cans delivered in a month', m_what: 'what we sum', m_what_v: 'quantities confirmed by receipt', m_unit: 'unit', m_unit_v: 'cans',
+    m_month: 'month', m_assign: 'assigned by', m_by_recv: 'receipt date', m_by_issue: 'issue date',
+    m_nov: 'November', m_dec: 'December', m_agreed: 'agreed definition', m_other: 'another definition, another question',
+    msg_assign: 'By issue date, November also gets the cans received in December. That is a different measure: it answers how much was shipped.',
+    msg_month: 'The cans received on 2 December count for December. Nothing is lost, only the month changes.',
+    api_band: 'All three call the same API layer. The assistant and the agent are simulated: they answer with API results.',
+    show_q: 'Show query', no_q: 'No calls yet.', q_events: '{n} events',
+    d_title: 'Executive dashboard', d_kpi: 'Delivered in November', d_open_hint: 'Click the tile to see the deliveries.',
+    d_excluded: 'Not counted: {id} ({n} cans). The meaning of the status needs confirmation.', d_guess: 'Counted {id} ({n} cans) based on a guessed meaning of the status {status}.',
+    as_title: 'AI assistant', as_pick: 'Pick a question.', as_evidence: 'Show the proof',
+    q_gap: 'Why did we ship {a} but deliver {b}?', q_growth: 'Why did the result rise from {a} to {b}?', q_closed: 'Was shipment {id} delivered?',
+    a_gap_intro: 'The gap is {n} cans.', a_gap_none: 'There is no gap: everything shipped in November has a confirmed receipt in November.',
+    a_gap_late: 'Shipment {id}: {c} cartons × {k} = {n} cans. The warehouse issued it on {i}, the customer received it on {r}, after the end of November. These cans count for December.',
+    a_gap_unclear: 'Shipment {id}: {n} cans. The carrier record has the status {status}, and its meaning needs confirmation. I do not count it as delivered.',
+    a_gap_transit: 'Shipment {id}: {n} cans still in transit.',
+    a_growth: 'The result rose by {g} cans. A new source was added: {carrier}. Record {id} has the status {status}, which the platform maps to the concept "confirmed delivery".',
+    a_growth2: '{c} cartons × {k} = {g} cans, received on {d}. In total {a} + {g} = {b}.',
+    a_closed: 'I am not sure. Record {id} has the status {status}, and its meaning needs confirmation.', a_closed2: 'I do not count these {n} cans. Result for November: {b}.',
+    a_guess: 'I count it as delivered because the status {status} was mapped to the concept "confirmed delivery". The carrier documentation does not confirm that.', a_guess2: 'If the goods did not arrive, the result {b} is too high by {n} cans.',
+    ag_title: 'Agent', ag_cmd: '"List November shipments with no proof of delivery at month end"', ag_run: 'Run the agent',
+    ag_done_list: 'Received by 30 November: {ids}.', ag_find: 'No proof of delivery as of 30 November: {n} ({ids}).', ag_none: 'No proof of delivery as of 30 November: 0.',
+    ag_delivered: '{id}: current state (3 December): received on {d}. No reminder needed.',
+    ag_unclear: '{id}: status {status}. The meaning of the status needs confirmation. I send no reminder to the customer; the question goes to the data steward.',
+    ag_transit: '{id}: still not received. Drafting a reminder.', ag_end: 'Messages sent: {m}. Questions for the data steward: {e}.',
+    map_confirmed: 'confirmed delivery', map_unknown: 'needs confirmation', map_new: 'new', map_pick: 'What does this status mean?',
+    doc_POD_OK: 'Carrier documentation: the recipient signed the proof of delivery.', doc_CLOSED: 'Carrier documentation: case closed in the system.', 'doc_DORĘCZONO': 'Status agreed when the source was first connected.',
+    connect_text: 'NordKurier carries part of Fala\'s orders. Its records do not reach the platform yet.', connect_btn: 'Connect NordKurier', more_btn: 'Receive the next record', more_wait: 'Decide about the status POD_OK first.',
+    msg_connected: 'Source connected. A record with the status POD_OK arrived. The platform does not count it until the status has a meaning.',
+    msg_pod_ok: 'POD_OK now counts as a confirmed delivery. The result rises by {n} cans in the dashboard, for the assistant and for the agent.',
+    msg_pod_unknown: 'The documentation says the recipient signed the proof of delivery. This status is safe to map.',
+    msg_second: 'A second record arrived, with the status CLOSED. Read what the documentation says about it.',
+    msg_closed_guess: 'That is a guess. The documentation only says the case was closed. If the goods did not arrive, the result is too high by {n} cans.',
+    msg_closed_unknown: 'Right. The record stays out of the result until the carrier confirms what this status means.',
+  },
+};
+function t(key, vars) {
+  let s = T[state.lang][key] ?? T.pl[key] ?? key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return s;
+}
+
+// ─── State ──────────────────────────────────────
+const params = new URLSearchParams(location.search);
+function readStored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function writeStored(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* storage blocked */ } }
+function emptyProgress() {
+  return { scene: 0,
+    question: { opened: [], answer: null },
+    answers: { eom: false, tiles: [], diffs: [] },
+    platform: { links: [], units: false },
+    ontology: { meaning: false, rels: [], assign: false, month: false },
+    api: { dash: false, ask: false, agent: false, trace: false },
+    finale: { connected: false, pod: null, second: false, closed: null, asked: false, agent: false } };
+}
+// Stored progress is untrusted: keep only values of the expected shape, never throw.
+function loadProgress() {
+  const base = emptyProgress();
+  let raw = null;
+  try { raw = JSON.parse(readStored(STORE_KEY) ?? 'null'); } catch (e) { raw = null; }
+  if (!raw || typeof raw !== 'object') return base;
+  const pick = (allowed, v) => (Array.isArray(v) ? [...new Set(v.filter(x => allowed.includes(x)))] : []);
+  const sec = k => (raw[k] && typeof raw[k] === 'object' ? raw[k] : {});
+  const meaning = v => (v === 'confirmedDelivery' || v === 'unknown' ? v : null);
+  base.scene = Number.isInteger(raw.scene) && raw.scene >= 0 && raw.scene < SCENES.length ? raw.scene : 0;
+  base.question.opened = pick(Object.keys(MEASURES), sec('question').opened);
+  base.question.answer = sec('question').answer === 'all' ? 'all' : null;
+  base.answers = { eom: sec('answers').eom === true, tiles: pick(['ordered', 'shipped', 'delivered'], sec('answers').tiles), diffs: pick(['transit', 'pending'], sec('answers').diffs) };
+  base.platform = { links: pick(LINK_TAGS, sec('platform').links), units: sec('platform').units === true };
+  base.ontology = { meaning: sec('ontology').meaning === true, rels: pick(REL_IDS, sec('ontology').rels), assign: sec('ontology').assign === true, month: sec('ontology').month === true };
+  base.api = { dash: sec('api').dash === true, ask: sec('api').ask === true, agent: sec('api').agent === true, trace: sec('api').trace === true };
+  const f = sec('finale');
+  base.finale.connected = f.connected === true;
+  base.finale.pod = base.finale.connected ? meaning(f.pod) : null;
+  base.finale.second = base.finale.connected && base.finale.pod !== null && f.second === true;
+  base.finale.closed = base.finale.second ? meaning(f.closed) : null;
+  base.finale.asked = base.finale.second && f.asked === true;
+  base.finale.agent = base.finale.second && f.agent === true;
+  return base;
+}
+const state = {
+  lang: ['pl', 'en'].includes(params.get('lang')) ? params.get('lang') : (readStored('lang') === 'en' ? 'en' : 'pl'),
+  p: loadProgress(),
+  scene: 0,
+  fx: 'scene',     // which part animates on the next render
+  resetArmed: 0,   // timestamp of the first click on "start over"
+  ui: {},
+};
+state.scene = params.has('scene') && SCENES.includes(params.get('scene')) ? SCENES.indexOf(params.get('scene')) : state.p.scene;
+const apiLog = { dash: [], asst: [], agent: [], ui: [] };
+
+// ─── DOM refs ───────────────────────────────────
+const $ = id => document.getElementById(id);
+const els = { stage: $('stage'), scenes: $('scenes'), reset: $('resetBtn'), fill: $('progressFill'), progress: $('progress'), live: $('live'), title: $('appTitle'), foot: $('foot'), langSeg: $('langSeg') };
+
+// ─── Helpers: platform layer (integration) ──────
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const normNip = s => String(s).replace(/\D/g, '');
+function parseQty(qty, unit) {
+  // "60 kartonów", "10 CTN" or (60, "KRT") → { n, unit: 'carton' }
+  const m = unit ? [null, String(qty), unit] : /^(\d+)\s*(\S+)$/.exec(String(qty).trim());
+  if (!m) return null;
+  const u = UNIT_ALIASES[m[2].toLowerCase().replace(/\.$/, '')];
+  return u ? { n: Number(m[1]), unit: u } : null;
+}
+const modelCache = {};
+// stage: which records have arrived; newMap: learner's meanings for the new carrier's statuses.
+function buildModel(stage, newMap = {}) {
+  const cacheKey = stage + '|' + JSON.stringify(newMap);
+  if (modelCache[cacheKey]) return modelCache[cacheKey];
+  const seen = r => (r.stage ?? 0) <= stage;
+  const statusMap = { transbaltyk: BASE_STATUS_MAP.transbaltyk, nordkurier: Object.assign({}, BASE_STATUS_MAP.nordkurier) };
+  for (const [status, meaning] of Object.entries(newMap)) if (meaning === 'confirmedDelivery') statusMap.nordkurier[status] = meaning;
+  // 1. One customer from two systems: same tax ID once the format is aligned.
+  const customers = SOURCES.crm.accounts.map(acc => {
+    const buyer = SOURCES.erp.buyers.find(b => normNip(b.nip) === normNip(acc.nip));
+    return { id: acc.id, name: acc.name, nip: normNip(acc.nip), crm: acc, erp: buyer ?? null };
+  });
+  const product = sku => SOURCES.erp.products.find(p => p.sku === sku);
+  // 2. Orders: cartons → cans with the conversion from the product card.
+  const orders = SOURCES.erp.orders.filter(seen).map(o => {
+    const q = parseQty(o.qty, o.unit), p = product(o.sku);
+    const cust = customers.find(c => c.erp && c.erp.id === o.buyer);
+    return { id: o.id, customerId: cust ? cust.id : null, sku: o.sku, perCarton: p.unitsPerPack, cartons: q.n, cans: q.n * p.unitsPerPack,
+      orderedAt: o.createdAt, src: { system: 'erp', record: o } };
+  });
+  // 3. Shipments come from warehouse goods issues, linked to the order by its number.
+  const shipments = SOURCES.wms.issues.filter(seen).map(w => {
+    const order = orders.find(o => o.id === w.order), q = parseQty(w.qty, w.unit);
+    return { id: w.tracking, orderId: order.id, customerId: order.customerId, perCarton: order.perCarton, cartons: q.n, cans: q.n * order.perCarton,
+      issuedAt: w.issuedAt, carrier: w.carrier, src: { system: 'wms', record: w } };
+  });
+  // 4. Deliveries come from carrier feeds, linked to the shipment by tracking number.
+  const carriers = Object.entries(SOURCES.carriers).filter(([, c]) => c.stage <= stage).map(([key, c]) => ({ key, name: c.name, isNew: c.stage > 0 }));
+  const deliveries = [];
+  for (const c of carriers) {
+    for (const r of SOURCES.carriers[c.key].records.filter(seen)) {
+      const sh = shipments.find(s => s.id === r.tracking);
+      if (!sh) continue;
+      const q = parseQty(r.qty);
+      const meaning = statusMap[c.key][r.status] ?? null;
+      const guess = !!meaning && c.isNew && !(DOCUMENTED[c.key] ?? []).includes(r.status);
+      deliveries.push({ id: 'D:' + r.tracking, shipmentId: sh.id, customerId: sh.customerId, perCarton: sh.perCarton, cartons: q.n, cans: q.n * sh.perCarton,
+        receivedAt: r.at, issuedAt: sh.issuedAt, status: r.status, meaning, guess, place: r.place, rawQty: r.qty, carrier: c.key, carrierName: c.name, isNew: c.isNew,
+        src: { system: 'carrier', record: r } });
+    }
+  }
+  const model = { stage, statusMap, customers, orders, shipments, deliveries, carriers };
+  modelCache[cacheKey] = model;
+  return model;
+}
+
+// ─── Helpers: the shared API ────────────────────
+// The dashboard, the assistant and the agent only ever read data through these calls.
+function makeApi(model) {
+  const log = (caller, line, result, trace) => { if (apiLog[caller]) apiLog[caller].push({ line, result, trace }); };
+  const custLine = id => { const c = model.customers.find(x => x.id === id); return c && c.erp ? { text: t('tr_customer', { crm: c.id, erp: c.erp.id, nip: c.nip }), src: ['CRM ' + c.id, 'ERP ' + c.erp.id] } : { text: '', src: [] }; };
+  const docOf = sh => sh.src.record.doc;
+  const inPeriod = (ts, period) => ts.startsWith(period);
+  function stateOf(sh, asOf) {
+    const d = model.deliveries.find(x => x.shipmentId === sh.id && x.receivedAt <= asOf);
+    if (!d) return { state: 'inTransit', delivery: null };
+    return { state: d.meaning === 'confirmedDelivery' ? 'delivered' : 'unclear', delivery: d };
+  }
+  function shipTrace(items, asOf, cl) {
+    const plat = cl.text ? [cl.text] : [], src = [...cl.src], keys = [];
+    for (const it of items) {
+      const s = it.shipment, d = it.delivery;
+      plat.push(t('tr_st_' + it.state, { id: s.id, doc: docOf(s), i: fmtDay(s.issuedAt), r: d ? fmtDay(d.receivedAt) : '', status: d ? d.status : '' }));
+      src.push(t('sys_wms') + ' ' + docOf(s)); keys.push('i:' + s.id, 'b:' + s.id);
+      if (d) { src.push(d.carrierName + ' ' + s.id); keys.push('d:' + s.id); }
+    }
+    return { onto: [t('tr_ship_state', { d: fmtDay(asOf) })], plat, src, keys };
+  }
+  return {
+    __model: model,
+    // GET /api/measures/{measure}?customer=&period=
+    measure(name, { customer, period, assignBy }, caller) {
+      const def = MEASURES[name];
+      const field = assignBy ?? def.dateField;
+      const rows = model[def.entity].filter(e => e.customerId === customer && inPeriod(e[field], period));
+      const events = def.onlyMeaning ? rows.filter(e => e.meaning === def.onlyMeaning) : rows;
+      const excluded = def.onlyMeaning ? rows.filter(e => e.meaning !== def.onlyMeaning) : [];
+      const value = events.reduce((s, e) => s + e.cans, 0);
+      // The way of this call through the layers: ontology → platform → source records.
+      const cl = custLine(customer);
+      const plat = [cl.text], src = [...cl.src], keys = [];
+      for (const e of rows) {
+        if (def.entity === 'orders') { plat.push(t('tr_row_order', { id: e.id, c: e.cartons, k: e.perCarton, n: e.cans })); src.push('ERP ' + e.id); keys.push('o:' + e.id); }
+        else if (def.entity === 'shipments') { plat.push(t('tr_row_ship', { id: e.id, doc: docOf(e), c: e.cartons, k: e.perCarton, n: e.cans })); src.push(t('sys_wms') + ' ' + docOf(e)); keys.push('i:' + e.id); }
+        else if (e.meaning === def.onlyMeaning) { plat.push(t('tr_row_deliv', { id: e.shipmentId, status: e.status, raw: e.rawQty, k: e.perCarton, n: e.cans })); src.push(e.carrierName + ' ' + e.shipmentId); keys.push('d:' + e.shipmentId); }
+        else { plat.push(t('tr_row_skip', { id: e.shipmentId, status: e.status })); src.push(e.carrierName + ' ' + e.shipmentId); }
+      }
+      const fieldLab = t(field === 'issuedAt' ? 'm_by_issue' : field === 'orderedAt' ? 'tr_by_order' : 'm_by_recv');
+      log(caller, `GET /api/measures/${name}?customer=${customer}&period=${period}${assignBy ? '&assignBy=' + assignBy : ''}`,
+        `${value} ${t('cans')} · ${t('q_events', { n: events.length })}`, { onto: [t('tr_m_' + name), t('tr_assign', { period, f: fieldLab })], plat, src, keys });
+      return { measure: name, value, unit: 'cans', events, excluded };
+    },
+    // GET /api/shipments?customer=&issuedIn=&stateAsOf=
+    shipments({ customer, issuedIn, stateAsOf }, caller) {
+      const items = model.shipments.filter(s => s.customerId === customer && inPeriod(s.issuedAt, issuedIn)).map(s => Object.assign({ shipment: s }, stateOf(s, stateAsOf)));
+      const cl = custLine(customer);
+      log(caller, `GET /api/shipments?customer=${customer}&issuedIn=${issuedIn}&stateAsOf=${stateAsOf.slice(0, 10)}`,
+        items.map(i => `${i.shipment.id}: ${i.state}`).join(', '), shipTrace(items, stateAsOf, cl));
+      return { items };
+    },
+    // GET /api/shipments/{id}?stateAsOf=
+    shipment(id, { stateAsOf }, caller) {
+      const sh = model.shipments.find(s => s.id === id);
+      const st = Object.assign({ shipment: sh }, stateOf(sh, stateAsOf));
+      log(caller, `GET /api/shipments/${id}?stateAsOf=${stateAsOf.slice(0, 10)}`, st.state + (st.delivery ? ` (${st.delivery.status}, ${st.delivery.receivedAt.replace('T', ' ')})` : ''), shipTrace([st], stateAsOf, { text: '', src: [] }));
+      return st;
+    },
+    // GET /api/orders/snapshot?customer=&asOf=   (cans, cumulative state at a moment)
+    snapshot({ customer, asOf }, caller) {
+      const sum = list => list.reduce((s, e) => s + e.cans, 0);
+      const ordered = sum(model.orders.filter(o => o.customerId === customer && o.orderedAt <= asOf));
+      const issued = sum(model.shipments.filter(s => s.customerId === customer && s.issuedAt <= asOf));
+      const received = sum(model.deliveries.filter(d => d.customerId === customer && d.receivedAt <= asOf && d.meaning === 'confirmedDelivery'));
+      log(caller, `GET /api/orders/snapshot?customer=${customer}&asOf=${asOf.slice(0, 10)}`, `${issued}/${received}`);
+      return { ordered, issued, received, inTransit: issued - received, waiting: ordered - issued };
+    },
+  };
+}
+const Q = { customer: CUSTOMER, period: PERIOD };
+
+// ─── Helpers: three consumers of the API ────────
+function runDashboard(api) {
+  apiLog.dash = [];
+  return api.measure('cans-delivered', Q, 'dash');
+}
+function questionsFor(api) {
+  const shipped = api.measure('cans-shipped', Q, 'ui'), del = api.measure('cans-delivered', Q, 'ui');
+  const fresh = del.events.filter(e => e.isNew && !e.guess);
+  const freshSum = fresh.reduce((s, e) => s + e.cans, 0);
+  const doubt = del.excluded[0] ?? del.events.find(e => e.guess);
+  const list = [{ id: 'gap', label: t('q_gap', { a: shipped.value, b: del.value }) }];
+  if (fresh.length) list.push({ id: 'growth', label: t('q_growth', { a: del.value - freshSum, b: del.value }) });
+  if (doubt) list.push({ id: 'closed', label: t('q_closed', { id: doubt.shipmentId }) });
+  return list;
+}
+function runAssistant(api, qid) {
+  apiLog.asst = [];
+  if (!qid) return null;
+  const del = api.measure('cans-delivered', Q, 'asst');
+  if (qid === 'gap') {
+    const shipped = api.measure('cans-shipped', Q, 'asst');
+    const open = api.shipments({ customer: CUSTOMER, issuedIn: PERIOD, stateAsOf: PERIOD_END }, 'asst').items.filter(i => i.state !== 'delivered');
+    if (!open.length) return { paras: [t('a_gap_none')], evidence: null };
+    const paras = [t('a_gap_intro', { n: shipped.value - del.value })];
+    let evidence = null;
+    for (const o of open) {
+      const now = api.shipment(o.shipment.id, { stateAsOf: NOW }, 'asst'), s = o.shipment;
+      if (now.state === 'delivered') {
+        paras.push(t('a_gap_late', { id: s.id, c: s.cartons, k: s.perCarton, n: s.cans, i: fmtDay(s.issuedAt), r: fmtDay(now.delivery.receivedAt) }));
+        evidence = evidence ?? 'd:' + s.id;
+      } else if (now.state === 'unclear') paras.push(t('a_gap_unclear', { id: s.id, n: s.cans, status: now.delivery.status }));
+      else paras.push(t('a_gap_transit', { id: s.id, n: s.cans }));
+    }
+    return { paras, evidence };
+  }
+  if (qid === 'growth') {
+    const fresh = del.events.filter(e => e.isNew && !e.guess);
+    if (!fresh.length) return null;
+    const g = fresh.reduce((s, e) => s + e.cans, 0), e = fresh[0];
+    return { paras: [t('a_growth', { g, carrier: e.carrierName, id: e.shipmentId, status: e.status }),
+      t('a_growth2', { c: e.cartons, k: e.perCarton, g, d: fmtDay(e.receivedAt), a: del.value - g, b: del.value })], evidence: 'd:' + e.shipmentId };
+  }
+  if (qid === 'closed') {
+    const x = del.excluded[0], g = del.events.find(e => e.guess);
+    if (x) return { paras: [t('a_closed', { id: x.shipmentId, status: x.status }), t('a_closed2', { n: x.cans, b: del.value })], evidence: 'd:' + x.shipmentId };
+    if (g) return { paras: [t('a_guess', { status: g.status }), t('a_guess2', { n: g.cans, b: del.value })], evidence: 'd:' + g.shipmentId, warn: true };
+  }
+  return null;
+}
+function runAgent(api) {
+  apiLog.agent = [];
+  const all = api.shipments({ customer: CUSTOMER, issuedIn: PERIOD, stateAsOf: PERIOD_END }, 'agent').items;
+  const done = all.filter(i => i.state === 'delivered'), open = all.filter(i => i.state !== 'delivered');
+  const lines = [];
+  if (done.length) lines.push({ text: t('ag_done_list', { ids: done.map(i => i.shipment.id).join(', ') }) });
+  lines.push({ text: open.length ? t('ag_find', { n: open.length, ids: open.map(i => i.shipment.id).join(', ') }) : t('ag_none') });
+  let messages = 0, escalations = 0;
+  for (const o of open) {
+    const now = api.shipment(o.shipment.id, { stateAsOf: NOW }, 'agent');
+    if (now.state === 'delivered') lines.push({ text: t('ag_delivered', { id: o.shipment.id, d: fmtDay(now.delivery.receivedAt) }) });
+    else if (now.state === 'unclear') { escalations++; lines.push({ text: t('ag_unclear', { id: o.shipment.id, status: now.delivery.status }) }); }
+    else { messages++; lines.push({ text: t('ag_transit', { id: o.shipment.id }) }); }
+  }
+  return { lines, messages, escalations, open: open.map(o => o.shipment.id), done: done.map(i => i.shipment.id) };
+}
+
+// ─── Helpers: formatting and view logic ─────────
+function fmtDay(ts) { return `${+ts.slice(8, 10)} ${MONTHS[state.lang].gen[+ts.slice(5, 7) - 1]}`; }
+function fmtShort(ts) { return `${+ts.slice(8, 10)} ${MONTHS[state.lang].short[+ts.slice(5, 7) - 1]}`; }
+function fmtFull(ts) { return `${fmtDay(ts)}, ${ts.slice(11, 16)}`; }
+const X0 = Date.parse(AXIS_FROM), X1 = Date.parse(AXIS_TO);
+const xPct = ts => ((Date.parse(ts) - X0) / (X1 - X0) * 100).toFixed(2);
+const xDay = ts => xPct(ts.slice(0, 10) + 'T12:00');   // middle of the event's day
+function cursorAsOf(n) { return new Date(X0 + n * 864e5 + 12 * 36e5).toISOString().slice(0, 10) + 'T23:59'; }
+function ic(name) { return `<i data-lucide="${name}" class="ic" aria-hidden="true"></i>`; }
+function icons(root) { if (window.lucide) window.lucide.createIcons({ root: root ?? document }); }
+function sysChip(sys) { return `<span class="chip ${SYS[sys].tone}">${esc(t('sys_' + sys))}</span>`; }
+function fxc(reason, on = true) { return on && state.fx === reason ? ' fx' : ''; }
+function hid(cond) { return cond ? ' is-hidden' : ''; }
+function sceneName() { return SCENES[state.scene]; }
+function save() { state.p.scene = state.scene; writeStored(STORE_KEY, JSON.stringify(state.p)); }
+function addOnce(list, v) { if (!list.includes(v)) list.push(v); }
+function say(kind, key, vars) { state.ui.msg = { kind, text: t(key, vars), key }; }
+function finaleStage() { const f = state.p.finale; return !f.connected ? 0 : !f.second ? 2 : 3; }
+function finaleMap() { const f = state.p.finale, m = {}; if (f.pod) m.POD_OK = f.pod; if (f.closed) m.CLOSED = f.closed; return m; }
+function getApi() { return makeApi(sceneName() === 'finale' ? buildModel(finaleStage(), finaleMap()) : buildModel(0)); }
+function defaultUi() {
+  const p = state.p, name = sceneName();
+  return { focus: null, inspect: null, rel: null, assign: 'receivedAt', month: PERIOD, sel: null, msg: null, unitsVal: '', quizWrong: null,
+    cursor: p.answers.eom ? 11 : CURSOR_START, meaning: p.ontology.meaning,
+    dashOpen: name === 'api' ? p.api.dash : false, ask: null,
+    agentRun: name === 'api' ? p.api.agent : name === 'finale' ? p.finale.agent : false,
+    trace: null, queries: Object.fromEntries(CONSUMERS.map(c => [c, false])) };
+}
+// The tasks of each step, derived from saved progress only.
+function tasksOf(name) {
+  const p = state.p[name];
+  switch (name) {
+    case 'question': return [{ id: 'open', done: p.opened.length >= 3, n: p.opened.length, of: 3 }, { id: 'answer', done: p.answer === 'all' }];
+    case 'answers': return [{ id: 'eom', done: p.eom }, { id: 'tiles', done: p.tiles.length >= 3, n: p.tiles.length, of: 3 }, { id: 'diffs', done: p.diffs.length >= 2, n: p.diffs.length, of: 2 }];
+    case 'platform': return [{ id: 'links', done: p.links.length >= 3, n: p.links.length, of: 3 }, { id: 'units', done: p.units }];
+    case 'ontology': return [{ id: 'meaning', done: p.meaning }, { id: 'rels', done: p.rels.length >= 4, n: p.rels.length, of: 4 }, { id: 'assign', done: p.assign }, { id: 'month', done: p.month }];
+    case 'api': return [{ id: 'dash', done: p.dash }, { id: 'ask', done: p.ask }, { id: 'agent', done: p.agent }, { id: 'trace', done: p.trace }];
+    default: return [{ id: 'connect', done: p.connected }, { id: 'pod', done: p.pod === 'confirmedDelivery' }, { id: 'closed', done: p.second && p.closed === 'unknown' }, { id: 'check', done: p.asked && p.agent }];
+  }
+}
+function sceneDone(name) { return tasksOf(name).every(x => x.done); }
+function baseNumbers() {
+  const a = makeApi(buildModel(0));
+  const ordered = a.measure('cans-ordered', Q).value, shipped = a.measure('cans-shipped', Q).value, delivered = a.measure('cans-delivered', Q).value;
+  return { ordered, shipped, delivered, transit: shipped - delivered, pending: ordered - shipped };
+}
+// Which timeline elements a focus lights up. Keys: o:<order> i:<shipment> d:<shipment> b:<shipment> p (pending).
+function focusKeys(focus, api) {
+  const m = api.__model;
+  if (!focus) return [];
+  const whole = id => ['i:' + id, 'd:' + id, 'b:' + id];
+  switch (focus) {
+    case 'ordered': return api.measure('cans-ordered', Q, 'ui').events.map(o => 'o:' + o.id);
+    case 'shipped': return api.measure('cans-shipped', Q, 'ui').events.map(s => 'i:' + s.id);
+    case 'delivered': return api.measure('cans-delivered', Q, 'ui').events.map(d => 'd:' + d.shipmentId);
+    case 'transit': return api.shipments({ customer: CUSTOMER, issuedIn: PERIOD, stateAsOf: PERIOD_END }, 'ui').items.filter(i => i.state === 'inTransit').flatMap(i => whole(i.shipment.id));
+    case 'pending': return ['p'];
+    case 'first': return m.shipments[0] ? whole(m.shipments[0].id) : [];
+    case 'measure': return api.measure('cans-delivered', { customer: CUSTOMER, period: state.ui.month, assignBy: state.ui.assign === 'issuedAt' ? 'issuedAt' : undefined }, 'ui').events.flatMap(d => whole(d.shipmentId));
+    default: return focus.split(',');
+  }
+}
+function relations(m) {
+  const o = m.orders[0], c = m.customers[0], s1 = m.shipments[0], s2 = m.shipments[1] ?? s1;
+  const d1 = m.deliveries.find(d => d.shipmentId === s1.id);
+  return [
+    { id: 'placed', nodes: ['customer', 'order'], keys: ['o:' + o.id], ex: t('ex_placed', { name: c.name, id: o.id, c: o.cartons }) },
+    { id: 'fulfils', nodes: ['shipment', 'order'], keys: ['o:' + o.id, 'i:' + s2.id], ex: t('ex_fulfils', { trk: s2.id, c: s2.cartons, total: o.cartons, id: o.id }) },
+    { id: 'confirms', nodes: ['delivery', 'shipment'], keys: ['i:' + s1.id, 'd:' + s1.id, 'b:' + s1.id], ex: t('ex_confirms', { d: fmtDay(d1.receivedAt), c: d1.cartons, trk: s1.id }) },
+    { id: 'place', nodes: ['delivery', 'place'], keys: m.deliveries.map(d => 'd:' + d.shipmentId), ex: t('ex_place', { place: d1.place, name: c.name }) },
+  ];
+}
+
+// ─── Render functions ───────────────────────────
+function renderChrome() {
+  document.documentElement.lang = state.lang;
+  document.title = t('title');
+  els.title.textContent = t('title');
+  els.langSeg.querySelectorAll('button').forEach(b => { const on = b.dataset.arg === state.lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  els.scenes.setAttribute('aria-label', t('scenes_nav'));
+  els.scenes.innerHTML = SCENES.map((s, i) => `<button type="button" data-act="scene" data-arg="${i}" data-done="${sceneDone(s)}" class="${i === state.scene ? 'active' : ''}"${i === state.scene ? ' aria-current="step"' : ''}>${sceneDone(s) ? '<span class="ok" aria-hidden="true"></span>' : ''}${esc(t('scene_' + s))}</button>`).join('');
+  const armed = Date.now() - state.resetArmed < 4000;
+  els.reset.textContent = t(armed ? 'reset_sure' : 'reset');
+  els.reset.dataset.armed = armed;
+  els.foot.innerHTML = `<span><kbd>←</kbd><kbd>→</kbd> ${esc(t('k_step'))}</span><span><kbd>1</kbd>-<kbd>4</kbd> ${esc(t('k_ans'))}</span>`;
+  const all = SCENES.flatMap(tasksOf), done = all.filter(x => x.done).length;
+  const pct = Math.round(done / all.length * 100);
+  els.fill.style.width = pct + '%';
+  els.progress.setAttribute('aria-valuenow', pct);
+  const s = els.stage.dataset;
+  s.tasksDone = done; s.tasksTotal = all.length;
+}
+function renderLayers(name) {
+  const L = SCENE_LAYERS[name];
+  return `<ol class="layers" id="layers" aria-label="${esc(t('layers_nav'))}">${LAYERS.map((k, i) => {
+    const st = L.cur.includes(k) ? 'current' : i < L.built ? 'built' : 'later';
+    return `<li data-layer="${k}" data-state="${st}"${st === 'current' ? ' aria-current="true"' : ''}>${esc(t('layer_' + k))}</li>`;
+  }).join('')}</ol>`;
+}
+function renderGuide() {
+  const name = sceneName(), tasks = tasksOf(name), done = tasks.every(x => x.done), msg = state.ui.msg;
+  const kinds = { ok: 'tone-green', bad: 'tone-red', info: 'tone-stone', warn: 'tone-yellow' };
+  const last = state.scene === SCENES.length - 1;
+  return `<section class="card guide" id="guide" data-done="${done}">
+    <div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('list-checks')}</span><h2>${esc(t('scene_' + name))}</h2></span>${renderLayers(name)}</div>
+    <div class="card-body">
+      <div><p class="guide-lead">${esc(t('lead_' + name))}</p>
+        ${done ? `<p class="block tone-blue edu-block guide-done${fxc('done')}" id="guideDone">${esc(t('done_' + name, baseNumbers()))}</p>` : ''}</div>
+      <div class="tasks-box"><p class="edu-overline">${esc(t('todo'))}</p><ol class="tasks">${tasks.map(x => `<li data-task="${x.id}" data-done="${x.done}"><span class="tick">${GLYPH.check}</span><span>${esc(t(`task_${name}_${x.id}`))}${x.of ? `<span class="cnt">${Math.min(x.n, x.of)}/${x.of}</span>` : ''}</span></li>`).join('')}</ol></div>
+    </div>
+    <div class="card-foot"><p class="msg" id="msg" data-kind="${msg ? msg.kind : ''}">${msg ? `<span class="chip ${kinds[msg.kind]}">${esc(t('msg_' + msg.kind))}</span><span>${esc(msg.text)}</span>` : ''}</p>
+      <span class="nav-btns">${state.scene > 0 ? `<button type="button" class="btn-ghost" data-act="prev">${esc(t('back'))}</button>` : ''}
+      ${last ? '' : `<button type="button" class="${done ? 'edu-btn' : 'btn-ghost'}" data-act="next" id="nextBtn">${esc(t('next'))}</button>`}</span></div>
+  </section>`;
+}
+function renderInspector(m, key) {
+  if (!key) return '';
+  const [kind, id] = [key[0], key.slice(2)];
+  if (kind === 'o') {
+    const o = m.orders.find(x => x.id === id); if (!o) return '';
+    const r = o.src.record;
+    return `<span class="insp">${sysChip('erp')}<b class="mono">${esc(o.id)}</b><span>${esc(fmtFull(o.orderedAt))}</span><span class="mono">${esc(t('insp_order', { buyer: r.buyer, c: r.qty, u: r.unit, k: o.perCarton, n: o.cans }))}</span></span>`;
+  }
+  if (kind === 'i') {
+    const s = m.shipments.find(x => x.id === id); if (!s) return '';
+    const r = s.src.record;
+    return `<span class="insp">${sysChip('wms')}<b class="mono">${esc(r.doc)}</b><span>${esc(fmtFull(s.issuedAt))}</span><span class="mono">${esc(t('insp_issue', { trk: s.id, c: r.qty, u: r.unit, k: s.perCarton, n: s.cans }))}</span></span>`;
+  }
+  const d = m.deliveries.find(x => x.shipmentId === id); if (!d) return '';
+  const body = d.meaning ? t('insp_recv', { status: d.status, raw: d.rawQty, k: d.perCarton, n: d.cans, place: d.place }) : t('insp_unclear', { status: d.status, raw: d.rawQty });
+  return `<span class="insp">${sysChip('carrier')}<b class="mono">${esc(d.carrierName)} ${esc(d.shipmentId)}</b><span>${esc(fmtFull(d.receivedAt))}</span><span class="mono">${esc(body)}</span></span>`;
+}
+function renderSnapshot(api, n) {
+  const asOf = cursorAsOf(n), s = api.snapshot({ customer: CUSTOMER, asOf }, 'ui');
+  const chip = (k, v) => `<span>${esc(t('snap_' + k))}: <b>${v}</b></span>`;
+  return { asOf, html: chip('ordered', s.ordered) + chip('issued', s.issued) + chip('received', s.received) + chip('transit', s.inTransit) + chip('waiting', s.waiting), s };
+}
+function renderTimeline(api, keys, withCursor) {
+  const m = api.__model, ui = state.ui;
+  const K = new Set(keys), any = K.size > 0;
+  const lit = k => (K.has(k) ? ' lit' : '');
+  const dim = rowKeys => (any && !rowKeys.some(k => K.has(k)) ? ' dim' : '');
+  const asOf = withCursor ? cursorAsOf(ui.cursor) : null;
+  const fut = ts => (asOf && ts > asOf ? ' future' : '');
+  const order = m.orders[0];
+  const pendingCartons = order.cartons - m.shipments.reduce((s, x) => s + x.cartons, 0);
+  const eom = xPct(PERIOD_END);
+  const labels = [], tracks = [];
+  const oKeys = ['o:' + order.id];
+  labels.push(`<div class="tl-label${dim(oKeys)}"><b>${esc(t('tl_order'))} <span class="tl-id">${esc(order.id)}</span></b><small>${order.cartons} ${esc(t('cartons'))} = ${order.cans} ${esc(t('cans'))}</small></div>`);
+  tracks.push(`<div class="tl-track${dim(oKeys)}" data-row="order">
+    <button type="button" class="mk sq ${SYS.erp.tone}${lit(oKeys[0])}${fut(order.orderedAt)}" data-ts="${order.orderedAt}" style="left:${xDay(order.orderedAt)}%" data-act="inspect" data-arg="${oKeys[0]}" aria-label="${esc(t('leg_order'))} ${esc(fmtDay(order.orderedAt))}">${GLYPH.order}</button>
+    <span class="tl-date${fut(order.orderedAt)}" data-ts="${order.orderedAt}" style="left:calc(${xDay(order.orderedAt)}% + 24px)">${esc(fmtShort(order.orderedAt))}</span></div>`);
+  m.shipments.forEach((s, i) => {
+    const d = m.deliveries.find(x => x.shipmentId === s.id);
+    const rk = ['i:' + s.id, 'd:' + s.id, 'b:' + s.id];
+    const x1 = xDay(s.issuedAt), x2 = d ? xDay(d.receivedAt) : xPct(AXIS_TO);
+    labels.push(`<div class="tl-label${dim(rk)}"><b>${esc(t('tl_ship', { n: i + 1 }))} <span class="tl-id">${esc(s.id)}</span></b><small>${s.cartons} ${esc(t('cartons'))} = ${s.cans} ${esc(t('cans'))}</small></div>`);
+    tracks.push(`<div class="tl-track${dim(rk)}" data-row="shipment" data-shipment="${esc(s.id)}" data-state="${d ? (d.meaning ? 'delivered' : 'unclear') : 'inTransit'}" data-lit="${rk.some(k => K.has(k))}">
+      <span class="tl-bar${d && !d.meaning ? ' unclear' : ''}${lit(rk[2])}${fut(s.issuedAt)}" data-ts="${s.issuedAt}" style="left:${x1}%;width:${(x2 - x1).toFixed(2)}%"></span>
+      <span class="tl-date l${fut(s.issuedAt)}" data-ts="${s.issuedAt}" style="left:calc(${x1}% - 24px)">${esc(fmtShort(s.issuedAt))}</span>
+      <button type="button" class="mk ${SYS.wms.tone}${lit(rk[0])}${fut(s.issuedAt)}" data-ts="${s.issuedAt}" style="left:${x1}%" data-act="inspect" data-arg="${rk[0]}" aria-label="${esc(t('leg_issue'))} ${esc(s.id)} ${esc(fmtDay(s.issuedAt))}">${GLYPH.issue}</button>
+      ${d ? `<button type="button" class="mk ${d.meaning ? SYS.carrier.tone : 'tone-yellow'}${lit(rk[1])}${fut(d.receivedAt)}" data-ts="${d.receivedAt}" style="left:${x2}%" data-act="inspect" data-arg="${rk[1]}" aria-label="${esc(d.meaning ? t('leg_recv') : t('leg_unclear'))} ${esc(s.id)} ${esc(fmtDay(d.receivedAt))}">${d.meaning ? GLYPH.check : '?'}</button>
+      <span class="tl-date${fut(d.receivedAt)}" data-ts="${d.receivedAt}" style="left:calc(${x2}% + 24px)">${esc(fmtShort(d.receivedAt))}${d.meaning ? '' : ' · ' + esc(d.status)}</span>` : ''}</div>`);
+  });
+  if (pendingCartons > 0) {
+    labels.push(`<div class="tl-label${dim(['p'])}"><b>${esc(t('tl_pending'))}</b><small>${pendingCartons} ${esc(t('cartons'))} = ${pendingCartons * order.perCarton} ${esc(t('cans'))}</small></div>`);
+    tracks.push(`<div class="tl-track${dim(['p'])}" data-row="pending" data-cartons="${pendingCartons}" data-lit="${K.has('p')}">
+      <span class="tl-pend${lit('p')}" style="left:calc(${eom}% - 10px)">${esc(t('tl_pend_chip'))}</span></div>`);
+  }
+  // One column per day: a label in the middle of the column, a hairline on each day boundary.
+  const ticks = [], grid = [];
+  for (let d = X0; d < X1; d += 864e5) {
+    const day = new Date(d + 12 * 36e5).toISOString().slice(0, 10);
+    const first = d === X0 || day.endsWith('-01');
+    ticks.push(`<span data-day="${day}" style="left:${xPct(day + 'T12:00')}%">${first ? esc(fmtShort(day + 'T00:00')) : +day.slice(8, 10)}</span>`);
+    if (d > X0) grid.push(`<i class="tl-grid" style="left:${xPct(day + 'T00:00')}%"></i>`);
+  }
+  const hasUnclear = m.deliveries.some(d => !d.meaning);
+  const insp = renderInspector(m, ui.inspect);
+  const mini = 'style="position:static;margin:0;width:22px;height:22px;font-size:13px"';
+  const legend = `<span class="legend"><span><span class="mk sq ${SYS.erp.tone}" ${mini}>${GLYPH.order}</span>${esc(t('leg_order'))}</span>
+      <span><span class="mk ${SYS.wms.tone}" ${mini}>${GLYPH.issue}</span>${esc(t('leg_issue'))}</span>
+      <span><span class="mk ${SYS.carrier.tone}" ${mini}>${GLYPH.check}</span>${esc(t('leg_recv'))}</span>
+      ${hasUnclear ? `<span><span class="mk tone-yellow" ${mini}>?</span>${esc(t('leg_unclear'))}</span>` : ''}<span class="hint">${ic('mouse-pointer-click')}${esc(t('insp_hint'))}</span></span>`;
+  let snapbar = '';
+  if (withCursor) {
+    const snap = renderSnapshot(api, ui.cursor);
+    snapbar = `<div class="snapbar"><label for="cursor">${esc(t('snap_label'))}</label>
+      <input type="range" id="cursor" min="0" max="${CURSOR_DAYS - 1}" step="1" value="${ui.cursor}" aria-valuetext="${esc(fmtDay(snap.asOf))}">
+      <output id="cursorOut" for="cursor">${esc(fmtDay(snap.asOf))}</output>
+      <div class="snap" id="snap" data-asof="${snap.asOf.slice(0, 10)}" data-issued="${snap.s.issued}" data-received="${snap.s.received}" data-transit="${snap.s.inTransit}" data-waiting="${snap.s.waiting}">${snap.html}</div></div>`;
+  }
+  return `<section class="card" id="timeline" aria-label="${esc(t('tl_title'))}">
+    <div class="card-head" id="inspector" data-inspect="${esc(ui.inspect ?? '')}"><span class="tile-h"><span class="badge tone-ink">${ic('route')}</span><h2>${esc(t('tl_title'))}</h2></span>
+      ${insp ? `${insp}<button type="button" class="btn-ghost insp-x" data-act="inspect" data-arg="" aria-label="${esc(t('insp_close'))}">×</button>` : legend}</div>
+    <div class="tl-scroll"><div class="tl">
+      <div class="tl-labels">${labels.join('')}</div>
+      <div class="tl-plot">
+        <div class="tl-dec" style="left:${eom}%"></div>${grid.join('')}
+        <div class="tl-eom" style="left:${eom}%"><span>${esc(t('tl_eom'))}</span></div>
+        <span class="tl-month" style="left:4px">${esc(t('m_nov'))}</span><span class="tl-month" style="left:calc(${eom}% + 10px)">${esc(t('m_dec'))}</span>
+        ${tracks.join('')}
+        ${withCursor ? `<div class="tl-cursor" id="tlCursor" style="left:${xPct(asOf)}%"><span id="tlCursorLab">${esc(fmtShort(asOf))}</span></div>` : ''}
+        <div class="tl-axis">${ticks.join('')}</div>
+      </div></div></div>${snapbar}
+  </section>`;
+}
+function reportValues(api) {
+  return { ordered: api.measure('cans-ordered', Q, 'ui'), shipped: api.measure('cans-shipped', Q, 'ui'), delivered: api.measure('cans-delivered', Q, 'ui') };
+}
+function renderQuestionScene(api) {
+  const p = state.p.question, vals = reportValues(api), ks = ['ordered', 'shipped', 'delivered'];
+  const tiles = ks.map(k => {
+    const open = p.opened.includes('cans-' + k);
+    return `<div class="card ans" data-measure="${k}" data-open="${open}" data-value="${open ? vals[k].value : ''}">
+      <span class="card-head"><span class="edu-overline">${esc(t('rep_' + k))}</span></span>
+      <span class="card-body" style="display:block">${open
+        ? `<span class="ans-num${fxc('open-' + k)}">${vals[k].value}</span><span class="ans-lab" style="display:block">„${esc(t('delivered_word'))}”</span>`
+        : `<span class="report-closed"><span class="ans-num" aria-hidden="true">?</span><button type="button" class="${p.opened.length < 3 ? 'edu-btn' : 'btn-ghost'} btn-sm" data-act="open" data-arg="cans-${k}">${esc(t('rep_open'))}</button></span>`}</span></div>`;
+  }).join('<span></span>');
+  const allOpen = p.opened.length >= 3;
+  const opts = [...ks.map(k => ({ id: k, label: `${vals[k].value} ${t('cans')}` })), { id: 'all', label: t('quiz_all') }];
+  const quiz = allOpen ? `<section class="card${fxc('quiz')}" id="quiz" data-answer="${p.answer ?? ''}"><div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('circle-help')}</span><h3>${esc(t('quiz_q'))}</h3></span></div>
+      <div class="card-body"><div class="opts">${opts.map((o, i) => {
+        const right = p.answer === 'all' && o.id === 'all', wrong = state.ui.quizWrong === o.id;
+        return `<button type="button" class="opt${right ? ' right' : ''}${wrong ? ' wrong' : ''}" data-act="answer" data-arg="${o.id}" data-selected="${right || wrong}" data-correct="${o.id === 'all'}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`;
+      }).join('')}</div></div></section>` : '';
+  return `<div class="ask tone-ink edu-block"><span class="badge tone-yellow" style="width:46px;height:46px">${ic('user-round')}</span>
+      <div><p class="edu-overline">${esc(t('ask_who'))}</p><p class="ask-q">${esc(t('ask_q'))}</p></div></div>
+    <div class="answers" id="answers">${tiles}</div>${quiz}`;
+}
+function renderAnswers(api) {
+  const m = api.__model, ui = state.ui, p = state.p.answers, vals = reportValues(api);
+  const sysOf = { ordered: 'erp', shipped: 'wms', delivered: 'carrier' };
+  const what = {
+    ordered: () => t('what_ordered', { c: vals.ordered.events.reduce((s, e) => s + e.cartons, 0) }),
+    shipped: () => t('what_shipped', { list: vals.shipped.events.map(e => e.cartons).join(' + ') }),
+    delivered: () => { const e = vals.delivered.events[0]; return e ? t('what_delivered', { c: e.cartons, d: fmtDay(e.receivedAt) }) : ''; },
+  };
+  const tile = k => {
+    const ex = p.tiles.includes(k), on = ui.focus === k;
+    return `<button type="button" class="card ans${on ? ' on' : ''}" data-measure="${k}" data-value="${vals[k].value}" data-explained="${ex}" data-act="tile" data-arg="${k}" aria-pressed="${on}">
+      <span class="card-head"><span class="edu-overline">${esc(t('rep_' + k))}</span>${ex ? sysChip(sysOf[k]) : ''}</span>
+      <span class="card-body" style="display:block"><span class="ans-num">${vals[k].value}</span>
+        <span class="ans-lab" style="display:block">${ex ? `<s>${esc(t('delivered_word'))}</s>${esc(t('real_' + k))}` : `„${esc(t('delivered_word'))}”`}</span>
+        <span class="ans-what" style="display:block">${ex ? esc(t('sys_' + k)) + '. ' + esc(what[k]()) : esc(t('tile_hint'))}</span></span></button>`;
+  };
+  const transit = api.shipments({ customer: CUSTOMER, issuedIn: PERIOD, stateAsOf: PERIOD_END }, 'ui').items.filter(i => i.state === 'inTransit').reduce((s, i) => s + i.shipment.cans, 0);
+  const pending = m.orders.reduce((s, o) => s + o.cans, 0) - m.shipments.reduce((s, x) => s + x.cans, 0);
+  const diff = (k, val) => `<button type="button" class="diff${ui.focus === k ? ' on' : ''}" data-act="diff" data-arg="${k}" data-diff="${k}" data-value="${val}" aria-pressed="${ui.focus === k}"><b>− ${val}</b><small>${p.diffs.includes(k) ? esc(t('diff_' + k)) : '?'}</small></button>`;
+  return `<div class="answers" id="answers">${tile('ordered')}${diff('pending', pending)}${tile('shipped')}${diff('transit', transit)}${tile('delivered')}</div>`;
+}
+function renderPlatformScene(api) {
+  const m = api.__model, ui = state.ui, p = state.p.platform;
+  const c = m.customers[0], o = m.orders[0], s = m.shipments[0], d = m.deliveries.find(x => x.shipmentId === s.id);
+  const pr = SOURCES.erp.products.find(x => x.sku === o.sku), w = s.src.record, r = d.src.record;
+  const row = (sys, label, value, tag) => {
+    const key = `${sys}|${tag ?? label}`, hit = tag && p.links.includes(tag) || (tag === 'pack' || tag === 'qty') && p.units;
+    const sel = ui.sel && ui.sel.key === key;
+    return `<dt>${esc(t(label))}</dt><dd><button type="button" class="fld${hit ? ' hit' : ''}${sel ? ' sel' : ''}" data-act="field" data-arg="${key}" data-val="${esc(value)}" aria-pressed="${!!sel}">${esc(value)}</button></dd>`;
+  };
+  const rec = (sys, rows) => `<div class="card rec" data-system="${sys}"><div class="card-head"><span class="tile-h"><span class="badge ${SYS[sys].tone}">${ic(SYS[sys].icon)}</span><h3>${esc(t('rec_' + sys))}</h3></span></div><div class="card-body"><dl>${rows.join('')}</dl></div></div>`;
+  const records = `<div class="records" id="records" data-links="${p.links.join(' ')}">
+    ${rec('crm', [row('crm', 'f_account', c.crm.id, 'id'), row('crm', 'f_name', c.crm.name, 'name'), row('crm', 'f_nip', c.crm.nip, 'nip')])}
+    ${rec('erp', [row('erp', 'f_buyer', c.erp.id, 'id'), row('erp', 'f_name', c.erp.name, 'name'), row('erp', 'f_nip', c.erp.nip, 'nip'), row('erp', 'f_order', o.id, 'ord'), row('erp', 'f_qty', `${o.src.record.qty} ${o.src.record.unit}`), row('erp', 'f_card', `${pr.sku}: 1 ${pr.packUnit} = ${pr.unitsPerPack} ${t('pcs')}`, 'pack')])}
+    ${rec('wms', [row('wms', 'f_doc', w.doc), row('wms', 'f_order', w.order, 'ord'), row('wms', 'f_qty', `${w.qty} ${w.unit}`), row('wms', 'f_trk', w.tracking, 'trk'), row('wms', 'f_issued', w.issuedAt.replace('T', ' '))])}
+    ${rec('carrier', [row('carrier', 'f_trk', r.tracking, 'trk'), row('carrier', 'f_status', r.status), row('carrier', 'f_qty', r.qty, 'qty'), row('carrier', 'f_place', r.place, 'place'), row('carrier', 'f_recv', r.at.replace('T', ' '))])}</div>`;
+  const linked = p.links.length >= 3;
+  const link = (key, sys, name, id, ts) => `<button type="button" data-act="inspect" data-arg="${key}">${sysChip(sys)}<b>${esc(t(name))}</b><small>${esc(id)}</small><small>${esc(fmtFull(ts))}</small></button>`;
+  const chain = linked ? `<div class="block tone-blue edu-block result${fxc('chain')}" id="chain"><p>${esc(t('chain_title'))}</p><div class="chain">
+      ${link('o:' + o.id, 'erp', 'ch_order', o.id, o.orderedAt)}<span>→</span>
+      ${link('i:' + s.id, 'wms', 'ch_issue', w.doc, s.issuedAt)}<span>→</span>
+      ${link('d:' + s.id, 'carrier', 'ch_recv', d.carrierName + ' ' + s.id, d.receivedAt)}</div></div>`
+    : `<p class="block tone-stone edu-block">${esc(t('links_left', { n: p.links.length }))}</p>`;
+  const units = p.units
+    ? `<div class="block tone-blue edu-block result${fxc('units')}"><div class="formula" id="formula" data-cartons="${d.cartons}" data-per="${d.perCarton}" data-cans="${d.cans}">
+      <div><b>„${esc(d.rawQty)}”</b><small>${esc(t('u_src'))}</small></div><span>×</span>
+      <div><b>${d.perCarton} ${esc(t('u_cans_per'))}</b><small>${esc(t('u_card', { sku: o.sku }))}</small></div><span>=</span>
+      <div><b>${d.cans} ${esc(t('cans'))}</b><small>${esc(t('u_out'))}</small></div></div></div>`
+    : `<div class="block tone-stone edu-block units"><span>${esc(t('units_q', { raw: d.rawQty }))}</span>
+      <label class="sr-only" for="unitsInput">${esc(t('units_label'))}</label><input type="number" id="unitsInput" inputmode="numeric" min="0" value="${esc(ui.unitsVal)}" autocomplete="off">
+      <button type="button" class="${linked ? 'edu-btn' : 'btn-ghost'} btn-sm" data-act="units">${esc(t('units_check'))}</button></div>`;
+  return `${records}${chain}${units}`;
+}
+function renderOntologyScene(api) {
+  const m = api.__model, ui = state.ui, on = ui.meaning, p = state.p.ontology;
+  const c = m.customers[0], o = m.orders[0];
+  const rels = relations(m), rel = rels.find(r => r.id === ui.rel);
+  const raw = {
+    customer: `CRM ${c.crm.id}<br>ERP ${c.erp.id}`, order: `ERP<br>${o.id}`,
+    shipment: m.shipments.map(s => s.src.record.doc).join('<br>'), delivery: m.deliveries.map(d => d.shipmentId).join('<br>'), place: esc(m.deliveries[0].place),
+  };
+  const nodes = ['customer', 'order', 'shipment', 'delivery', 'place'].map(k =>
+    `<div class="node${rel && rel.nodes.includes(k) ? ' on' : ''}" data-node="${k}"><span class="chip tone-ink${hid(!on)}${fxc('meaning')}">${esc(t('c_' + k))}</span><small>${raw[k]}</small></div>`).join('<span aria-hidden="true">·</span>');
+  const relBtns = rels.map(r => `<button type="button" class="btn-ghost btn-sm" data-act="rel" data-arg="${r.id}" data-seen="${p.rels.includes(r.id)}" aria-pressed="${ui.rel === r.id}">${p.rels.includes(r.id) ? '✓ ' : ''}${esc(t('rel_' + r.id))}</button>`).join('');
+  const s2 = m.shipments[1] ?? m.shipments[0], d2 = m.deliveries.find(d => d.shipmentId === s2.id);
+  const month = ui.month, assign = ui.assign;
+  const res = api.measure('cans-delivered', { customer: CUSTOMER, period: month, assignBy: assign === 'issuedAt' ? 'issuedAt' : undefined }, 'ui');
+  const seg = (act, cur, opts) => `<div class="edu-seg">${opts.map(([v, l]) => `<button type="button" data-act="${act}" data-arg="${v}" class="${cur === v ? 'active' : ''}" aria-pressed="${cur === v}">${esc(t(l))}</button>`).join('')}</div>`;
+  return `<div class="row-between" style="flex-wrap:nowrap">
+      <button type="button" class="${on ? 'btn-ghost' : 'edu-btn'}" data-act="meaning" aria-pressed="${on}" id="meaningBtn">${ic('layers')}<span>${esc(t('meaning_btn'))}</span></button>
+      <p class="rel-ex" id="relEx" style="flex:1">${on ? (rel ? `<span class="${fxc('rel')}">${esc(rel.ex)}</span>` : `<span class="hint">${esc(t('rel_hint'))}</span>`) : esc(t('meaning_off'))}</p></div>
+    <div class="onto" id="onto" data-meaning="${on}" data-rel="${esc(ui.rel ?? '')}">${nodes}</div>
+    <div class="rels${hid(!on)}" id="rels">${relBtns}</div>
+    <div class="two">
+      <div class="card"><div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('calendar-clock')}</span><h3>${esc(t('dates_title', { trk: s2.id }))}</h3></span></div>
+        <div class="card-body"><div class="dates">
+          <button type="button" class="date-box" data-act="inspect" data-arg="i:${esc(s2.id)}">${sysChip('wms')}<b>${esc(fmtDay(s2.issuedAt))}</b><small>${esc(t('date_issued'))}</small><small>${esc(t('date_issued_q'))}</small></button>
+          <button type="button" class="date-box" data-act="inspect" data-arg="d:${esc(s2.id)}">${sysChip('carrier')}<b>${d2 ? esc(fmtDay(d2.receivedAt)) : ''}</b><small>${esc(t('date_recv'))}</small><small>${esc(t('date_recv_q'))}</small></button>
+        </div></div></div>
+      <div class="card" id="measure" data-month="${month}" data-assign="${assign}" data-value="${res.value}"><div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('sigma')}</span><h3>${esc(t('m_title'))}</h3></span></div>
+        <div class="card-body">
+          <dl class="def"><dt>${esc(t('m_what'))}</dt><dd>${esc(t('m_what_v'))}, ${esc(t('m_unit'))}: ${esc(t('m_unit_v'))}</dd></dl>
+          <div class="ctrl"><span>${esc(t('m_month'))}</span>${seg('month', month, [[PERIOD, 'm_nov'], [NEXT_PERIOD, 'm_dec']])}</div>
+          <div class="ctrl"><span>${esc(t('m_assign'))}</span>${seg('assign', assign, [['receivedAt', 'm_by_recv'], ['issuedAt', 'm_by_issue']])}</div>
+          <div class="measure-out"><output aria-live="polite">${res.value}</output><span>${esc(t('cans'))}</span>
+            <span class="chip ${assign === 'receivedAt' ? 'tone-green' : 'tone-stone'}">${esc(t(assign === 'receivedAt' ? 'm_agreed' : 'm_other'))}</span></div>
+        </div></div>
+    </div>`;
+}
+function renderQueries(caller) {
+  if (!apiLog[caller].length) return `<p class="hint" data-queries="${caller}">${esc(t('no_q'))}</p>`;
+  const tr = state.ui.trace;
+  return `<div class="queries" data-queries="${caller}">${apiLog[caller].map((q, i) => `<button type="button" data-act="trace" data-arg="${caller}|${i}" aria-pressed="${!!tr && tr.caller === caller && tr.i === i}">${esc(q.line)}<span>→ ${esc(q.result)}</span></button>`).join('')}
+    <p class="hint">${esc(t('tr_hint'))}</p></div>`;
+}
+function renderTrace() {
+  const tr = state.ui.trace;
+  const q = tr && apiLog[tr.caller] ? apiLog[tr.caller][tr.i] : null;
+  if (!q || !q.trace) return '';
+  const row = (layer, i, body) => `<li class="${fxc('trace')}" style="--i:${i}" data-layer="${layer}"><span class="chip ${LAYER_TONE[layer]}">${esc(t('layer_' + layer))}</span><div>${body}</div></li>`;
+  const ps = list => list.filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
+  return `<section class="card" id="trace" data-caller="${tr.caller}" data-line="${tr.i}" data-sources="${q.trace.src.length}">
+    <div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('layers')}</span><h3>${esc(t('tr_title'))}</h3></span>
+      <button type="button" class="btn-ghost insp-x" data-act="trace" data-arg="" aria-label="${esc(t('tr_close'))}">×</button></div>
+    <div class="card-body"><ol class="trace">
+      ${row('uses', 0, `<p>${esc(t('tr_uses_' + tr.caller))}</p>`)}
+      ${row('api', 1, `<p><code>${esc(q.line)}</code></p>`)}
+      ${row('ontology', 2, ps(q.trace.onto))}
+      ${row('platform', 3, ps(q.trace.plat))}
+      ${row('sources', 4, `<p class="srcs">${[...new Set(q.trace.src)].map(x => `<span>${esc(x)}</span>`).join('')}</p>`)}
+      <li class="back${fxc('trace')}" style="--i:5"><span class="chip tone-ink">↑</span><div><p><b>${esc(t('tr_back', { r: q.result }))}</b></p></div></li>
+    </ol></div></section>`;
+}
+function renderConsumers(api) {
+  const ui = state.ui;
+  const dash = runDashboard(api);
+  const qs = questionsFor(api);
+  const ask = qs.some(q => q.id === ui.ask) ? ui.ask : null;
+  const ans = runAssistant(api, ask);
+  const agent = ui.agentRun ? runAgent(api) : (apiLog.agent = [], null);
+  const guesses = dash.events.filter(e => e.guess);
+  const head = (icon, title, who) => `<div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic(icon)}</span><h3>${esc(t(title))}</h3></span>
+    <button type="button" class="btn-ghost btn-sm" data-act="queries" data-arg="${who}" aria-pressed="${ui.queries[who]}">${esc(t('show_q'))}</button></div>`;
+  const dashHtml = `<div class="card cons" data-consumer="dash" data-value="${dash.value}" data-excluded="${dash.excluded.length}" data-guessed="${guesses.length}">${head('layout-dashboard', 'd_title', 'dash')}<div class="card-body">
+      <button type="button" class="kpi" data-act="dashOpen" aria-expanded="${ui.dashOpen}"><small>${esc(t('d_kpi'))}</small><b>${dash.value}</b><span>${esc(t('cans'))}</span></button>
+      ${ui.dashOpen ? `<ul class="drill${fxc('dash')}">${dash.events.map(e => `<li><button type="button" data-act="inspect" data-arg="d:${esc(e.shipmentId)}">${esc(fmtDay(e.receivedAt))} · ${esc(e.shipmentId)} · ${e.cartons} × ${e.perCarton} = ${e.cans}</button></li>`).join('')}</ul>` : `<p class="hint">${esc(t('d_open_hint'))}</p>`}
+      ${dash.excluded.map(x => `<p class="note tone-yellow edu-block">${ic('circle-help')}<span>${esc(t('d_excluded', { id: x.shipmentId, n: x.cans }))}</span></p>`).join('')}
+      ${guesses.map(x => `<p class="note tone-red edu-block">${ic('triangle-alert')}<span>${esc(t('d_guess', { id: x.shipmentId, n: x.cans, status: x.status }))}</span></p>`).join('')}
+      ${ui.queries.dash ? renderQueries('dash') : ''}</div></div>`;
+  const asstHtml = `<div class="card cons" data-consumer="asst" data-question="${esc(ask ?? '')}" data-evidence="${esc(ans ? ans.evidence ?? '' : '')}" data-warn="${!!(ans && ans.warn)}">${head('message-square-text', 'as_title', 'asst')}<div class="card-body">
+      <div class="qs">${qs.map(q => `<button type="button" data-act="ask" data-arg="${q.id}" class="${ask === q.id ? 'on' : ''}" aria-pressed="${ask === q.id}">${esc(q.label)}</button>`).join('')}</div>
+      ${ans ? `<div class="bubble${fxc('asst')}">${ans.paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        ${ans.evidence ? `<div><button type="button" class="btn-ghost btn-sm" data-act="inspect" data-arg="${esc(ans.evidence)}">${ic('badge-check')}<span>${esc(t('as_evidence'))}</span></button></div>` : ''}` : `<p class="hint">${esc(t('as_pick'))}</p>`}
+      ${ui.queries.asst ? renderQueries('asst') : ''}</div></div>`;
+  const agentHtml = `<div class="card cons" data-consumer="agent" data-ran="${!!agent}" data-messages="${agent ? agent.messages : ''}" data-escalations="${agent ? agent.escalations : ''}" data-open="${agent ? esc(agent.open.join(' ')) : ''}" data-done="${agent ? esc(agent.done.join(' ')) : ''}">${head('bot', 'ag_title', 'agent')}<div class="card-body">
+      <p class="cmd">${esc(t('ag_cmd'))}</p>
+      ${agent ? `<ol class="agent-log">${agent.lines.map((l, i) => `<li class="${fxc('agent')}" style="--i:${i}"><span>${esc(l.text)}</span></li>`).join('')}</ol>
+        <p class="verdict ${agent.escalations ? 'tone-yellow' : 'tone-green'} edu-block${fxc('agent')}" style="--i:${agent.lines.length}">${esc(t('ag_end', { m: agent.messages, e: agent.escalations }))}</p>`
+        : `<div><button type="button" class="edu-btn btn-sm" data-act="agentRun">${ic('play')}<span>${esc(t('ag_run'))}</span></button></div>`}
+      ${ui.queries.agent ? renderQueries('agent') : ''}</div></div>`;
+  return `<div class="consumers" id="consumers">${dashHtml}${asstHtml}${agentHtml}</div>${renderTrace()}`;
+}
+function renderFinaleScene(api) {
+  const m = api.__model, f = state.p.finale;
+  if (!f.connected) {
+    return `<div class="block tone-stone edu-block connect" id="maps" data-connected="false"><span class="badge tone-green">${ic('truck')}</span><span style="flex:1">${esc(t('connect_text'))}</span>
+      <button type="button" class="edu-btn" data-act="connect">${ic('plug')}<span>${esc(t('connect_btn'))}</span></button></div>${renderConsumers(api)}`;
+  }
+  const choice = (status, cur) => `<div class="edu-seg" role="group" aria-label="${esc(t('map_pick'))}">${[['confirmedDelivery', 'map_confirmed'], ['unknown', 'map_unknown']].map(([v, l]) =>
+    `<button type="button" data-act="map" data-arg="${status}|${v}" class="${cur === v ? 'active' : ''}" aria-pressed="${cur === v}">${esc(t(l))}</button>`).join('')}</div>`;
+  const card = (name, isNew, status, body, cls, cur) => `<div class="map${cls}" data-status="${esc(status)}" data-meaning="${esc(cur ?? '')}">
+      <div class="map-row"><span class="badge tone-green" style="width:22px;height:22px">${ic('truck')}</span><b>${esc(name)}</b>${isNew ? `<span class="chip tone-ink">${esc(t('map_new'))}</span>` : ''}<code>${esc(status)}</code></div>
+      <p class="docs">${esc(t('doc_' + status))}</p>${body}</div>`;
+  const third = f.second
+    ? card('NordKurier', true, 'CLOSED', choice('CLOSED', f.closed), ' new' + fxc('second'), f.closed)
+    : `<div class="map" data-status="" style="justify-content:center;align-items:flex-start"><button type="button" class="${f.pod ? 'edu-btn' : 'btn-ghost'} btn-sm" data-act="second" ${f.pod ? '' : 'aria-disabled="true"'}>${esc(t('more_btn'))}</button>${f.pod ? '' : `<p class="docs">${esc(t('more_wait'))}</p>`}</div>`;
+  return `<div class="maps" id="maps" data-connected="true" data-stage="${m.stage}">
+    ${card('TransBałtyk', false, 'DORĘCZONO', `<div class="map-row"><span class="chip tone-green">${esc(t('map_confirmed'))}</span></div>`, '', 'confirmedDelivery')}
+    ${card('NordKurier', true, 'POD_OK', choice('POD_OK', f.pod), ' new' + fxc('connect'), f.pod)}
+    ${third}</div>${renderConsumers(api)}`;
+}
+function render() {
+  const name = sceneName(), api = getApi(), ui = state.ui;
+  const ae = document.activeElement;
+  const active = ae && ae.dataset ? { act: ae.dataset.act, arg: ae.dataset.arg, id: ae.id } : null;
+  const keys = ui.rel ? (relations(api.__model).find(r => r.id === ui.rel) || { keys: [] }).keys : focusKeys(ui.focus, api);
+  let panel;
+  switch (name) {
+    case 'question': panel = renderQuestionScene(api); break;
+    case 'answers': panel = renderAnswers(api); break;
+    case 'platform': panel = renderPlatformScene(api); break;
+    case 'ontology': panel = renderOntologyScene(api); break;
+    case 'api': panel = `<p class="apiband tone-stone edu-block">${ic('plug')}<span>${esc(t('api_band'))}</span></p>` + renderConsumers(api); break;
+    default: panel = renderFinaleScene(api);
+  }
+  const s = els.stage.dataset;
+  s.screen = 'active'; s.scene = name; s.step = state.scene + 1; s.total = SCENES.length; s.done = sceneDone(name); s.lang = state.lang; s.focus = ui.focus ?? '';
+  els.stage.innerHTML = renderGuide() + (name !== 'question' ? renderTimeline(api, keys, name === 'answers') : '') + panel;
+  renderChrome();
+  icons(els.stage);
+  if (active && !els.stage.contains(document.activeElement)) {
+    let again = null;
+    if (active.id) again = document.getElementById(active.id);
+    if (!again && active.act) again = els.stage.querySelector(`[data-act="${active.act}"]` + (active.arg ? `[data-arg="${CSS.escape(active.arg)}"]` : ''));
+    if (again) again.focus({ preventScroll: true });
+  }
+  if (ui.msg && els.live.textContent !== ui.msg.text) els.live.textContent = ui.msg.text;
+  state.fx = null;
+}
+// Moving the date slider updates only the cursor, the counters and the dimming; the slider element stays in place.
+function applyCursor() {
+  const api = getApi(), snap = renderSnapshot(api, state.ui.cursor);
+  const cur = $('tlCursor'), box = $('snap');
+  if (!cur || !box) return;
+  cur.style.left = xPct(snap.asOf) + '%';
+  $('tlCursorLab').textContent = fmtShort(snap.asOf);
+  $('cursorOut').textContent = fmtDay(snap.asOf);
+  $('cursor').setAttribute('aria-valuetext', fmtDay(snap.asOf));
+  box.innerHTML = snap.html;
+  Object.assign(box.dataset, { asof: snap.asOf.slice(0, 10), issued: snap.s.issued, received: snap.s.received, transit: snap.s.inTransit, waiting: snap.s.waiting });
+  document.querySelectorAll('#timeline [data-ts]').forEach(el => el.classList.toggle('future', el.dataset.ts > snap.asOf));
+}
+
+// ─── Event listeners ────────────────────────────
+function goScene(n) {
+  state.scene = Math.max(0, Math.min(SCENES.length - 1, n));
+  state.ui = defaultUi();
+  state.fx = 'scene';
+  save();
+  render();
+  scrollTo({ top: 0 });
+}
+// Run a change, save it, and celebrate the moment a step becomes complete.
+function act(fn, fx) {
+  const before = sceneDone(sceneName());
+  fn();
+  save();
+  state.fx = !before && sceneDone(sceneName()) ? 'done' : (fx ?? null);
+  render();
+}
+const ACTIONS = {
+  lang(arg) { state.lang = arg === 'en' ? 'en' : 'pl'; writeStored('lang', state.lang); state.ui.msg = null; render(); },
+  scene(arg) { goScene(Number(arg)); },
+  prev() { goScene(state.scene - 1); },
+  next() { goScene(state.scene + 1); },
+  reset() {
+    if (Date.now() - state.resetArmed < 4000) { state.p = emptyProgress(); state.resetArmed = 0; state.scene = 0; state.ui = defaultUi(); save(); state.fx = 'scene'; render(); return; }
+    state.resetArmed = Date.now(); renderChrome();
+    setTimeout(() => { if (state.resetArmed && Date.now() - state.resetArmed >= 4000) { state.resetArmed = 0; renderChrome(); } }, 4100);
+  },
+  open(arg) { if (MEASURES[arg]) act(() => addOnce(state.p.question.opened, arg), 'open-' + arg.replace('cans-', '')); if (state.p.question.opened.length === 3 && !state.p.question.answer) { state.fx = 'quiz'; render(); } },
+  answer(arg) {
+    if (state.p.question.opened.length < 3) return;
+    act(() => {
+      if (arg === 'all') { state.p.question.answer = 'all'; state.ui.quizWrong = null; say('ok', 'quiz_right'); }
+      else { state.ui.quizWrong = arg; if (state.p.question.answer !== 'all') say('bad', 'quiz_wrong'); }
+    });
+  },
+  tile(arg) { act(() => { addOnce(state.p.answers.tiles, arg); state.ui.focus = arg; state.ui.inspect = null; state.ui.msg = null; }); },
+  diff(arg) { act(() => { addOnce(state.p.answers.diffs, arg); state.ui.focus = arg; state.ui.inspect = null; const b = baseNumbers(); say('info', 'msg_diff_' + arg, { n: b[arg] }); }); },
+  inspect(arg) { act(() => { state.ui.inspect = arg || null; state.ui.rel = null; state.ui.focus = arg || null; }); },
+  field(arg) {
+    act(() => {
+      const [sys, tag] = arg.split('|'), ui = state.ui, sel = ui.sel;
+      const val = k => { const el = els.stage.querySelector(`[data-act="field"][data-arg="${CSS.escape(k)}"]`); return el ? el.dataset.val : ''; };
+      if (!sel) { ui.sel = { key: arg, sys, tag }; say('info', 'msg_pick'); return; }
+      if (sel.key === arg) { ui.sel = null; ui.msg = null; return; }
+      if (sel.sys === sys) { ui.sel = { key: arg, sys, tag }; say('info', 'msg_same_sys'); return; }
+      ui.sel = null;
+      if (sel.tag === tag && LINK_TAGS.includes(tag)) {
+        addOnce(state.p.platform.links, tag);
+        say('ok', 'msg_link_' + tag, { a: val(sel.key), b: val(arg), nip: normNip(val(arg)) });
+        if (state.p.platform.links.length === 3) state.fx = 'chain';
+      } else if (tag === 'place' || sel.tag === 'place') say('bad', 'msg_bad_place', { place: val(tag === 'place' ? arg : sel.key) });
+      else if (['id', 'name'].includes(tag) && ['id', 'name'].includes(sel.tag)) say('bad', 'msg_bad_names', { a: val(sel.key), b: val(arg) });
+      else say('bad', 'msg_bad_generic');
+    }, state.p.platform.links.length === 2 ? 'chain' : null);
+  },
+  units() {
+    act(() => {
+      const el = $('unitsInput'); if (el) state.ui.unitsVal = el.value;
+      const m = buildModel(0), d = m.deliveries.find(x => x.shipmentId === m.shipments[0].id);
+      if (Number(state.ui.unitsVal) === d.cans && state.ui.unitsVal !== '') { state.p.platform.units = true; state.ui.focus = 'first'; say('ok', 'msg_units_ok'); }
+      else say('bad', 'msg_units_bad');
+    }, 'units');
+  },
+  meaning() { act(() => { state.ui.meaning = !state.ui.meaning; if (state.ui.meaning) state.p.ontology.meaning = true; else state.ui.rel = null; }, 'meaning'); },
+  rel(arg) { act(() => { state.ui.rel = state.ui.rel === arg ? null : arg; state.ui.inspect = null; if (REL_IDS.includes(arg)) addOnce(state.p.ontology.rels, arg); }, 'rel'); },
+  month(arg) { act(() => { state.ui.month = arg; state.ui.rel = null; state.ui.focus = 'measure'; if (arg === NEXT_PERIOD) { state.p.ontology.month = true; say('info', 'msg_month'); } }); },
+  assign(arg) { act(() => { state.ui.assign = arg; state.ui.rel = null; state.ui.focus = 'measure'; if (arg === 'issuedAt') { state.p.ontology.assign = true; say('info', 'msg_assign'); } }); },
+  dashOpen() { act(() => { state.ui.dashOpen = !state.ui.dashOpen; state.ui.focus = state.ui.dashOpen ? 'delivered' : null; if (sceneName() === 'api') state.p.api.dash = true; }, 'dash'); },
+  ask(arg) {
+    act(() => {
+      state.ui.ask = state.ui.ask === arg ? null : arg; state.ui.trace = null;
+      if (sceneName() === 'api') state.p.api.ask = true;
+      if (sceneName() === 'finale' && arg === 'closed' && state.p.finale.second) state.p.finale.asked = true;
+    }, 'asst');
+  },
+  agentRun() { act(() => { state.ui.agentRun = true; if (sceneName() === 'api') state.p.api.agent = true; if (sceneName() === 'finale' && state.p.finale.second) state.p.finale.agent = true; }, 'agent'); },
+  queries(arg) { act(() => { if (!(arg in state.ui.queries)) return; state.ui.queries[arg] = !state.ui.queries[arg]; if (!state.ui.queries[arg] && state.ui.trace && state.ui.trace.caller === arg) state.ui.trace = null; }); },
+  trace(arg) {
+    act(() => {
+      const [caller, n] = String(arg || '').split('|'), i = Number(n);
+      const q = apiLog[caller] && Number.isInteger(i) ? apiLog[caller][i] : null;
+      if (!q || (state.ui.trace && state.ui.trace.caller === caller && state.ui.trace.i === i)) { state.ui.trace = null; state.ui.focus = null; return; }
+      state.ui.trace = { caller, i }; state.ui.inspect = null; state.ui.rel = null;
+      state.ui.focus = q.trace && q.trace.keys.length ? q.trace.keys.join(',') : null;
+      if (sceneName() === 'api') state.p.api.trace = true;
+    }, 'trace');
+  },
+  connect() { act(() => { state.p.finale.connected = true; state.ui.dashOpen = true; say('info', 'msg_connected'); }, 'connect'); },
+  second() { if (!state.p.finale.pod) return; act(() => { state.p.finale.second = true; state.ui.agentRun = false; say('info', 'msg_second'); }, 'second'); },
+  map(arg) {
+    const [status, meaning] = arg.split('|'), f = state.p.finale;
+    if (!f.connected || !['confirmedDelivery', 'unknown'].includes(meaning)) return;
+    act(() => {
+      const cans = (buildModel(3).shipments.find(s => s.id === (status === 'POD_OK' ? 'NK-5521' : 'NK-5530')) || {}).cans;
+      if (status === 'POD_OK') { f.pod = meaning; meaning === 'confirmedDelivery' ? say('ok', 'msg_pod_ok', { n: cans }) : say('info', 'msg_pod_unknown'); }
+      else if (status === 'CLOSED' && f.second) { f.closed = meaning; meaning === 'unknown' ? say('ok', 'msg_closed_unknown') : say('warn', 'msg_closed_guess', { n: cans }); }
+      state.ui.dashOpen = true;
+    });
+  },
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el || !ACTIONS[el.dataset.act]) return;
+  ACTIONS[el.dataset.act](el.dataset.arg);
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'cursor') { state.ui.cursor = Math.max(0, Math.min(CURSOR_DAYS - 1, Number(e.target.value) || 0)); applyCursor(); }
+  else if (e.target.id === 'unitsInput') state.ui.unitsVal = e.target.value;
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'cursor') return;
+  if (cursorAsOf(state.ui.cursor) === PERIOD_END && !state.p.answers.eom) act(() => { state.p.answers.eom = true; say('ok', 'msg_eom'); });
+});
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT') { if (e.key === 'Enter' && e.target.id === 'unitsInput') ACTIONS.units(); return; }
+  if (tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); ACTIONS.next(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); ACTIONS.prev(); }
+  else if (/^[1-9]$/.test(e.key) && sceneName() === 'question') {
+    const opts = els.stage.querySelectorAll('#quiz .opt');
+    const i = Number(e.key) - 1;
+    if (i < opts.length) ACTIONS.answer(opts[i].dataset.arg);
+  }
+});
+
+// ─── Init ───────────────────────────────────────
+state.ui = defaultUi();
+render();
+addEventListener('load', () => icons());
+window.__demo = { state, SCENES, SOURCES, buildModel, makeApi, apiLog, goScene, render, tasksOf, sceneDone, loadProgress, emptyProgress, STORE_KEY, Q };
+// ─── Reveal ───
+const FONT_WAIT_MS = 1500;
+const BRAND_FONTS = ['400 1em Outfit', '700 1em Outfit', '400 1em "IBM Plex Sans"', '600 1em "IBM Plex Sans"', '400 1em "Roboto Mono"'];
+Promise.race([
+  Promise.all(BRAND_FONTS.map(f => document.fonts.load(f).catch(() => null))),
+  new Promise(r => setTimeout(r, FONT_WAIT_MS)),
+]).then(() => document.documentElement.classList.add('app-ready'));
+</script>
+</body>
+</html>
