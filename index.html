@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612022055">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612022055">
 <meta name="theme-color" content="#FFD500">
-<title>Jedna firma, trzy odpowiedzi</title>
+<title>data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
@@ -675,6 +675,45 @@ li[data-done="true"] .tick svg { visibility: visible; }
 .concepts span { background: var(--surface); color: var(--ink); border-color: var(--ink); }
 .sys-users { color: inherit; }
 .arch .fx { animation-delay: calc(var(--i, 0) * .26s); }
+
+/* ─── Narrative: explanation card of each step ─── */
+.explain .card-body { display: grid; grid-template-columns: 1.7fr 1fr; gap: 18px; align-items: start; }
+.ex-text { display: flex; flex-direction: column; gap: 9px; }
+.ex-text p { font-size: 15.5px; line-height: 1.6; color: var(--ink); max-width: 70ch; }
+.ex-real { padding: 12px 14px; border-radius: var(--r-md); display: flex; flex-direction: column; gap: 6px; }
+.ex-real p:last-child { font-size: 13.5px; line-height: 1.5; }
+.explain[data-open="false"] .card-head { border-bottom: 0; }
+/* ─── In practice: building steps and technology map ─── */
+.build { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.build li { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--paper-2); }
+.build .num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); color: var(--yellow-ink); font-family: var(--font-display); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.build b { font-family: var(--font-display); font-size: 15.5px; line-height: 1.25; display: block; margin-bottom: 3px; }
+.build p { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.tech { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
+.tech-nav { display: flex; flex-direction: column; gap: 7px; }
+.tech-nav button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 12px; border: 2px solid var(--ink); border-radius: var(--r-md); font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 1.2; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.tech-nav button:hover { transform: translateX(3px); }
+.tech-nav button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); transform: translateX(6px); }
+.tech-nav .tech-ic { background: var(--paper); color: var(--ink); border-radius: 50%; width: 32px; height: 32px; }
+.tech-nav .tech-ic svg { width: 17px; height: 17px; }
+.tech-detail { border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 14px 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; min-height: 250px; }
+.tech-detail.idle { justify-content: center; align-items: center; background: var(--paper-2); border-style: dashed; }
+.tech-detail h4 { font-family: var(--font-display); font-size: 19px; margin: 0; }
+.tech-detail > p { font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.tech-detail dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 8px 12px; align-items: start; }
+.tech-detail dt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); padding-top: 5px; }
+.tech-detail dd { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.tool { font-size: 13.5px; font-weight: 600; padding: 2px 10px; border-radius: var(--r-pill); border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+.tech-q { padding: 8px 12px; border-radius: var(--r-md); background: var(--paper-2); }
+.tech-note { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); margin-top: 10px; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ways .block b { font-family: var(--font-display); font-size: 16px; display: block; margin-bottom: 4px; }
+.ways .block p { font-size: 14px; line-height: 1.5; }
+@media (min-width: 1700px) {
+  .ex-text p { font-size: 17.5px; } .ex-real p:last-child, .build p { font-size: 15.5px; } .build b, .tech-nav button { font-size: 17.5px; }
+  .tech-detail > p, .ways .block p { font-size: 16.5px; } .tool { font-size: 15.5px; } .tech-detail dt { font-size: 12.5px; } .tech-note { font-size: 14px; } .tech { grid-template-columns: 340px 1fr; }
+}
+@media (max-width: 768px) { .explain .card-body, .tech, .ways, .build { grid-template-columns: 1fr; } .tech-detail dl { grid-template-columns: 1fr; gap: 3px 0; } .tech-detail dd { margin-bottom: 6px; } .tech-detail { min-height: 0; } }
 </style>
 </head>
 <body class="edu">
@@ -754,13 +793,13 @@ const AXIS_FROM = '2026-11-19T00:00';
 const AXIS_TO = '2026-12-04T00:00';
 const CURSOR_DAYS = 15;          // 19 November .. 3 December
 const CURSOR_START = 1;          // 20 November
-const SCENES = ['question', 'answers', 'platform', 'ontology', 'api', 'finale', 'arch'];
+const SCENES = ['question', 'answers', 'platform', 'ontology', 'api', 'finale', 'arch', 'practice'];
 const LINK_TAGS = ['nip', 'ord', 'trk'];
 const REL_IDS = ['placed', 'fulfils', 'confirms', 'place'];
 const CONSUMERS = ['dash', 'asst', 'agent'];
 const LAYERS = ['sources', 'platform', 'ontology', 'api', 'uses'];
 // Which layers exist at each step, and which one the step is about.
-const SCENE_LAYERS = { question: { built: 0, cur: [] }, answers: { built: 1, cur: ['sources'] }, platform: { built: 2, cur: ['platform'] }, ontology: { built: 3, cur: ['ontology'] }, api: { built: 5, cur: ['api', 'uses'] }, finale: { built: 5, cur: ['sources'] }, arch: { built: 5, cur: ['sources', 'platform', 'ontology', 'api', 'uses'] } };
+const SCENE_LAYERS = { question: { built: 0, cur: [] }, answers: { built: 1, cur: ['sources'] }, platform: { built: 2, cur: ['platform'] }, ontology: { built: 3, cur: ['ontology'] }, api: { built: 5, cur: ['api', 'uses'] }, finale: { built: 5, cur: ['sources'] }, arch: { built: 5, cur: ['sources', 'platform', 'ontology', 'api', 'uses'] }, practice: { built: 5, cur: [] } };
 const LAYER_TONE = { uses: 'tone-ink', api: 'tone-yellow', ontology: 'tone-grape', platform: 'tone-blue', sources: 'tone-green' };
 const STORE_KEY = 'jf3o-progress-v2';
 // Architecture view: services on top, each makes one real call to the same API.
@@ -772,6 +811,17 @@ const SERVICES = [
   { id: 'mobile',    icon: 'smartphone',          ep: 'measure',   call: (api, c) => api.measure('cans-shipped', Q, c) },
 ];
 const SERVICE_IDS = SERVICES.map(x => x.id);
+// Real-life technology by layer. Product names are examples from the market, not a recommendation.
+const TECH = [
+  { id: 'uses', icon: 'layout-dashboard', tone: 'tone-ink', groups: [['bi', ['Power BI', 'Tableau', 'Looker', 'Qlik']], ['ai', ['Claude', 'GPT', 'Gemini', 'Microsoft Copilot']]] },
+  { id: 'api', icon: 'plug', tone: 'tone-yellow', groups: [['iface', ['REST', 'GraphQL', 'SQL (JDBC/ODBC)']], ['agents', ['Model Context Protocol (MCP)']]] },
+  { id: 'ontology', icon: 'share-2', tone: 'tone-grape', groups: [['onto', ['Palantir Foundry Ontology', 'Microsoft Fabric IQ']], ['sem', ['dbt Semantic Layer', 'Cube', 'AtScale', 'Looker (LookML)', 'Snowflake semantic views', 'Databricks metric views']], ['graph', ['RDF / OWL', 'Neo4j', 'Stardog']]] },
+  { id: 'platform', icon: 'database', tone: 'tone-blue', groups: [['ingest', ['Fivetran', 'Airbyte', 'Azure Data Factory', 'Kafka + Debezium']], ['store', ['Snowflake', 'Databricks', 'Google BigQuery', 'Microsoft Fabric', 'Amazon Redshift']], ['format', ['Apache Iceberg', 'Delta Lake']], ['transform', ['dbt', 'Apache Spark']], ['orch', ['Apache Airflow', 'Dagster']]] },
+  { id: 'sources', icon: 'server', tone: 'tone-green', groups: [['erp', ['SAP S/4HANA', 'Microsoft Dynamics 365', 'Oracle NetSuite', 'Comarch ERP']], ['crm', ['Salesforce', 'HubSpot']]] },
+  { id: 'gov', icon: 'shield-check', tone: 'tone-stone', groups: [['catalog', ['Collibra', 'Atlan', 'DataHub', 'Microsoft Purview', 'Unity Catalog']], ['quality', ['dbt tests', 'Great Expectations', 'Soda']]] },
+];
+const TECH_IDS = TECH.map(x => x.id);
+const BUILD_STEPS = 6;
 const ARCH_SYS = ['erp', 'wms', 'carrier'];
 const ENDPOINTS = { measure: '/api/measures/:measure', shipments: '/api/shipments', shipment: '/api/shipments/:id' };
 const SYS = {
@@ -794,7 +844,76 @@ const MONTHS = {
 const T = {
   pl: {
     title: 'Jedna firma, trzy odpowiedzi',
-    scene_question: 'Pytanie', scene_answers: 'Obecne systemy', scene_platform: 'Platforma danych', scene_ontology: 'Ontologia', scene_api: 'API i zastosowania', scene_finale: 'Nowy przewoźnik', scene_arch: 'Architektura',
+    scene_question: 'Pytanie', scene_answers: 'Obecne systemy', scene_platform: 'Platforma danych', scene_ontology: 'Ontologia', scene_api: 'API i zastosowania', scene_finale: 'Nowy przewoźnik', scene_arch: 'Architektura', scene_practice: 'W praktyce', nav_practice: 'W praktyce',
+    ex_real: "W prawdziwej firmie", ex_hide: "Zwiń", ex_show: "Pokaż wyjaśnienie",
+    ex_question_title: "O czym jest ta lekcja",
+    ex_question_p1: "Rybex sprzedaje konserwy rybne. Dyrektor sprzedaży pyta o jedną liczbę, a firma odpowiada trzema różnymi. Tak jest w większości firm: dane leżą w systemach, które powstawały osobno, i każdy opisuje świat po swojemu.",
+    ex_question_p2: "W tej lekcji przejdziesz drogę od trzech różnych odpowiedzi z trzech systemów do jednej odpowiedzi, z której korzysta i zarząd, i asystent AI. Po kolei zbudujesz trzy warstwy: platformę danych, ontologię i API.",
+    ex_question_p3: "Firma i dane są zmyślone. Każda liczba w lekcji jest wyliczana z kilkunastu przykładowych rekordów, które możesz obejrzeć.",
+    ex_question_real: "Takie rozbieżności wychodzą zwykle na zebraniu zarządu, przy zamknięciu miesiąca albo wtedy, gdy firma wdraża asystenta AI, a ten odpowiada inaczej niż raport.",
+    ex_answers_title: "Skąd biorą się różne liczby",
+    ex_answers_p1: "Każdy system powstał do jednego zadania: ERP przyjmuje zamówienia i wystawia faktury, system magazynowy pilnuje wydań towaru, a system przewoźnika śledzi doręczenia. Każdy zapisuje więc inne zdarzenie i inną datę.",
+    ex_answers_p2: "Raport zbudowany na jednym systemie widzi tylko jego część historii. Słowo „dostarczono” znaczy w każdym raporcie co innego, chociaż nikt się nie pomylił.",
+    ex_answers_p3: "Dane w każdym systemie są poprawne, ale nikt w firmie nie ma wspólnego obrazu zdarzeń ani wspólnej definicji.",
+    ex_answers_real: "ERP to na przykład SAP S/4HANA, Microsoft Dynamics 365, Oracle NetSuite albo Comarch ERP. CRM to Salesforce albo HubSpot. Do tego dochodzą system magazynowy, interfejsy przewoźników i arkusze. Średnia firma ma takich źródeł kilkadziesiąt.",
+    ex_platform_title: "Po co platforma danych",
+    ex_platform_p1: "Platforma danych to miejsce, do którego regularnie trafiają kopie rekordów ze wszystkich systemów. Same systemy pracują dalej bez zmian.",
+    ex_platform_p2: "W tym kroku robisz ręcznie to, co platforma robi sama: rozpoznaje, że różne rekordy opisują tego samego klienta i to samo zamówienie, sprowadza jednostki i formaty do wspólnych oraz pamięta, z którego systemu i z jakiej chwili pochodzi każda informacja.",
+    ex_platform_p3: "Bez niej każdy raport i każdy agent AI łączyłby dane sam, za każdym razem trochę inaczej.",
+    ex_platform_real: "Dane przenoszą narzędzia takie jak Fivetran, Airbyte, Azure Data Factory albo Kafka z Debezium. Przechowują je Snowflake, Databricks, Google BigQuery, Microsoft Fabric lub Amazon Redshift, coraz częściej w otwartych formatach Apache Iceberg i Delta Lake. Przekształcenia opisuje się w dbt lub Sparku.",
+    ex_ontology_title: "Czym jest ontologia",
+    ex_ontology_p1: "Połączone rekordy to nadal tabele i kolumny. Ontologia opisuje je językiem firmy: jakie mamy pojęcia (Klient, Zamówienie, Wysyłka, Potwierdzony odbiór), jak się ze sobą łączą i co dokładnie znaczą.",
+    ex_ontology_p2: "W ontologii zapisuje się też definicje miar. „Puszki dostarczone w miesiącu” to suma potwierdzonych odbiorów, przypisana do miesiąca według daty odbioru. To decyzja biznesowa, dlatego zapisuje się ją raz i jawnie.",
+    ex_ontology_p3: "Człowiek i model AI pytają wtedy o pojęcie i nie muszą zgadywać, która kolumna w której tabeli jest właściwa.",
+    ex_ontology_real: "Nazwy bywają różne: ontologia, warstwa semantyczna, graf wiedzy. Przykłady to Palantir Foundry Ontology, ontologia w Microsoft Fabric IQ, dbt Semantic Layer, Cube, AtScale, LookML w Lookerze, semantic views w Snowflake i metric views w Databricks. Grafy wiedzy buduje się w standardach RDF i OWL albo w bazach Neo4j i Stardog.",
+    ex_api_title: "Po co jedno API",
+    ex_api_p1: "API to jedyne wejście do danych. Pulpit, asystent i agent pytają przez nie o pojęcia i miary z ontologii, a tabel bezpośrednio nie czytają.",
+    ex_api_p2: "Skoro wejście jest jedno, wszyscy korzystają z tej samej definicji i tych samych uprawnień, a przy każdej odpowiedzi da się pokazać, z których rekordów powstała.",
+    ex_api_p3: "Model językowy, który sam pisze zapytania do surowych tabel, łatwo wybierze złą kolumnę. Gdy pyta API o zdefiniowaną miarę, dostaje tę samą liczbę co zarząd.",
+    ex_api_real: "Technicznie to zwykle REST, GraphQL albo SQL, często wystawiane przez warstwę semantyczną. Raporty powstają w Power BI, Tableau lub Lookerze. Asystenci i agenci AI coraz częściej łączą się z danymi przez protokół MCP (Model Context Protocol).",
+    ex_finale_title: "Co się dzieje, gdy dochodzi nowe źródło",
+    ex_finale_p1: "Firmy stale dodają systemy, przewoźników i kanały sprzedaży. Gdy raporty są budowane osobno, każde nowe źródło oznacza poprawki w każdym z nich.",
+    ex_finale_p2: "W architekturze warstwowej nowe źródło podłącza się raz, na dole. Trzeba tylko zdecydować, co jego statusy znaczą w języku ontologii.",
+    ex_finale_p3: "Tej decyzji nie da się w pełni zautomatyzować. Gdy znaczenia nie można potwierdzić, dobra platforma mówi „nie wiem” i nie zgaduje, a pytanie trafia do człowieka, czyli opiekuna danych.",
+    ex_finale_real: "Zajmuje się tym zarządzanie danymi (data governance): katalog danych, słownik pojęć, właściciele i opiekunowie danych, testy jakości. Narzędzia to między innymi Collibra, Atlan, DataHub, Microsoft Purview i Unity Catalog.",
+    ex_arch_title: "Jak czytać ten schemat",
+    ex_arch_p1: "W typowym schemacie warstwowym każda warstwa ma jedno zadanie i rozmawia tylko z sąsiednią.",
+    ex_arch_p2: "Dzięki temu warstwy można zmieniać niezależnie: wymienić ERP, dodać przewoźnika albo podłączyć nowego agenta AI bez przebudowy reszty.",
+    ex_arch_real: "W prawdziwej firmie ten sam schemat ma setki tabel i dziesiątki usług. Układ warstw pozostaje taki sam.",
+    ex_practice_title: "Od lekcji do wdrożenia",
+    ex_practice_p1: "Lekcja pokazuje jedno zamówienie i kilkanaście rekordów. W firmie są miliony rekordów i dziesiątki systemów, ale kolejność pracy jest ta sama.",
+    ex_practice_p2: "Poniżej znajdziesz sześć kroków budowy i mapę technologii, z których składają się poszczególne warstwy.",
+    ex_practice_real: "Pierwsze wdrożenie dla jednego obszaru, na przykład dostaw, trwa zwykle od kilku tygodni do kilku miesięcy. Większość tego czasu zajmują ustalenia między działami.",
+    lead_practice: 'Jak zbudować taką architekturę w prawdziwej firmie i z czego się ją składa. Przeczytaj plan budowy, a potem kliknij każdą warstwę, żeby zobaczyć, jakich technologii używa się w niej najczęściej.',
+    task_practice_layers: 'Otwórz każdą z sześciu pozycji na mapie technologii',
+    done_practice: 'Technologia jest najłatwiejszą częścią. Najwięcej pracy wymaga uzgodnienie w firmie, co znaczą słowa takie jak „dostarczono”, i wskazanie ludzi, którzy odpowiadają za te definicje.',
+    build_title: "Jak to zbudować: sześć kroków",
+    bs_1_t: "Zacznij od jednego pytania", bs_1_p: "Wybierz pytanie, na które firma odpowiada dziś na kilka sposobów, na przykład „ile dostarczyliśmy”. Nie zaczynaj od przenoszenia wszystkich danych.",
+    bs_2_t: "Spisz źródła i właścicieli", bs_2_p: "Ustal, które systemy zapisują potrzebne zdarzenia i kto w firmie odpowiada za ich dane.",
+    bs_3_t: "Zbierz dane w jednym miejscu", bs_3_p: "Uruchom regularne kopiowanie rekordów na platformę. Zachowuj oryginał, źródło i czas.",
+    bs_4_t: "Połącz i uporządkuj", bs_4_p: "Ustal klucze łączące, takie jak NIP, numer zamówienia i numer przesyłki. Sprowadź jednostki i statusy do wspólnych. Dodaj testy jakości.",
+    bs_5_t: "Uzgodnij pojęcia i miary", bs_5_p: "Zapisz definicje w ontologii razem z ludźmi ze sprzedaży, logistyki i finansów. Sam dział IT tego nie rozstrzygnie.",
+    bs_6_t: "Udostępnij i podłącz pierwsze zastosowanie", bs_6_p: "Najpierw jeden raport albo jeden asystent przez API. Potem kolejne pytania i kolejne źródła.",
+    tech_title: "Mapa technologii", tech_idle: "Kliknij pozycję po lewej, żeby zobaczyć, co robi i jakich narzędzi używa się w niej najczęściej.", tech_ask: "Pytanie przy wyborze:",
+    tech_note: "Nazwy produktów to przykłady z rynku w 2026 roku, a nie rekomendacja. Lista nie jest pełna. Wiele firm łączy kilka narzędzi, a część warstw buduje samodzielnie.",
+    tech_uses: "Zastosowania", tech_api: "API", tech_ontology: "Ontologia i warstwa semantyczna", tech_platform: "Platforma danych", tech_sources: "Systemy źródłowe", tech_gov: "Zarządzanie danymi",
+    tech_uses_p: "Wszystko, co korzysta z danych: raporty i pulpity, asystenci i agenci AI, aplikacje własne, arkusze.",
+    tech_api_p: "Wejście do danych dla ludzi, aplikacji i agentów. Sprawdza uprawnienia i zapisuje, kto o co pytał.",
+    tech_ontology_p: "Pojęcia firmy, relacje między nimi i definicje miar, zapisane w jednym miejscu i używane przez wszystkie zastosowania.",
+    tech_platform_p: "Pobiera dane ze źródeł, przechowuje je, łączy i przekształca według harmonogramu.",
+    tech_sources_p: "Systemy, w których firma pracuje na co dzień. Platforma ich nie zastępuje, tylko z nich czyta.",
+    tech_gov_p: "Obejmuje wszystkie warstwy: kto odpowiada za dane, co znaczą pojęcia, kto ma dostęp i czy dane są poprawne.",
+    tech_uses_q: "Czy narzędzie potrafi pytać o miary z warstwy semantycznej, czy liczy wszystko po swojemu?",
+    tech_api_q: "Czy z tego samego wejścia korzystają i raporty, i agenci AI?",
+    tech_ontology_q: "Kto w firmie zatwierdza definicję miary i gdzie widać jej historię zmian?",
+    tech_platform_q: "Chmura, którą firma już ma, i umiejętności zespołu ważą zwykle więcej niż różnice między produktami.",
+    tech_sources_q: "Czy system udostępnia dane przez interfejs lub eksport i jak często da się je pobierać?",
+    tech_gov_q: "Czy każda ważna tabela i każda miara ma wskazanego właściciela?",
+    tg_bi: "Raporty i pulpity", tg_ai: "Asystenci i agenci AI", tg_iface: "Interfejsy", tg_agents: "Dla agentów AI", tg_onto: "Ontologie", tg_sem: "Warstwy semantyczne", tg_graph: "Grafy wiedzy",
+    tg_ingest: "Pobieranie danych", tg_store: "Przechowywanie i obliczenia", tg_format: "Otwarte formaty tabel", tg_transform: "Przekształcanie", tg_orch: "Harmonogram zadań", tg_erp: "ERP", tg_crm: "CRM", tg_catalog: "Katalog i uprawnienia", tg_quality: "Jakość danych",
+    ways_title: "Dwie drogi do tego samego układu",
+    way_1_t: "Jedna zintegrowana platforma", way_1_p: "Palantir Foundry, Microsoft Fabric, Databricks albo Snowflake dają większość warstw w jednym produkcie. Start jest szybszy, a firma mocniej wiąże się z jednym dostawcą.",
+    way_2_t: "Zestaw osobnych narzędzi", way_2_p: "Na przykład Airbyte, Iceberg, dbt, Cube i własne API. Każdy element można wymienić, ale zespół musi sam je połączyć i utrzymać.",
     nav_question: 'Pytanie', nav_answers: 'Systemy', nav_platform: 'Platforma', nav_ontology: 'Ontologia', nav_api: 'API', nav_finale: 'Nowy przewoźnik', nav_arch: 'Architektura',
     lead_arch: 'To cała architektura na jednym widoku. Na dole trzy systemy źródłowe, nad nimi platforma danych z ontologią, wyżej API, a na górze usługi, które je wywołują. Kliknij usługę i zobacz drogę jej zapytania.',
     done_arch: 'Żadna usługa nie sięga do systemów bezpośrednio. Każda pyta API, a połączenia rekordów i znaczenie danych leżą w jednym miejscu. Nową usługę dodaje się na górze, a nowy system na dole. Pozostałe warstwy zostają bez zmian.',
@@ -824,8 +943,8 @@ const T = {
     step_of: 'Krok {n} z {N}', cans: 'puszek', cartons: 'kartonów', scenes_nav: 'Kroki',
     todo: 'Do zrobienia', next: 'Dalej', back: 'Wstecz', reset: 'Od nowa', reset_sure: 'Na pewno? Usuń postęp',
     k_step: 'poprzedni i następny krok', k_ans: 'odpowiedź w pytaniu', msg_ok: 'dobrze', msg_bad: 'jeszcze nie', msg_info: 'wskazówka', msg_warn: 'uwaga',
-    lead_question: 'Dyrektor sprzedaży Rybex chce znać jedną liczbę. Firma ma trzy raporty. Sprawdź, co odpowie każdy z nich.',
-    task_question_open: 'Otwórz wszystkie trzy raporty', task_question_answer: 'Wskaż, która odpowiedź jest poprawna',
+    lead_question: 'Dyrektor sprzedaży Rybex chce znać jedną liczbę. Firma ma trzy systemy: ERP, magazynowy i przewoźnika. Każdy z nich raportuje po swojemu. Sprawdź, co odpowie każdy system.',
+    task_question_open: 'Otwórz raport każdego z trzech systemów', task_question_answer: 'Wskaż, która odpowiedź jest poprawna',
     done_question: 'Każda liczba pochodzi z poprawnych danych. Kłopot zaczął się wtedy, gdy trzy różne zdarzenia podpisano jednym słowem: „dostarczono”.',
     lead_answers: 'Dziś każdy raport czyta dane ze swojego systemu: ERP, magazynu albo przewoźnika. To oś czasu jednego zamówienia na 100 kartonów po 12 puszek. Sprawdź na niej, co zapisał każdy system.',
     task_answers_eom: 'Przesuń suwak daty na 30 listopada, czyli na koniec miesiąca', task_answers_tiles: 'Kliknij każdą z trzech liczb i zobacz jej zdarzenia na osi', task_answers_diffs: 'Kliknij obie różnice między liczbami',
@@ -848,7 +967,7 @@ const T = {
     rep_ordered: 'Raport sprzedaży', rep_shipped: 'Pulpit logistyki', rep_delivered: 'Raport doręczeń', rep_open: 'Otwórz raport',
     delivered_word: 'Dostarczono',
     quiz_q: 'Która odpowiedź jest poprawna?', quiz_all: 'Każda pochodzi z poprawnych danych',
-    quiz_wrong: 'Ta liczba jest poprawna, ale pozostałe też. Każdy raport policzył coś innego.', quiz_right: 'Tak. Trzy raporty liczą trzy różne zdarzenia i wszystkie nazywają je tak samo.',
+    quiz_wrong: 'Ta liczba jest poprawna, ale pozostałe też. Każdy system policzył coś innego.', quiz_right: 'Tak. Trzy systemy liczą trzy różne zdarzenia i wszystkie nazywają je tak samo.',
     real_ordered: 'zamówiono', real_shipped: 'wysłano', real_delivered: 'odebrano w listopadzie',
     sys_ordered: 'ERP · przyjęcie zamówienia', sys_shipped: 'Magazyn · wydanie towaru', sys_delivered: 'Przewoźnik · potwierdzenie odbioru',
     what_ordered: 'Klient zamówił {c} kartonów.', what_shipped: 'Magazyn wydał {list} kartonów w kolejnych wysyłkach.', what_delivered: 'Klient odebrał {c} kartonów {d}. Reszta dotarła po końcu miesiąca.',
@@ -922,7 +1041,76 @@ const T = {
   },
   en: {
     title: 'One company, three answers',
-    scene_question: 'Question', scene_answers: 'Current systems', scene_platform: 'Data platform', scene_ontology: 'Ontology', scene_api: 'API and uses', scene_finale: 'New carrier', scene_arch: 'Architecture',
+    scene_question: 'Question', scene_answers: 'Current systems', scene_platform: 'Data platform', scene_ontology: 'Ontology', scene_api: 'API and uses', scene_finale: 'New carrier', scene_arch: 'Architecture', scene_practice: 'In practice', nav_practice: 'In practice',
+    ex_real: "In a real company", ex_hide: "Collapse", ex_show: "Show explanation",
+    ex_question_title: "What this lesson is about",
+    ex_question_p1: "Rybex sells canned fish. The sales director asks for one number and the company gives three different ones. Most companies work this way: data sits in systems that were built separately, and each describes the world in its own terms.",
+    ex_question_p2: "In this lesson you go from three different answers out of three systems to one answer used by both the board and an AI assistant. You build three layers in turn: a data platform, an ontology and an API.",
+    ex_question_p3: "The company and the data are made up, the mechanism is real. Every number in the lesson is computed from a dozen or so sample records that you can inspect.",
+    ex_question_real: "Such gaps usually surface at a board meeting, at month-end close, or when a company rolls out an AI assistant and it answers differently from the report.",
+    ex_answers_title: "Where the different numbers come from",
+    ex_answers_p1: "Each system was built for one job. The ERP takes orders and issues invoices. The warehouse system tracks goods leaving the warehouse. The carrier system tracks deliveries. Each records a different event and a different date.",
+    ex_answers_p2: "A report built on one system sees only its part of the story. The word “delivered” means something different in each report, although nobody made a mistake.",
+    ex_answers_p3: "So the data is not wrong. What is missing is a shared picture of events and a shared definition.",
+    ex_answers_real: "The ERP is, for example, SAP S/4HANA, Microsoft Dynamics 365, Oracle NetSuite or Comarch ERP. The CRM is Salesforce or HubSpot. Add a warehouse system, carrier interfaces and spreadsheets. A mid-sized company has dozens of such sources.",
+    ex_platform_title: "Why a data platform",
+    ex_platform_p1: "A data platform is the place where copies of records from all systems arrive on a regular schedule. The systems themselves keep working unchanged.",
+    ex_platform_p2: "The platform does three things that you do by hand in this step. It recognises that different records describe the same customer and the same order. It brings units and formats to common ones. It remembers which system and which moment every piece of information comes from.",
+    ex_platform_p3: "Without a platform, every report, every analysis and every AI agent would link the data on its own, slightly differently each time.",
+    ex_platform_real: "Data is moved by tools such as Fivetran, Airbyte, Azure Data Factory or Kafka with Debezium. It is stored in Snowflake, Databricks, Google BigQuery, Microsoft Fabric or Amazon Redshift, more and more often in the open formats Apache Iceberg and Delta Lake. Transformations are written in dbt or Spark.",
+    ex_ontology_title: "What an ontology is",
+    ex_ontology_p1: "Linked records are still tables and columns. An ontology describes them in the language of the company: which concepts we have (Customer, Order, Shipment, Confirmed delivery), how they connect and what exactly they mean.",
+    ex_ontology_p2: "The ontology also holds the definitions of measures. “Cans delivered in a month” is the sum of confirmed deliveries, assigned to a month by the delivery date. This is a business decision, so it is written down once and in the open.",
+    ex_ontology_p3: "As a result neither a person nor an AI model has to guess which column in which table is the right one. They ask for a concept.",
+    ex_ontology_real: "The names vary: ontology, semantic layer, knowledge graph. Examples are Palantir Foundry Ontology, the ontology in Microsoft Fabric IQ, dbt Semantic Layer, Cube, AtScale, LookML in Looker, semantic views in Snowflake and metric views in Databricks. Knowledge graphs are built on the RDF and OWL standards or in databases such as Neo4j and Stardog.",
+    ex_api_title: "Why one API",
+    ex_api_p1: "The API is the only entrance to the data. The dashboard, the assistant and the agent do not read tables directly. They ask for concepts and measures from the ontology.",
+    ex_api_p2: "One entrance means one definition, one set of permissions and one trail. For every answer you can show which records it was built from.",
+    ex_api_p3: "This matters most for AI. A language model that writes its own queries against raw tables easily picks the wrong column. A model that asks the API for a defined measure gets the same number as the board.",
+    ex_api_real: "Technically this is usually REST, GraphQL or SQL, often exposed by the semantic layer. Reports are built in Power BI, Tableau or Looker. AI assistants and agents increasingly connect to data through the Model Context Protocol (MCP).",
+    ex_finale_title: "What happens when a new source arrives",
+    ex_finale_p1: "Companies keep adding systems, carriers and sales channels. When reports are built separately, every new source means changes in each of them.",
+    ex_finale_p2: "In a layered architecture a new source is connected once, at the bottom. The only decision is what its statuses mean in the language of the ontology.",
+    ex_finale_p3: "This decision cannot be fully automated. When a meaning cannot be confirmed, a good platform says “I do not know” and does not guess, and the question goes to a person, the data steward.",
+    ex_finale_real: "This is the job of data governance: a data catalogue, a glossary, data owners and stewards, quality tests. Tools include Collibra, Atlan, DataHub, Microsoft Purview and Unity Catalog.",
+    ex_arch_title: "How to read this diagram",
+    ex_arch_p1: "This is a typical layered diagram. Each layer has one job and talks only to its neighbour.",
+    ex_arch_p2: "Because of that the layers can change independently: replace the ERP, add a carrier or connect a new AI agent without rebuilding the rest.",
+    ex_arch_real: "In a real company the same diagram has hundreds of tables and dozens of services. The arrangement of layers stays the same.",
+    ex_practice_title: "From the lesson to a rollout",
+    ex_practice_p1: "The lesson shows one order and a dozen or so records. A company has millions of records and dozens of systems, but the order of work is the same.",
+    ex_practice_p2: "Below you will find six building steps and a map of the technologies each layer is made of.",
+    ex_practice_real: "A first rollout for one area, for example deliveries, usually takes from a few weeks to a few months. Most of that time goes into agreements between departments.",
+    lead_practice: 'How to build such an architecture in a real company and what it is made of. Read the building plan, then click each layer to see which technologies are used in it most often.',
+    task_practice_layers: 'Open each of the six items on the technology map',
+    done_practice: 'Technology is the easy part. Most of the work is agreeing inside the company what words such as “delivered” mean, and naming the people who are responsible for those definitions.',
+    build_title: "How to build it: six steps",
+    bs_1_t: "Start with one question", bs_1_p: "Pick a question the company answers in several ways today, for example “how much did we deliver”. Do not start by moving all the data.",
+    bs_2_t: "List the sources and their owners", bs_2_p: "Find out which systems record the events you need and who in the company is responsible for their data.",
+    bs_3_t: "Bring the data to one place", bs_3_p: "Set up regular copying of records to the platform. Keep the original, the source and the time.",
+    bs_4_t: "Link and tidy up", bs_4_p: "Agree on linking keys such as the tax number, the order number and the tracking number. Unify units and statuses. Add quality tests.",
+    bs_5_t: "Agree on concepts and measures", bs_5_p: "Write the definitions into the ontology together with people from sales, logistics and finance. IT alone cannot settle them.",
+    bs_6_t: "Expose it and connect the first use", bs_6_p: "First one report or one assistant through the API. Then more questions and more sources.",
+    tech_title: "Technology map", tech_idle: "Click an item on the left to see what it does and which tools are used in it most often.", tech_ask: "A question to ask when choosing:",
+    tech_note: "Product names are examples from the market in 2026, not a recommendation. The list is not complete. Many companies combine several tools and build some layers themselves.",
+    tech_uses: "Uses", tech_api: "API", tech_ontology: "Ontology and semantic layer", tech_platform: "Data platform", tech_sources: "Source systems", tech_gov: "Data governance",
+    tech_uses_p: "Everything that consumes data: reports and dashboards, AI assistants and agents, in-house applications, spreadsheets.",
+    tech_api_p: "The entrance to the data for people, applications and agents. It checks permissions and records who asked for what.",
+    tech_ontology_p: "The concepts of the company, the relations between them and the definitions of measures, kept in one place and used by every consumer.",
+    tech_platform_p: "Pulls data from the sources, stores it, links it and transforms it on a schedule.",
+    tech_sources_p: "The systems the company works in every day. The platform does not replace them, it reads from them.",
+    tech_gov_p: "Spans all layers: who is responsible for the data, what the concepts mean, who has access and whether the data is correct.",
+    tech_uses_q: "Can the tool ask the semantic layer for measures, or does it compute everything its own way?",
+    tech_api_q: "Do reports and AI agents use the same entrance?",
+    tech_ontology_q: "Who in the company approves the definition of a measure, and where can you see its change history?",
+    tech_platform_q: "The cloud the company already has and the skills of the team usually weigh more than the differences between products.",
+    tech_sources_q: "Does the system expose its data through an interface or an export, and how often can it be pulled?",
+    tech_gov_q: "Does every important table and every measure have a named owner?",
+    tg_bi: "Reports and dashboards", tg_ai: "AI assistants and agents", tg_iface: "Interfaces", tg_agents: "For AI agents", tg_onto: "Ontologies", tg_sem: "Semantic layers", tg_graph: "Knowledge graphs",
+    tg_ingest: "Ingestion", tg_store: "Storage and compute", tg_format: "Open table formats", tg_transform: "Transformation", tg_orch: "Orchestration", tg_erp: "ERP", tg_crm: "CRM", tg_catalog: "Catalogue and access", tg_quality: "Data quality",
+    ways_title: "Two ways to the same arrangement",
+    way_1_t: "One integrated platform", way_1_p: "Palantir Foundry, Microsoft Fabric, Databricks or Snowflake provide most of the layers in one product. The start is faster, and the company ties itself more closely to one vendor.",
+    way_2_t: "A set of separate tools", way_2_p: "For example Airbyte, Iceberg, dbt, Cube and an in-house API. Every part can be replaced, but the team has to connect and maintain them.",
     nav_question: 'Question', nav_answers: 'Systems', nav_platform: 'Platform', nav_ontology: 'Ontology', nav_api: 'API', nav_finale: 'New carrier', nav_arch: 'Architecture',
     lead_arch: 'This is the whole architecture in one view. Three source systems at the bottom, the data platform with the ontology above them, the API higher up, and on top the services that call it. Click a service and follow its query.',
     done_arch: 'No service reaches into the systems directly. Each one asks the API, and the record links and the meaning of the data live in one place. A new service is added at the top and a new system at the bottom. The other layers stay as they are.',
@@ -952,8 +1140,8 @@ const T = {
     step_of: 'Step {n} of {N}', cans: 'cans', cartons: 'cartons', scenes_nav: 'Steps',
     todo: 'To do', next: 'Next', back: 'Back', reset: 'Restart', reset_sure: 'Sure? Clear progress',
     k_step: 'previous and next step', k_ans: 'answer in the question', msg_ok: 'correct', msg_bad: 'not yet', msg_info: 'hint', msg_warn: 'careful',
-    lead_question: 'The sales director at Rybex wants one number. The company has three reports. Check what each of them answers.',
-    task_question_open: 'Open all three reports', task_question_answer: 'Pick the answer that is correct',
+    lead_question: 'The sales director at Rybex wants one number. The company has three systems: the ERP, the warehouse system and the carrier system. Each of them reports in its own way. Check what each system answers.',
+    task_question_open: 'Open the report of each of the three systems', task_question_answer: 'Pick the answer that is correct',
     done_question: 'Each number comes from correct data. The trouble began when three different events got the same word: "delivered".',
     lead_answers: 'Today each report reads its own system: the ERP, the warehouse or the carrier. This is the timeline of one order for 100 cartons of 12 cans. Use it to check what each system recorded.',
     task_answers_eom: 'Move the date slider to 30 November, the end of the month', task_answers_tiles: 'Click each of the three numbers and see its events on the timeline', task_answers_diffs: 'Click both gaps between the numbers',
@@ -976,7 +1164,7 @@ const T = {
     rep_ordered: 'Sales report', rep_shipped: 'Logistics dashboard', rep_delivered: 'Delivery report', rep_open: 'Open the report',
     delivered_word: 'Delivered',
     quiz_q: 'Which answer is correct?', quiz_all: 'Each comes from correct data',
-    quiz_wrong: 'This number is correct, but so are the others. Each report counted something different.', quiz_right: 'Yes. Three reports count three different events and all give them the same name.',
+    quiz_wrong: 'This number is correct, but so are the others. Each system counted something different.', quiz_right: 'Yes. Three systems count three different events and all give them the same name.',
     real_ordered: 'ordered', real_shipped: 'shipped', real_delivered: 'received in November',
     sys_ordered: 'ERP · order accepted', sys_shipped: 'Warehouse · goods issued', sys_delivered: 'Carrier · proof of delivery',
     what_ordered: 'The customer ordered {c} cartons.', what_shipped: 'The warehouse issued {list} cartons in consecutive shipments.', what_delivered: 'The customer received {c} cartons on {d}. The rest arrived after month end.',
@@ -1067,7 +1255,8 @@ function emptyProgress() {
     ontology: { meaning: false, rels: [], assign: false, month: false },
     api: { dash: false, ask: false, agent: false, trace: false },
     finale: { connected: false, pod: null, second: false, closed: null, asked: false, agent: false },
-    arch: { called: [], systems: [] } };
+    arch: { called: [], systems: [] },
+    practice: { opened: [] } };
 }
 // Stored progress is untrusted: keep only values of the expected shape, never throw.
 function loadProgress() {
@@ -1092,6 +1281,7 @@ function loadProgress() {
   base.finale.closed = base.finale.second ? meaning(f.closed) : null;
   base.finale.asked = base.finale.second && f.asked === true;
   base.finale.agent = base.finale.second && f.agent === true;
+  base.practice = { opened: pick(TECH_IDS, sec('practice').opened) };
   base.arch = { called: pick(SERVICE_IDS, sec('arch').called), systems: pick(ARCH_SYS, sec('arch').systems) };
   return base;
 }
@@ -1101,6 +1291,7 @@ const state = {
   scene: 0,
   fx: 'scene',     // which part animates on the next render
   resetArmed: 0,   // timestamp of the first click on "start over"
+  exOpen: readStored('jf3o-explain') !== '0',   // the explanation card of each step
   ui: {},
 };
 state.scene = params.has('scene') && SCENES.includes(params.get('scene')) ? SCENES.indexOf(params.get('scene')) : state.p.scene;
@@ -1333,7 +1524,7 @@ function defaultUi() {
     cursor: p.answers.eom ? 11 : CURSOR_START, meaning: p.ontology.meaning,
     dashOpen: name === 'api' ? p.api.dash : false, ask: null,
     agentRun: name === 'api' ? p.api.agent : name === 'finale' ? p.finale.agent : false,
-    svc: null, archSys: null, trace: null, queries: Object.fromEntries(CONSUMERS.map(c => [c, false])) };
+    svc: null, archSys: null, tech: null, trace: null, queries: Object.fromEntries(CONSUMERS.map(c => [c, false])) };
 }
 // The tasks of each step, derived from saved progress only.
 function tasksOf(name) {
@@ -1343,6 +1534,7 @@ function tasksOf(name) {
     case 'answers': return [{ id: 'eom', done: p.eom }, { id: 'tiles', done: p.tiles.length >= 3, n: p.tiles.length, of: 3 }, { id: 'diffs', done: p.diffs.length >= 2, n: p.diffs.length, of: 2 }];
     case 'platform': return [{ id: 'links', done: p.links.length >= 3, n: p.links.length, of: 3 }, { id: 'units', done: p.units }];
     case 'ontology': return [{ id: 'meaning', done: p.meaning }, { id: 'rels', done: p.rels.length >= 4, n: p.rels.length, of: 4 }, { id: 'assign', done: p.assign }, { id: 'month', done: p.month }];
+    case 'practice': return [{ id: 'layers', done: p.opened.length >= TECH.length, n: p.opened.length, of: TECH.length }];
     case 'arch': return [{ id: 'calls', done: p.called.length >= 5, n: p.called.length, of: 5 }, { id: 'systems', done: p.systems.length >= 3, n: p.systems.length, of: 3 }];
     case 'api': return [{ id: 'dash', done: p.dash }, { id: 'ask', done: p.ask }, { id: 'agent', done: p.agent }, { id: 'trace', done: p.trace }];
     default: return [{ id: 'connect', done: p.connected }, { id: 'pod', done: p.pod === 'confirmedDelivery' }, { id: 'closed', done: p.second && p.closed === 'unknown' }, { id: 'check', done: p.asked && p.agent }];
@@ -1384,7 +1576,7 @@ function relations(m) {
 // ─── Render functions ───────────────────────────
 function renderChrome() {
   document.documentElement.lang = state.lang;
-  document.title = t('title');
+  document.title = 'data';   // tab name only; the heading on the page keeps the lesson title
   els.title.textContent = t('title');
   els.langSeg.querySelectorAll('button').forEach(b => { const on = b.dataset.arg === state.lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   els.scenes.setAttribute('aria-label', t('scenes_nav'));
@@ -1406,6 +1598,33 @@ function renderLayers(name) {
     const st = L.cur.includes(k) ? 'current' : i < L.built ? 'built' : 'later';
     return `<li data-layer="${k}" data-state="${st}"${st === 'current' ? ' aria-current="true"' : ''}>${esc(t('layer_' + k))}</li>`;
   }).join('')}</ol>`;
+}
+// The narrative of each step: what it is about, why it matters, and how it looks in real companies.
+function renderExplain(name) {
+  const paras = [1, 2, 3].map(i => `ex_${name}_p${i}`).filter(k => T[state.lang][k]);
+  return `<section class="card explain" id="explain" data-open="${state.exOpen}">
+    <div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('book-open')}</span><h3>${esc(t('ex_' + name + '_title'))}</h3></span>
+      <button type="button" class="btn-ghost btn-sm" data-act="explain" aria-expanded="${state.exOpen}" id="explainBtn">${esc(t(state.exOpen ? 'ex_hide' : 'ex_show'))}</button></div>
+    ${state.exOpen ? `<div class="card-body"><div class="ex-text">${paras.map(k => `<p>${esc(t(k))}</p>`).join('')}</div>
+      <aside class="ex-real tone-stone edu-block"><p class="edu-overline">${esc(t('ex_real'))}</p><p>${esc(t('ex_' + name + '_real'))}</p></aside></div>` : ''}
+  </section>`;
+}
+function renderPracticeScene() {
+  const ui = state.ui, p = state.p.practice;
+  const cur = TECH.find(x => x.id === ui.tech) || null;
+  const build = Array.from({ length: BUILD_STEPS }, (_, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(t('bs_' + (i + 1) + '_t'))}</b><p>${esc(t('bs_' + (i + 1) + '_p'))}</p></div></li>`).join('');
+  const nav = TECH.map(x => `<button type="button" class="${x.tone}" data-act="tech" data-arg="${x.id}" data-seen="${p.opened.includes(x.id)}" aria-pressed="${!!cur && cur.id === x.id}"><span class="badge tech-ic">${ic(x.icon)}</span><span>${esc(t('tech_' + x.id))}</span></button>`).join('');
+  const detail = cur ? `<div class="tech-detail${fxc('tech')}" id="techDetail" data-tech="${cur.id}"><h4>${esc(t('tech_' + cur.id))}</h4><p>${esc(t('tech_' + cur.id + '_p'))}</p>
+      <dl>${cur.groups.map(([k, items]) => `<dt>${esc(t('tg_' + k))}</dt><dd>${items.map(x => `<span class="tool">${esc(x)}</span>`).join('')}</dd>`).join('')}</dl>
+      <p class="tech-q"><b>${esc(t('tech_ask'))}</b> ${esc(t('tech_' + cur.id + '_q'))}</p></div>`
+    : `<div class="tech-detail idle" id="techDetail" data-tech=""><p class="hint">${esc(t('tech_idle'))}</p></div>`;
+  return `<section class="card" id="build"><div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('hammer')}</span><h3>${esc(t('build_title'))}</h3></span></div>
+      <div class="card-body"><ol class="build">${build}</ol></div></section>
+    <section class="card" id="tech" data-tech="${cur ? cur.id : ''}"><div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('boxes')}</span><h3>${esc(t('tech_title'))}</h3></span></div>
+      <div class="card-body"><div class="tech"><div class="tech-nav">${nav}</div>${detail}</div>
+      <p class="tech-note">${esc(t('tech_note'))}</p></div></section>
+    <section class="card" id="ways"><div class="card-head"><span class="tile-h"><span class="badge tone-ink">${ic('git-compare-arrows')}</span><h3>${esc(t('ways_title'))}</h3></span></div>
+      <div class="card-body"><div class="ways"><div class="block tone-blue edu-block"><b>${esc(t('way_1_t'))}</b><p>${esc(t('way_1_p'))}</p></div><div class="block tone-green edu-block"><b>${esc(t('way_2_t'))}</b><p>${esc(t('way_2_p'))}</p></div></div></div></section>`;
 }
 function renderGuide() {
   const name = sceneName(), tasks = tasksOf(name), done = tasks.every(x => x.done), msg = state.ui.msg;
@@ -1770,11 +1989,12 @@ function render() {
     case 'ontology': panel = renderOntologyScene(api); break;
     case 'api': panel = `<p class="apiband tone-stone edu-block">${ic('plug')}<span>${esc(t('api_band'))}</span></p>` + renderConsumers(api); break;
     case 'arch': panel = renderArchScene(api); break;
+    case 'practice': panel = renderPracticeScene(); break;
     default: panel = renderFinaleScene(api);
   }
   const s = els.stage.dataset;
   s.screen = 'active'; s.scene = name; s.step = state.scene + 1; s.total = SCENES.length; s.done = sceneDone(name); s.lang = state.lang; s.focus = ui.focus ?? '';
-  els.stage.innerHTML = renderGuide() + (name !== 'question' && name !== 'arch' ? renderTimeline(api, keys, name === 'answers') : '') + panel;
+  els.stage.innerHTML = renderGuide() + renderExplain(name) + (!['question', 'arch', 'practice'].includes(name) ? renderTimeline(api, keys, name === 'answers') : '') + panel;
   renderChrome();
   icons(els.stage);
   if (active && !els.stage.contains(document.activeElement)) {
@@ -1818,6 +2038,11 @@ function act(fn, fx) {
   render();
 }
 const ACTIONS = {
+  explain() { state.exOpen = !state.exOpen; writeStored('jf3o-explain', state.exOpen ? '1' : '0'); render(); },
+  tech(arg) {
+    if (!TECH_IDS.includes(arg)) return;
+    act(() => { state.ui.tech = arg; addOnce(state.p.practice.opened, arg); }, 'tech');
+  },
   svc(arg) {
     if (!SERVICE_IDS.includes(arg)) return;
     act(() => {

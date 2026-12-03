@@ -23,11 +23,11 @@ const setRange = (page, v) => page.$eval('#cursor', (el, v) => { el.value = v; e
 const DONE = JSON.stringify({ scene: 0, question: { opened: ['cans-ordered', 'cans-shipped', 'cans-delivered'], answer: 'all' }, answers: { eom: true, tiles: ['ordered', 'shipped', 'delivered'], diffs: ['transit', 'pending'] },
   platform: { links: ['nip', 'ord', 'trk'], units: true }, ontology: { meaning: true, rels: ['placed', 'fulfils', 'confirms', 'place'], assign: true, month: true },
   api: { dash: true, ask: true, agent: true, trace: true }, finale: { connected: true, pod: 'confirmedDelivery', second: true, closed: 'unknown', asked: true, agent: true },
-  arch: { called: ['analytics', 'finance', 'assistant', 'agent', 'mobile'], systems: ['erp', 'wms', 'carrier'] } });
+  arch: { called: ['analytics', 'finance', 'assistant', 'agent', 'mobile'], systems: ['erp', 'wms', 'carrier'] }, practice: { opened: ['uses', 'api', 'ontology', 'platform', 'sources', 'gov'] } });
 try {
   const page = await open(1280, 720, '', 'null');
   let s = await stage(page);
-  ok('starts at step 1 with nothing done', s.scene === 'question' && s.tasksDone === '0' && +s.tasksTotal === 21, JSON.stringify(s));
+  ok('starts at step 1 with nothing done', s.scene === 'question' && s.tasksDone === '0' && +s.tasksTotal === 22, JSON.stringify(s));
   ok('no autoplay: nothing changes on its own', await (async () => { await page.waitForTimeout(1500); return (await stage(page)).scene === 'question' && !(await page.$('#playBtn')); })());
 
   // ── step 1: question ──
@@ -147,39 +147,54 @@ try {
     ok(`system ${k}: ${n} services use it`, used === n && (await arch()).sys === k && (await arch()).service === '', String(used));
   }
   ok('step 7 done', (await stage(page)).done === 'true' && !!(await page.$('#guideDone')));
+  // ── step 8: in practice ──
+  await click(page, '[data-act="scene"][data-arg="7"]');
+  s = await stage(page); ok('step 8 = in practice, six building steps, no timeline', s.scene === 'practice' && await page.$$eval('.build li', e => e.length) === 6 && !(await page.$('#timeline')));
+  for (const id of ['uses', 'api', 'ontology', 'platform', 'sources', 'gov']) {
+    await click(page, `[data-act="tech"][data-arg="${id}"]`);
+    const d = await page.$eval('#techDetail', e => ({ id: e.dataset.tech, tools: e.querySelectorAll('.tool').length, groups: e.querySelectorAll('dt').length, q: !!e.querySelector('.tech-q') }));
+    ok(`technology map: ${id} lists real tools`, d.id === id && d.tools >= 4 && d.groups >= 2 && d.q, JSON.stringify(d));
+  }
+  ok('step 8 done', (await stage(page)).done === 'true' && !!(await page.$('#guideDone')));
+  ok('explanation present in PL on the last step', await page.$$eval('#explain .ex-text p', e => e.length >= 2));
+  await click(page, '#explainBtn'); ok('explanation collapses', !(await page.$('#explain .ex-text')) && await page.$eval('#explainBtn', e => e.getAttribute('aria-expanded')) === 'false');
+  await page.reload(); await page.waitForSelector('html.app-ready'); ok('collapsed state survives a reload', !(await page.$('#explain .ex-text')));
+  await click(page, '#explainBtn'); ok('explanation opens again', !!(await page.$('#explain .ex-text')));
   await click(page, '[data-act="scene"][data-arg="5"]');
-  s = await stage(page); ok('whole lesson done: 21/21', s.done === 'true' && s.tasksDone === '21' && s.tasksTotal === '21', `${s.tasksDone}/${s.tasksTotal}`);
+  s = await stage(page); ok('whole lesson done: 22/22', s.done === 'true' && s.tasksDone === '22' && s.tasksTotal === '22', `${s.tasksDone}/${s.tasksTotal}`);
 
   // ── persistence, language, reset ──
   await page.reload(); await page.waitForSelector('html.app-ready'); s = await stage(page);
-  ok('progress and step survive a reload', s.scene === 'finale' && s.tasksDone === '21' && (await cons(page)).dash.value === '840');
+  ok('progress and step survive a reload', s.scene === 'finale' && s.tasksDone === '22' && (await cons(page)).dash.value === '840');
   await click(page, '[data-act="lang"][data-arg="en"]'); s = await stage(page);
-  ok('language switch mid-lesson keeps state', s.lang === 'en' && s.tasksDone === '21' && await page.$eval('html', e => e.lang) === 'en');
-  for (let i = 0; i < 7; i++) {
+  ok('language switch mid-lesson keeps state', s.lang === 'en' && s.tasksDone === '22' && await page.$eval('html', e => e.lang) === 'en');
+  for (let i = 0; i < 8; i++) {
     await click(page, `[data-act="scene"][data-arg="${i}"]`);
-    const r = await page.evaluate(() => ({ raw: /\{\w+\}|undefined|NaN|\b(task|lead|done|msg|tr|scene|layer)_\w+/.test(document.getElementById('stage').textContent), over: document.documentElement.scrollWidth - innerWidth }));
+    const r = await page.evaluate(() => ({ raw: /\{\w+\}|undefined|NaN|\b(task|lead|done|msg|tr|scene|layer|ex|tg|bs|tech|nav|svc|arch|way|ways|build)_\w+/.test(document.getElementById('stage').textContent), over: document.documentElement.scrollWidth - innerWidth }));
     ok(`EN step ${i + 1}: no missing strings, no overflow`, !r.raw && r.over <= 0, JSON.stringify(r));
+    ok(`EN step ${i + 1}: explanation with real-life note`, await page.$$eval('#explain .ex-text p', e => e.length >= 2 && e.every(x => x.textContent.length > 60)) && await page.$eval('#explain .ex-real', e => e.textContent.length > 80));
   }
   await click(page, '[data-act="lang"][data-arg="pl"]');
-  await click(page, '#resetBtn'); ok('reset needs a second click', (await stage(page)).tasksDone === '21' && await page.$eval('#resetBtn', e => e.dataset.armed) === 'true');
+  await click(page, '#resetBtn'); ok('reset needs a second click', (await stage(page)).tasksDone === '22' && await page.$eval('#resetBtn', e => e.dataset.armed) === 'true');
   await click(page, '#resetBtn'); s = await stage(page); ok('reset clears everything', s.tasksDone === '0' && s.scene === 'question');
   await page.context().close();
 
   // ── corrupted storage must not break the app ──
   for (const bad of ['{not json', '[1,2,3]', JSON.stringify({ scene: 99, question: { opened: 'x', answer: 7 }, answers: null, platform: { links: [1, 'nip', 'nip'], units: 'yes' }, finale: { connected: false, pod: 'confirmedDelivery', second: true, closed: 'x' } })]) {
     const p2 = await open(1280, 720, '', bad); const st = await stage(p2);
-    ok(`corrupted progress tolerated (${bad.slice(0, 12)})`, st.scene === 'question' && +st.tasksTotal === 21 && +st.tasksDone === 0, JSON.stringify(st));
+    ok(`corrupted progress tolerated (${bad.slice(0, 12)})`, st.scene === 'question' && +st.tasksTotal === 22 && +st.tasksDone === 0, JSON.stringify(st));
     await p2.context().close();
   }
 
   // ── layout: finished state of every step ──
   for (const [w, h] of [[1280, 720], [1920, 1080], [390, 800]]) {
     const p = await open(w, h, '', DONE);
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 8; i++) {
       await click(p, `[data-act="scene"][data-arg="${i}"]`);
       if (i === 4) { await click(p, '[data-act="dashOpen"]'); await click(p, '[data-act="ask"][data-arg="gap"]'); await click(p, '[data-act="queries"][data-arg="dash"]'); await click(p, '[data-act="trace"][data-arg="dash|0"]'); }
       if (i === 5) { await click(p, '[data-act="ask"][data-arg="closed"]'); }
       if (i === 6) { await click(p, '[data-act="svc"][data-arg="assistant"]'); }
+      if (i === 7) { await click(p, '[data-act="tech"][data-arg="platform"]'); }
       await p.waitForTimeout(shots ? 3600 : 50);
       const m = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, bar: document.querySelector('.stepbar').offsetHeight, h: document.getElementById('stage').scrollHeight }));
       ok(`no horizontal scroll ${w} step ${i + 1}`, m.over <= 0, m.over);
